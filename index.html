@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<!-- © 2026 奇美醫院教學部 版權所有。本網頁之程式與內容未經同意，不得轉載、複製或修改。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>院級共通評核教師問卷｜專家審查</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+/* VOICE everyday work tool, friendly but calm, for clinical experts
+   IDEA a review card set handed to each expert, five talking bubbles as the panel
+   PICTURE the five bubble mascots (green one with red nose is the host) and the live rating card
+   COLOUR warm cream ground, charcoal ink, vivid mascots, soft pastel working colours, dark admin rail
+   TYPE Noto Sans TC only, 400 and 700, four sizes 28/22/16/14
+   LAYOUT expert side one calm column (phone first); admin side dark rail + progress board */
+:root{color-scheme:light dark;--bg:light-dark(#FAF8F1,#1c1d1a);--card:light-dark(#ffffff,#26271f);--ink:light-dark(#252625,#f1efe6);--mute:light-dark(#6b6a63,#b3b0a4);--line:light-dark(#e8e4d6,#3a3b33);--y:light-dark(#F2E5A9,#5a5130);--p:light-dark(#E9BBD4,#5c3a4c);--g:light-dark(#BBD5AC,#3c5234);--b:light-dark(#B9D9EB,#2f4c5c);--v:light-dark(#D4C4E9,#463c5a);--acc:#1f9e6a;--rail:#23241f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #22B6C9;outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tline{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px;padding:6px 0 0;position:relative}
+.tline::before{content:"";position:absolute;left:12.5%;right:12.5%;top:20px;border-top:2px solid var(--line)}
+.tline .st{position:relative;text-align:center;font-size:14px;line-height:1.35;color:var(--mute);text-decoration:none;padding:0 2px;border-radius:12px}
+.tline a.st:hover b{text-decoration:underline}
+.tline .c{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:14px;font-weight:700;color:var(--mute);position:relative}
+.tline .st.ok .c{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tline .st.cur .c{background:#5BD495;border-color:#5BD495;color:#252625}
+.tline .st b{display:block;font-size:14px;color:var(--ink)}
+.tline .st.here b{text-decoration:underline;text-decoration-color:#5BD495;text-decoration-thickness:3px;text-underline-offset:4px}
+.tline .st.fu b{color:var(--mute);font-weight:400}
+@media(max-width:480px){.tline .st small{display:none}}
+
+</style>
+<style>.adm{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}:is(.adm,.login) .rail{background:var(--rail);color:#f1efe6;padding:22px 16px;display:flex;flex-direction:column;gap:6px}:is(.adm,.login) .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}:is(.adm,.login) .brand svg{width:44px;height:44px;flex:none}:is(.adm,.login) .brand b{display:block;line-height:1.2}:is(.adm,.login) .brand small{opacity:.65;font-size:14px}:is(.adm,.login) .rail a{display:flex;justify-content:space-between;align-items:center;color:#f1efe6;text-decoration:none;padding:11px 14px;border-radius:12px;font-size:16px}:is(.adm,.login) .rail a.on{background:#f1efe6;color:#23241f;font-weight:700}:is(.adm,.login) .rail a.off{opacity:.5;pointer-events:none}:is(.adm,.login) .rail a em{font-style:normal;font-size:14px;opacity:.7}:is(.adm,.login) .main{padding:clamp(20px,3vw,36px) max(3vw,16px)}:is(.adm,.login) .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}:is(.adm,.login) .mhead h1{font-size:28px;font-weight:700}:is(.adm,.login) .mhead p{margin:4px 0 0;color:var(--mute);font-size:14px}:is(.adm,.login) .mode{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}:is(.adm,.login) .mode button{border:0;background:transparent;padding:10px 16px;font-size:16px}:is(.adm,.login) .mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}:is(.adm,.login) .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:20px}:is(.adm,.login) .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}:is(.adm,.login) .kpi small{color:var(--mute);font-size:14px}:is(.adm,.login) .kpi b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;white-space:nowrap}:is(.adm,.login) .kpi span{font-size:14px;color:var(--mute)}:is(.adm,.login) .board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}:is(.adm,.login) .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}:is(.adm,.login) .panel h2{font-size:16px;font-weight:700;margin-bottom:12px}:is(.adm,.login) .prow{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}:is(.adm,.login) .prow:last-child{border-bottom:0}:is(.adm,.login) .prow .pn{font-weight:700}:is(.adm,.login) .ppl{display:flex;flex-wrap:wrap;gap:6px}:is(.adm,.login) .ppl span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px dashed var(--mute);white-space:nowrap}:is(.adm,.login) .ppl span.ok{background:var(--g);border:1px solid transparent}:is(.adm,.login) .pct{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}:is(.adm,.login) .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:6px}:is(.adm,.login) .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}:is(.adm,.login) .feed{list-style:none;margin:0;padding:0}:is(.adm,.login) .feed li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}:is(.adm,.login) .feed li:last-child{border-bottom:0}:is(.adm,.login) .feed time{color:var(--mute);font-size:14px;white-space:nowrap}:is(.adm,.login) #nextstep{margin-top:14px;background:var(--y);border-radius:14px;padding:12px 14px;font-size:16px}
+@media(max-width:900px){:is(.adm,.login) .board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.adm{grid-template-columns:minmax(0,1fr)}:is(.adm,.login) .rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px}:is(.adm,.login) .brand{margin:0 auto 0 0}:is(.adm,.login) .rail a{padding:8px 12px}:is(.adm,.login) .rail a em{display:none}}
+</style>
+<style>:root{--bad:#D9534F}:is(.adm,.login) .ak{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:20px}:is(.adm,.login) .alay{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}:is(.adm,.login) .hm{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,64px);gap:4px;font-size:14px}:is(.adm,.login) .hm .hh{color:var(--mute);text-align:center;padding:4px 0}:is(.adm,.login) .hm .hh:first-child{text-align:left}:is(.adm,.login) .hm .ar{grid-column:1/-1;padding:10px 6px 4px;margin-top:4px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}:is(.adm,.login) .hm .ar b{font-size:16px;margin-right:6px;color:var(--ink)}:is(.adm,.login) .hm .it{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:10px;cursor:pointer;border:0;background:transparent;text-align:left;font-size:16px}:is(.adm,.login) .hm .it .qn{color:var(--ink);margin-right:0}:is(.adm,.login) .hm .it.sel{background:var(--bg);outline:2px solid var(--ink)}:is(.adm,.login) .hm .it .fl{margin-left:auto;font-size:14px;color:var(--bad);white-space:nowrap}:is(.adm,.login) .cell{border:0;border-radius:10px;height:40px;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--ink);background:var(--bg)}:is(.adm,.login) .cell.fail{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad);font-weight:700}:is(.adm,.login) .cell.fail::after{content:" ✕";font-weight:400;font-size:14px}:is(.adm,.login) .thr{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}:is(.adm,.login) .thr i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}:is(.adm,.login) .dt h2{font-size:16px;font-weight:700;margin:0}:is(.adm,.login) .dt .stm{margin:4px 0 12px;font-size:16px}:is(.adm,.login) .dist{margin-top:12px}:is(.adm,.login) .dist .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;position:static;padding:0;background:none}:is(.adm,.login) .dist .top b{font-size:16px}:is(.adm,.login) .bar5{position:relative;display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:4px;background:var(--line)}:is(.adm,.login) .bar5 span{display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;min-width:0;overflow:hidden}:is(.adm,.login) .bar5 .th{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ink)}:is(.adm,.login) .blg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);margin-top:10px}:is(.adm,.login) .blg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}:is(.adm,.login) .jt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}:is(.adm,.login) .jt th{color:var(--mute);font-weight:400;text-align:center;padding:4px}:is(.adm,.login) .jt th:first-child,:is(.adm,.login) .jt td:first-child{text-align:left}:is(.adm,.login) .jt td{text-align:center;padding:6px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}:is(.adm,.login) .jt td.lo{color:var(--bad);font-weight:700}:is(.adm,.login) .cmts{list-style:none;margin:8px 0 0;padding:0}:is(.adm,.login) .cmts li{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px}:is(.adm,.login) .cmts small{display:block;font-size:14px;color:var(--mute)}:is(.adm,.login) .todo{list-style:none;margin:0;padding:0}:is(.adm,.login) .todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:16px}:is(.adm,.login) .todo li:first-child{border-top:0}:is(.adm,.login) .todo .tg{flex:none;font-size:14px;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1px solid var(--line)}:is(.adm,.login) .todo .tg.bad{border-color:transparent;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}:is(.adm,.login) .todo button{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;padding:0 14px;font-size:16px;font-weight:700}:is(.adm,.login) .b2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:1000px){:is(.adm,.login) .alay,:is(.adm,.login) .b2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){:is(.adm,.login) .hm{grid-template-columns:minmax(0,1fr) repeat(4,48px)}:is(.adm,.login) .cell{font-size:14px}:is(.adm,.login) .cell.fail::after{content:""}:is(.adm,.login) .hm .it .fl{display:none}}
+</style>
+<style>.login{max-width:420px;margin:12vh auto;padding:0 16px}.login .panel{padding:28px 24px}.login h1{font-size:28px;font-weight:700;margin:14px 0 6px}.login label{display:block;font-weight:700;margin:18px 0 6px}.login input{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}.login button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700}.login .err{color:#D9534F;font-size:14px;min-height:1.6em;margin:8px 0 0}.login svg{width:56px;height:56px}:is(.adm,.login) .rnd{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}:is(.adm,.login) .rnd button{border:0;background:transparent;padding:10px 16px;font-size:16px}:is(.adm,.login) .rnd button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}:is(.adm,.login) .rnd button:disabled{opacity:.4;cursor:default}:is(.adm,.login) .tools{display:flex;flex-wrap:wrap;gap:10px}:is(.adm,.login) .rail button.out{margin-top:auto;border:1px solid #4a4b42;background:transparent;color:#f1efe6;border-radius:12px;padding:10px 14px;font-size:16px;text-align:left}
+@media(max-width:720px){:is(.adm,.login) .rail button.out{margin:0}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:clamp(16px,3vw,28px) 16px 40px}
+.crew{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.crew .m{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.crew .m:nth-child(2){animation-delay:.4s}.crew .m:nth-child(3){animation-delay:.8s}.crew .m:nth-child(4){animation-delay:1.2s}.crew .m:nth-child(5){animation-delay:1.6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.card.fold{padding-top:0;padding-bottom:0}.fold>details>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:18px 0}.fold>details>summary::-webkit-details-marker{display:none}.fold>details>summary h2{flex:1;margin:0;font-size:22px;font-weight:700}.fold>details[open]{padding-bottom:20px}
+.fold .bt{font-size:16px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;white-space:nowrap}.fold .bt::after{content:"點開看"}.fold details[open] .bt::after{content:"收起"}
+.card.fold{transition:border-color .2s,box-shadow .2s,transform .2s}
+.card.fold:hover{border-color:#cfc9b8;box-shadow:0 6px 18px rgba(37,38,37,.06);transform:translateY(-1px)}
+.fold>details>summary h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:middle;position:relative;top:-2px;background:var(--fc)}
+.fold:nth-of-type(2){--fc:#FF7B47}.fold:nth-of-type(3){--fc:#FFC435}.fold:nth-of-type(4){--fc:#22B6C9}.fold:nth-of-type(5){--fc:#FF5F5F}
+.fold .bt{transition:background .2s,color .2s,border-color .2s}
+.fold>details>summary:hover .bt{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fold>details[open]>summary .bt,.fold>details[open]>summary:hover .bt{background:#5BD495;border-color:#5BD495;color:#252625}
+.fold details[open]>summary~*{animation:foldin .35s ease both}
+@keyframes foldin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card.fold,.card.fold:hover{transition:none;transform:none}.fold details[open]>summary~*{animation:none}}
+.evl{display:block;margin-bottom:8px}
+small{font-size:14px}
+.why{display:block;text-align:right;font-size:14px;color:var(--mute);margin:-6px 0 12px}
+#v-intro[data-s="0"] [data-s="2"],#v-intro[data-s="2"] [data-s="0"],#v-intro[data-s="3"] [data-s],#v-intro[data-s="3"] #i-tips,#v-intro[data-s="1"] [data-s],#v-intro[data-s="1"] #i-tips{display:none}
+.round{display:inline-block;background:var(--g);padding:3px 12px;border-radius:999px;font-size:14px}
+</style>
+<main id="v-intro" class="view" data-stage="0">
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,26px);margin-top:16px}
+.card>h2{font-size:22px;font-weight:700;margin:0 0 14px}
+.card.first{margin-top:0}
+.card.first h1{font-size:28px;font-weight:700;margin:10px 0 18px}
+.card.first h1 em{font-style:normal;background:linear-gradient(transparent 62%,#FFC43580 62%)}
+.chat2{display:flex;flex-direction:column;gap:10px}
+.ln2{display:flex;align-items:flex-end;gap:10px;max-width:92%;opacity:0;animation:pop .4s ease-out forwards}
+.ln2:nth-child(2){animation-delay:.25s}.ln2:nth-child(3){animation-delay:.5s}.ln2:nth-child(4){animation-delay:.75s}
+.ln2 .av{width:40px;height:40px;flex:none}
+.ln2 p{margin:0;background:var(--bg);border-radius:18px 18px 18px 4px;padding:9px 14px;font-size:16px;line-height:1.6}
+.hostln{align-self:flex-end;flex-direction:row-reverse;animation-delay:1s!important}
+.hostln p{background:color-mix(in srgb,#5BD495 30%,var(--card));border-radius:18px 18px 4px 18px}
+.hostln p b{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.start{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.stamp{display:inline-flex;align-items:baseline;gap:3px;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:14px;white-space:nowrap}
+.stamp b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:3px}
+.go2{flex:1;min-width:180px;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700}
+.start .note{flex-basis:100%;margin:0}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pts div{background:var(--bg);border-radius:14px;padding:14px;font-size:14px;line-height:1.55}
+.pts b{display:block;font-size:16px;margin-bottom:4px}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.path::before{content:"";position:absolute;left:12%;right:12%;top:21px;border-top:2px dashed var(--line)}
+.path li{position:relative;text-align:center;font-size:14px;line-height:1.5;padding:0 4px}
+.dotn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:16px;font-weight:700;position:relative}
+.path .now .dotn{background:#5BD495;border-color:#5BD495;color:#252625}
+.path b{display:block;font-size:16px}
+.dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dl div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5}
+.dl b{display:block;font-size:16px}
+.demo{margin-top:16px;padding:4px 16px 8px;border:1px dashed var(--mute);border-radius:16px}
+.demo .note{margin:10px 0 0}
+.ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ask span{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px}
+.sub{font-size:16px;font-weight:700;margin:20px 0 0}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.tl li{font-size:14px;line-height:1.55;padding-left:28px;position:relative}
+.tl li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#5BD495;color:#252625;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tl b{display:block;font-size:16px}
+@media(max-width:640px){.pts,.dl,.tl{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr);gap:14px}.path::before{left:21px;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed var(--line)}.path li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;text-align:left;align-items:center}.dotn{margin:0;grid-row:span 2}.ln2{max-width:100%}}
+@media (prefers-reduced-motion:reduce){.ln2{opacity:1}}
+</style>
+<div class="wrap">
+<nav class="tline" aria-label="審查時間線"></nav>
+<section class="card first">
+<span class="round" id="i-round">第一輪　專家審查</span>
+<h1>來幫評核教師的題目<em>把關</em>吧！</h1>
+<div class="chat2">
+<div class="ln2"><svg class="av" data-c="o" viewBox="0 0 100 100" aria-hidden="true"></svg><p>欸，我們職類評教師用的表單，跟別的職類都不一樣耶？</p></div>
+<div class="ln2"><svg class="av" data-c="y" viewBox="0 0 100 100" aria-hidden="true"></svg><p>對啊，全院含醫師 14 個職類，只有 6 個在用 CFD 上的院級問卷。</p></div>
+<div class="ln2"><svg class="av" data-c="r" viewBox="0 0 100 100" aria-hidden="true"></svg><p>而且舊題目比較像在評上課，可是我們平常都在臨床現場帶學生。</p></div>
+<div class="ln2"><svg class="av" data-c="t" viewBox="0 0 100 100" aria-hidden="true"></svg><p>所以這次要修一份醫師和醫事職類都能用的，當作全院的共同語言。</p></div>
+<div class="ln2 hostln"><svg class="av" data-c="g" viewBox="0 0 100 100" aria-hidden="true" style="width:52px;height:52px"></svg><p id="i-host"><span class="evl">這次修訂也呼應教學醫院評鑑 5.2.1、6.1.3、6.2.3 與臨培計畫對教師教學評估機制的要求。</span><b>題目是否適用於貴職類的臨床教學，想請您幫忙看看！</b>請幫忙逐題打分，您的意見會直接拿來修第二輪的題目。</p></div>
+</div>
+<div class="start" data-s="0">
+<span class="stamp">還剩<b id="cd-d">--</b>天<b id="cd-h">--</b>時<b id="cd-m">--</b>分</span>
+<button class="go2" type="button" data-go="survey">好，我來評</button>
+<p class="note">約 20～30 分鐘，會自動暫存，可以分次填。截止：<span id="due-txt">--</span>。</p>
+</div>
+<div class="start" data-s="2">
+<span class="stamp">第二輪還剩<b id="cd3-d">--</b>天</span>
+<button class="go2" type="button" data-go="r2">前往第二輪</button>
+<p class="note">每題上方有第一輪結果，看完再重新評分，同樣會自動暫存，可以分次填。</p>
+</div>
+</section>
+
+<section class="card fold">
+<details><summary><h2>先認識一下這份問卷</h2><span class="bt"></span></summary>
+<div class="pts">
+<div><b>誰會填？</b>受訓學員用它來評帶自己的臨床教師，以形成性回饋為主，目的是幫教師看見自己的帶教表現。評題目時，請想像學員拿到這題會怎麼作答。</div>
+<div><b>題目從哪來？</b>依師資培育中心擬定的初階、進階教師核心能力設計，並參考 MCTQ(Stalmeijer 等，2010)與 Copeland 和 Hewson(2000)的臨床教學評估工具。</div>
+<div><b>為什麼找您？</b>您是由貴職類教學訓練計畫主持人推薦的專家，每個職類至少一位，您的看法代表貴職類的臨床帶教現場。</div>
+</div>
+</details>
+</section>
+
+<section class="card fold">
+<details><summary><h2>兩輪怎麼進行？</h2><span class="bt"></span></summary>
+<ol class="path" id="i-path">
+<li><span class="dotn">1</span><b>第一輪</b>逐題評分，寫下修改建議</li>
+<li><span class="dotn">2</span><b>彙整</b>整理分數和各職類意見，匿名回饋給所有專家</li>
+<li><span class="dotn">3</span><b>第二輪</b>看完彙整和修訂版題目，再評一次</li>
+<li><span class="dotn">4</span><b>定案</b></li>
+</ol>
+</details>
+</section>
+
+<section class="card fold">
+<details><summary><h2>怎麼評？每題看四件事</h2><span class="bt"></span></summary>
+<div class="dl">
+<div><b>相關性</b>真的在評教師的教學嗎</div>
+<div><b>清晰度</b>各職類讀起來意思一樣嗎</div>
+<div><b>可觀察性</b>學生看得到教師這樣做嗎</div>
+<div><b>共通適用性</b>放在您們職類也適用嗎</div>
+</div>
+<div class="demo">
+<p class="note" style="margin:10px 0 0">填答時長這樣，可以先按按看</p>
+<div class="rate" style="margin-top:6px"><div class="row" id="demorow"><div class="lb"><b>相關性</b><span>是否評量臨床教師的教學表現</span></div><div class="opts"><button type="button" aria-pressed="false">1<small>不適合</small></button><button type="button" aria-pressed="false">2<small>大幅修改</small></button><button type="button" aria-pressed="false">3<small>大致適合</small></button><button type="button" aria-pressed="true">4<small>適合</small></button></div></div></div>
+<p class="note">1 不適合、2 需大幅修改、3 大致適合但需小修、4 適合。</p>
+</div>
+<h3 class="sub">寫意見時，可以想想這些</h3>
+<div class="ask"><span>用語有沒有哪個職類看不懂、不適用？</span><span>一題裡是不是混了兩個概念？</span><span>有沒有遺漏重要的教學行為？</span><span>您會建議怎麼改寫？</span></div>
+<p class="note" style="margin:12px 0 0">量尺頁還會請您對學員用的 10 分制量尺提供意見，例如採 10 分制或 5 分制。分數切得越細，每個分數的描述就要越清楚，可以一併考量。</p>
+</details>
+</section>
+
+<section class="card fold" id="i-tips">
+<details><summary><h2>開始前的小提醒</h2><span class="bt"></span></summary>
+<ul class="tl" data-s="0">
+<li><b>分三個面向</b>知識 3 題、技能 4 題、態度 3 題，再加開放題、量尺和整體意見，其中量尺意見是必填。</li>
+<li><b>記得按送出</b>會自動暫存，可以分次填，但最後要按「送出第一輪」才算完成。</li>
+<li><b>姓名保密</b>只有教學部承辦人知道是誰填的，回饋給其他專家時不會出現姓名。</li>
+</ul>
+<ul class="tl" data-s="2">
+<li><b>每題都要重評</b>第一輪結果放在每題上方，看完再重新評分，達到共識的題目也要評。</li>
+<li><b>記得按送出</b>會自動暫存，可以分次填，但最後要按「送出第二輪」才算完成。</li>
+<li><b>姓名保密</b>只有教學部承辦人知道是誰填的，回饋給其他專家時不會出現姓名。</li>
+</ul>
+</details>
+</section>
+</div>
+</main>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.toprow b{font-size:16px}
+.saved{color:var(--mute);font-size:14px;white-space:nowrap}
+.dots{display:flex;gap:4px;padding:2px;overflow-x:auto;scrollbar-width:none}.dots::-webkit-scrollbar{display:none}
+.cheer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;font-size:14px;color:var(--mute)}
+.stat{margin-left:auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px}.stat b{color:var(--ink)}
+.stat.sent{background:color-mix(in srgb,#5BD495 30%,var(--card));border-color:transparent;color:var(--ink)}
+.subnote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:16px}.cheer .av{width:28px;height:28px}
+.dg{flex:none;display:flex;align-items:center;gap:3px;border-radius:999px;padding:3px 4px 3px 8px}
+.dg small{font-size:14px;margin-right:1px;white-space:nowrap}
+.band{display:block;margin:calc(-1*clamp(16px,3vw,24px)) calc(-1*clamp(16px,3vw,24px)) 14px;padding:12px clamp(16px,3vw,24px);border-radius:21px 21px 0 0;font-size:14px}
+.band b{font-size:16px;margin-right:8px}
+.qname{margin:0;font-size:16px;font-weight:700}.qn{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:8px}
+.dots button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.dots button.ok{background:var(--g);border-color:transparent}
+.dots button.cur{box-shadow:inset 0 0 0 2px var(--ink)}
+.dots button.txt{width:auto;border-radius:999px;padding:0 9px;white-space:nowrap}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);overflow:hidden}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:16px;font-weight:700;padding:2px 12px;border-radius:999px}
+.qno{font-size:14px;color:var(--mute)}
+.q h2{font-size:22px;font-weight:700;line-height:1.4;margin:6px 0 4px}
+.q .desc{margin:0}
+.rate{border-top:1px solid var(--line);margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .lb b{display:block;font-size:16px;line-height:1.35}.row .lb>span:not(.r1){font-size:16px;line-height:1.4;display:block}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.opts button{min-height:56px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:16px;font-weight:700;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.opts button small{font-size:14px;font-weight:400;white-space:nowrap}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row.miss{background:color-mix(in srgb,#FF5F5F 12%,transparent);border-radius:10px;padding-inline:8px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center;font-size:14px;line-height:1.35}
+.strip div{background:var(--bg);border-radius:10px;padding:6px 2px}.strip b{display:block;font-size:16px}
+.cmt{margin-top:14px}.cmt.miss textarea{border-color:#D9534F;background:color-mix(in srgb,#FF5F5F 8%,var(--bg))}.cmt h3{font-size:16px;font-weight:700;margin:0 0 4px}.cmt .note{font-weight:400;margin-left:4px}.hint{margin:0 0 8px;font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.5 inherit;font-family:inherit;padding:10px 12px}
+.big textarea{min-height:110px}
+.navbar{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:10px 0 12px;display:flex;gap:10px}
+.navbar button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.navbar .next{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.navbar button:disabled{opacity:.4;cursor:default}
+.warn{display:none;margin-top:10px;background:color-mix(in srgb,#FF5F5F 14%,var(--card));border-radius:14px;padding:10px 14px;font-size:16px}
+.warn.on{display:block}
+.warn a{color:inherit;font-weight:700}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main id="v-survey" class="view" data-stage="0">
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+<nav class="tline" aria-label="審查時間線"></nav>
+<div class="top">
+<div class="dots" id="dots" aria-label="題目導覽"></div>
+<div class="cheer"><svg class="av" id="cheerav" viewBox="0 0 100 100" aria-hidden="true"></svg><span id="cheer"></span><span class="stat" id="saved"></span></div>
+</div>
+<article class="q" id="qcard"></article>
+<div class="warn" id="warn" role="alert"></div>
+<div class="navbar"><button type="button" id="prev">上一題</button><button type="button" class="next" id="next">下一題</button></div>
+</div>
+</main>
+<style>
+.donecard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,40px);text-align:center}
+.donecard h1{font-size:28px;font-weight:700;margin-top:6px}
+.donecard p{color:var(--ink);margin:10px auto 0;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;text-align:left}
+.facts div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:16px}
+.facts b{display:block;font-size:16px}
+.ghost{display:inline-block;margin-top:20px;padding:0 22px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:700}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px);margin-top:16px}
+.sum h2{font-size:16px;font-weight:700}
+.sg{border-radius:14px;padding:8px 14px;margin-top:12px;font-size:14px}
+.sg b{font-size:16px;margin-right:8px}
+.sr,.sh{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,48px) 64px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sh{font-size:14px;color:var(--mute);text-align:center;padding:8px 0 4px}
+.sh span:first-child{text-align:left}
+.sr .nm b{font-size:16px}.sr .nm .qn{margin-right:6px}
+.sr .nm p{margin:2px 0 0;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:10px;background:var(--bg);padding:6px 0}
+.sc.no{font-weight:400;font-size:14px;color:#D9534F;background:color-mix(in srgb,#FF5F5F 12%,transparent)}
+.ed{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;padding:0 14px;font-size:16px;font-weight:700;white-space:nowrap}
+.sr.wide{grid-template-columns:minmax(0,1fr) 64px}
+@media(max-width:560px){.sh{display:none}.sr{grid-template-columns:repeat(4,minmax(0,1fr)) 64px}.sr .nm{grid-column:1/-1}.sr.wide{grid-template-columns:minmax(0,1fr) 64px}.sr.wide .nm{grid-column:auto}.sc::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--mute)}}
+</style>
+<main id="v-done" class="view" data-stage="0">
+<div class="wrap">
+<nav class="tline" aria-label="審查時間線"></nav>
+<section class="donecard">
+<svg class="crew" id="crew2" viewBox="0 0 520 200" role="img" aria-label="吉祥物慶祝"></svg>
+<h1>第一輪已送出，謝謝您</h1>
+<p>您的評分和意見已經收到。截止前如果想修改，打開同一個連結就能回到填答頁。</p>
+<div class="facts">
+<div><b>本輪截止</b><span id="due2">--</span></div>
+<div><b>第二輪預計開放</b><span id="r2open">--</span></div>
+</div>
+<button class="ghost" type="button" data-go="survey">回去修改答案</button>
+</section>
+<section class="sum">
+<h2>您的填答總覽</h2>
+<p class="note" style="margin:2px 0 12px">點「修改」直接回到那一題，截止前都可以改。</p>
+<div id="sum"></div>
+</section>
+</div>
+</main>
+<main id="v-done2" class="view" data-stage="2" data-here="2">
+<div class="wrap">
+<nav class="tline" aria-label="審查時間線"></nav>
+<section class="donecard">
+<svg class="crew" id="crew3" viewBox="0 0 520 200" role="img" aria-label="吉祥物慶祝"></svg>
+<h1>第二輪已送出，謝謝您</h1>
+<p>您的第二輪評分和意見已經收到，截止前如果想修改，打開同一個連結就能回到填答頁。</p>
+<button class="ghost" type="button" data-go="r2">回去修改答案</button>
+</section>
+</div>
+</main>
+<main id="v-mine" class="view" data-stage="2" data-here="0">
+<div class="wrap">
+<nav class="tline" aria-label="審查時間線"></nav>
+<section class="card first">
+<span class="round">第一輪・已截止</span>
+<h1>我的第一輪答案</h1>
+<p class="note" style="margin:-8px 0 12px">第一輪已截止，這裡只能查看。想知道大家怎麼評、為什麼這樣修改，點每題的「看結果」。</p>
+<div class="sh"><span>題目</span><span>相關</span><span>清晰</span><span>觀察</span><span>共通</span><span></span></div>
+<div id="mine"></div>
+</section>
+</div>
+</main>
+<main id="v-r1res" class="view" data-stage="2" data-here="1">
+<style>
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.big3 div{background:var(--bg);border-radius:14px;padding:14px;font-size:14px}
+.big3 b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.stl{list-style:none;margin:0;padding:0}
+.stl .ah{font-size:14px;color:var(--mute);padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.stl .ah b{font-size:16px;color:var(--ink);margin-right:6px}
+.stl li.ri2{border-bottom:1px solid var(--line)}
+.ri2>details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;font-size:16px;cursor:pointer;list-style:none}
+.ri2 summary::-webkit-details-marker{display:none}
+.ri2>details>summary::after{content:"＋";color:var(--mute);font-size:16px;width:16px;text-align:center}
+.ri2>details[open]>summary::after{content:"－"}
+.why3{padding:0 0 14px}
+.why3 p{margin:0 0 10px;font-size:14px}
+.why3 li.own{background:color-mix(in srgb,#5BD495 22%,transparent);border-radius:8px;padding:2px 6px;list-style:none;margin-left:-1.2em}
+.cmh{font-weight:700;color:var(--ink);margin:12px 0 4px!important;font-size:14px}
+.why3 ul{margin:0;padding-left:1.2em;font-size:14px}.why3 li{margin:4px 0}.why3 small{color:var(--mute);margin-right:6px}
+.stl .qn{color:var(--ink);margin-right:8px}
+.chip{font-size:14px;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.chip.keep{background:color-mix(in srgb,#5BD495 30%,var(--card))}
+.chip.edit{background:color-mix(in srgb,#FFC435 34%,var(--card))}
+.chip.rev{background:color-mix(in srgb,#D9534F 16%,var(--card));color:#D9534F}
+.lg2{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:14px;color:var(--mute)}
+.themes{list-style:none;margin:0;padding:0;counter-reset:t}
+.themes li{counter-increment:t;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);font-size:16px}
+.themes li:last-child{border-bottom:0}
+.themes li::before{content:counter(t);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.themes small{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:640px){.big3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+<nav class="tline" aria-label="審查時間線"></nav>
+<section class="card first">
+<span class="round">第一輪結果</span>
+<h1>謝謝大家！第一輪的結果出爐了</h1>
+<div class="chat2">
+<div class="ln2 hostln" style="align-self:flex-start;flex-direction:row;animation-delay:0s!important"><svg class="av" data-c="g" viewBox="0 0 100 100" aria-hidden="true" style="width:52px;height:52px"></svg><p id="r1host"></p></div>
+</div>
+<div class="big3" style="margin-top:18px">
+<div>回覆專家<b id="r1n">--</b><span id="r1j">--</span></div>
+<div>達到共識<b id="r1ok">--</b>文字未改或依意見修字</div>
+<div>未達共識<b id="r1rev">--</b>修改後再評，第二輪的重點</div>
+</div>
+<div class="start">
+<span class="stamp">第二輪還剩<b id="cd2-d">--</b>天</span>
+<button class="go2" type="button" data-go="r2">看完了，開始第二輪</button>
+<p class="note">第二輪大約 15 分鐘，同樣會自動暫存。</p>
+</div>
+</section>
+
+<section class="card">
+<h2>每題的結果</h2>
+<p class="note" style="margin:-6px 0 6px">點題目可以看到四項的結果、您上次給的分數、專家意見和修改方式。</p>
+<ul class="stl" id="stl"></ul>
+<div class="lg2"><span><span class="chip keep">達共識(文字未改)</span> 四項都過門檻，維持原文</span><span><span class="chip edit">達共識(依意見修字)</span> 四項都過門檻，依意見修改用字</span><span><span class="chip rev">未達共識(修改後再評)</span> 有項目沒過門檻，改寫後請大家再評</span></div>
+<p class="note" style="margin:10px 0 0" id="r1def"></p>
+</section>
+
+<section class="card" id="themes-card">
+<h2>大家最常提到的三件事</h2>
+<ul class="themes" id="themes"></ul>
+</section>
+
+<section class="card">
+<h2>專家們對量尺的意見</h2>
+<ul class="cmts" id="r1sc"></ul>
+<p class="note" style="margin:10px 0 0">10 分制或 5 分制怎麼決定尚未定案，這段說明待教學部確認後補上。</p>
+</section>
+</div>
+</main>
+
+<main id="v-r2" class="view" data-stage="2" data-here="2">
+<style>
+.diff{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.6}
+.diff .lb2{display:block;font-size:14px;color:var(--mute)}
+.diff del{color:#D9534F;text-decoration-thickness:2px}
+.diff ins{text-decoration:none;background:color-mix(in srgb,#5BD495 34%,transparent);border-radius:4px;padding:0 2px}
+.diff+.diff{margin-top:8px}
+.diff p{margin:0}.diff p+.lb2{margin-top:10px}
+.why2{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.r2sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.r2sec>h3{font-size:16px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.r2sec>h3 i{font-style:normal;display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;align-items:center;justify-content:center}
+.r1t{width:100%;border-collapse:collapse;font-size:16px}
+.r1t th{font-size:14px;font-weight:400;color:var(--mute);text-align:center;padding:4px}
+.r1t th:first-child,.r1t td:first-child{text-align:left}
+.r1t td{text-align:center;padding:8px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.r1t tr.bad td{background:color-mix(in srgb,#FF5F5F 14%,var(--card))}
+.r1t tr.bad td:first-child{border-radius:8px 0 0 8px}.r1t tr.bad td:last-child{border-radius:0 8px 8px 0}
+.r1t .x{color:#D9534F;font-size:14px;font-weight:700;margin-left:4px}
+.r1t .me{font-weight:700}
+.badline{font-size:14px;margin:8px 0 0;background:color-mix(in srgb,#FF5F5F 14%,var(--card));border-radius:10px;padding:8px 10px}
+.exp{font-size:14px;color:var(--mute);margin:8px 0 0}
+.hlp{margin-top:8px}.hlp summary{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer;list-style:none}
+.hlp summary::-webkit-details-marker{display:none}
+.hlp summary::before{content:"?";display:inline-flex;width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.hlp p{margin:6px 0 0;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.op li.own{background:color-mix(in srgb,#5BD495 22%,transparent);border-radius:8px;padding:2px 6px}
+.op{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.op summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.op summary::-webkit-details-marker{display:none}
+.op summary .t{flex:1;min-width:0}.op summary b{display:block;font-size:16px}
+.op summary .pv{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op[open] summary .pv{display:none}
+.op summary .bt{font-size:16px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;white-space:nowrap}
+.op summary .bt::after{content:"點開看"}.op[open] summary .bt::after{content:"收起"}
+.op summary .bt{transition:background .2s,color .2s,border-color .2s}.op summary:hover .bt{background:var(--ink);color:#fff;border-color:var(--ink)}.op[open]>summary .bt,.op[open]>summary:hover .bt{background:#5BD495;border-color:#5BD495;color:#252625}
+.op ul{margin:0;padding:0 12px 10px 2em}
+.op li{font-size:16px;margin:6px 0}
+.op small{color:var(--mute);font-size:14px;margin-right:6px}
+</style>
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+<nav class="tline" aria-label="審查時間線"></nav>
+<div class="top">
+<div class="dots" id="dots2" aria-label="第二輪題目導覽"></div>
+<div class="cheer"><svg class="av" id="cheerav2" viewBox="0 0 100 100" aria-hidden="true"></svg><span id="cheer2"></span><span class="stat" id="saved2"><b>尚未送出</b></span></div>
+</div>
+<article class="q" id="qcard2"></article>
+<div class="warn" id="warn2" role="alert"></div>
+<div class="navbar"><button type="button" id="prev2">上一題</button><button type="button" class="next" id="next2">下一題</button></div>
+</div>
+</main>
+<main id="v-msg" class="view on">
+<div class="wrap"><section class="card first" style="text-align:center"><h1 id="m-title">載入中…</h1><p id="m-text" class="note" style="margin-top:12px">正在讀取您的問卷，請稍候。</p></section></div>
+</main>
+<script>
+/* ===== 連線設定：部署 Apps Script 後，把網址貼在這裡(專家端和管理端共用) ===== */
+window.CVI_API='請貼上Apps Script網頁應用程式網址';
+window.isAdm=()=>/^#(admin|analysis)/.test(location.hash);
+</script>
+<script>
+{
+const API=window.CVI_API;
+const CODE=(new URLSearchParams(location.search).get('c')||'').trim();
+
+/* ===== 吉祥物 ===== */
+const COL={o:'#FF7B47',y:'#FFC435',r:'#FF5F5F',g:'#5BD495',t:'#22B6C9'};
+const BODY='M22 12C9 14 6 28 6 46C6 64 10 76 22 80L12 96L36 83C58 86 86 84 92 62C97 42 95 16 72 10C54 6 38 9 22 12Z';
+function mascot(c,x,y,s,o={}){
+  const px=o.look||0,nose=o.nose,flip=o.flip?`translate(100 0) scale(-1 1)`:'';
+  const md=o.mood||(o.happy?4:3),dy=nose?7:0;
+  const M={4:`<path d="M40 60Q50 76 62 59Z" fill="#221a35"/>`,3:`<path d="M43 60Q50 72 58 58Z" fill="#221a35"/>`}[md];
+  return `<g class="m" transform="translate(${x} ${y}) scale(${s})"><g transform="${flip}"><path d="${BODY}" fill="${c}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/></g>`+
+  `<circle cx="36" cy="40" r="12" fill="#fff"/><circle cx="64" cy="38" r="12" fill="#fff"/><circle class="pu" data-x="${38+px}" data-y="${41}" cx="${38+px}" cy="${41}" r="6.5" fill="#221a35"/><circle class="pu" data-x="${66+px}" data-y="${39}" cx="${66+px}" cy="${39}" r="6.5" fill="#221a35"/>`+
+  (nose?`<circle cx="50" cy="${nose}" r="7.5" fill="#E63946"/><circle cx="47.5" cy="${nose-2.5}" r="2.2" fill="#fff" fill-opacity=".7"/>`:'')+
+  `<g transform="translate(0 ${dy})">${M}</g></g>`;
+}
+function crew(id,happy){
+  document.getElementById(id).innerHTML=mascot(COL.o,10,40,1.35,{look:2,happy})+mascot(COL.r,385,30,1.3,{look:-2,flip:1,happy})+mascot(COL.t,300,72,1.15,{look:-1,happy})+mascot(COL.y,180,4,1.55,{happy})+mascot(COL.g,95,78,1.2,{look:2,nose:54,happy:1});
+}
+crew('crew2',1);crew('crew3',1);
+const MC={o:['o',{look:2}],y:['y',{}],r:['r',{look:-2,flip:1}],t:['t',{look:-1}],g:['g',{nose:54,happy:1}]};
+document.querySelectorAll('.av[data-c]').forEach(s=>{const [c,o]=MC[s.dataset.c];s.innerHTML=mascot(COL[c],0,0,1,o)});
+let raf=0;
+document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+  document.querySelectorAll('#v-intro.on svg').forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3.5,d/40);
+    s.querySelectorAll('.pu').forEach(p=>{p.setAttribute('cx',+p.dataset.x+dx/d*k);p.setAttribute('cy',+p.dataset.y+dy/d*k)})})})});
+document.querySelectorAll('#demorow button').forEach(b=>b.onclick=()=>document.querySelectorAll('#demorow button').forEach(y=>y.setAttribute('aria-pressed',y===b)));
+document.getElementById('cheerav').innerHTML=mascot(COL.g,0,0,1,{nose:54,happy:1});
+document.getElementById('cheerav2').innerHTML=mascot(COL.g,0,0,1,{nose:54,happy:1});
+
+/* ===== 共用 ===== */
+const pad=n=>String(n).padStart(2,'0');
+const WK='日一二三四五六';
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let OFF=0;const now=()=>Date.now()+OFF;            // 以伺服器時間為準
+const md=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日`};
+const mdw=t=>`${md(t)}(${WK[new Date(t).getDay()]})`;
+const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const daysTo=t=>Math.max(0,Math.floor((t-now())/864e5));
+const num=x=>x==null?'—':String(Math.round(x*100)/100);
+const DIMS=[['rel','相關性','是否評量臨床教師的教學表現'],['cla','清晰度','不同職類能否以相同方式理解'],['obs','可觀察性','學生與同儕是否有機會觀察'],['gen','共通適用性','是否適用於貴職類的臨床教學']];
+const DK=DIMS.map(d=>d[0]),DN=['相關','清晰','觀察','共通'];
+const LEG=['不適合','大幅修改','大致適合','適合'];
+const AREA={知識:['知識','傳遞臨床知識與思考','var(--y)'],技能:['技能','教學技巧','var(--b)'],態度:['態度','教學態度與專業典範','var(--p)'],開放:['開放題','學員以文字回饋','var(--v)']};
+async function api(body){
+  const r=body?await fetch(API,{method:'POST',body:JSON.stringify(body)}):await fetch(`${API}?action=state&c=${encodeURIComponent(CODE)}`);
+  if(!r.ok)throw new Error('http '+r.status);
+  return r.json();
+}
+function msg(title,text){
+  document.getElementById('m-title').textContent=title;document.getElementById('m-text').textContent=text;
+  document.querySelectorAll('main.view').forEach(m=>m.classList.toggle('on',m.id==='v-msg'));
+}
+
+/* ===== 資料 ===== */
+let D=null,PH='r1',Q=[],SC=0,ALL=0,N=0,st={i:0,a:{},saved:null,sub:false};
+let I2=[],r2i=0,r2a={},r2sub=false,r2saved='',REV={},ST={},NX=0,NEED=0,THR=0.78,AP='四項都';
+const inArea=i=>{const ar=Q[i][0],g=Q.map((q,k)=>k).filter(k=>Q[k][0]===ar);return [g.indexOf(i)+1,g.length]};
+const A=i=>st.a[i]||(st.a[i]={r:{},txt:'',t2:''});
+const dimsOf=i=>i<Q.length&&Q[i][0]!=='開放'?DIMS:[];
+const rated=i=>dimsOf(i).length>0||i===SC;
+const done=i=>i===SC?!!A(i).txt.trim():dimsOf(i).every(d=>A(i).r[d[0]]);
+const label=i=>i<Q.length?(Q[i][0]==='開放'?'開放題':`${Q[i][0]}　${inArea(i).join('／')}`):i===SC?'10 分制量尺':'整體意見';
+
+function fromApi1(a){
+  st.a={};Q.forEach((q,i)=>{const x=(a.items||{})[q[3]]||{};st.a[i]={r:Object.assign({},x.r||{}),txt:x.txt||'',t2:''}});
+  st.a[SC]={r:{},txt:a.scale||'',t2:''};st.a[ALL]={r:{},txt:(a.overall||{}).miss||'',t2:(a.overall||{}).other||''};
+}
+function toApi1(){
+  const items={};Q.forEach((q,i)=>{const x=A(i);items[q[3]]={r:x.r,txt:x.txt}});
+  return {items,scale:A(SC).txt,overall:{miss:A(ALL).txt,other:A(ALL).t2}};
+}
+function toApi2(){
+  const items={};I2.forEach(q=>{const x=r2a[q.no]||{},r={};DK.forEach(k=>{if(x[k])r[k]=x[k]});items[q.no]={r,txt:x.t||''}});
+  return {items};
+}
+
+/* ===== 自動暫存(停止輸入 1.2 秒後送到伺服器) ===== */
+const timers={};
+function queue(round){
+  clearTimeout(timers[round]);
+  try{localStorage.setItem(`cvi-${CODE}-r${round}`,JSON.stringify({a:round===1?toApi1():toApi2(),t:Date.now()}))}catch(e){}
+  paintStat(round,'saving');
+  timers[round]=setTimeout(()=>push(round,false),1200);
+}
+async function push(round,submit){
+  clearTimeout(timers[round]);
+  try{
+    const r=await api({action:submit?'submit':'save',c:CODE,round,a:round===1?toApi1():toApi2()});
+    if(r.ok){
+      try{localStorage.removeItem(`cvi-${CODE}-r${round}`)}catch(e){}
+      if(round===1){st.saved=hm(r.saved);st.sub=r.sub}else{r2saved=hm(r.saved);r2sub=r.sub}
+      paintStat(round);return r;
+    }
+    if(r.error==='closed'){paintStat(round,'closed');return r}
+    if(r.error==='missing')return r;
+    throw new Error(r.error);
+  }catch(e){paintStat(round,'fail');timers[round]=setTimeout(()=>push(round,false),15000);return {ok:false,error:'net'}}
+}
+function paintStat(round,mode){
+  const sv=document.getElementById(round===1?'saved':'saved2'),sub=round===1?st.sub:r2sub,t=round===1?st.saved:r2saved;
+  sv.classList.toggle('sent',!!sub&&!mode);
+  sv.innerHTML=mode==='saving'?'儲存中…':mode==='fail'?'<b>暫存失敗</b>・請檢查網路，稍後自動重試':mode==='closed'?'<b>這一輪已截止</b>・剛才的修改沒有存到':
+    sub?`✓ 已送出${t?'・修改已存 '+t:''}`:`<b>尚未送出</b>${t?'・已暫存 '+t:''}`;
+}
+
+/* ===== 第一輪填答 ===== */
+function paintTop(){
+  paintStat(1);
+  const grp=[['知識'],['技能'],['態度'],['開放']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g)]).filter(x=>x[1].length);grp.push(['',[SC]],['',[ALL]]);
+  const dot=i=>`<button type="button" data-q="${i}" class="${rated(i)&&done(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'整體意見'}</button>`;
+  document.getElementById('dots').innerHTML=grp.map(([g,ix])=>(g?`<div class="dg" style="background:${AREA[g][2]}"><small>${g}</small>${ix.map(dot).join('')}</div>`:ix.map(dot).join(''))).join('');
+  const i=st.i;let m;
+  if(i===ALL)m='最後一頁了！';
+  else if(i===SC)m='題目都看完了，最後看一下量尺。';
+  else{const g=Q[i][0],[k,n]=inArea(i),prev=i>0?Q[i-1][0]:null;
+    m=g==='開放'?'三個面向都完成了！再看一題開放題。':(prev&&prev!==g&&prev!=='開放'?`${prev}面向完成！接著是${g}面向。`:(k===1&&i===0?`先從${g}面向開始，共 ${n} 題。`:(n-k?`${g}面向還剩 ${n-k} 題。`:`${g}面向最後一題。`)));}
+  document.getElementById('cheer').textContent=m;
+  const c=document.querySelector('#dots .cur'),dd=document.getElementById('dots');if(c)dd.scrollLeft=Math.max(0,c.offsetLeft-dd.offsetLeft-dd.clientWidth/2);
+}
+function rateBlock(dims,a){
+  return `<div class="rate">${dims.map(([k,n,h])=>`<div class="row" data-k="${k}"><div class="lb"><b>${n}</b><span>${h}</span></div><div class="opts" role="radiogroup" aria-label="${n}">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a.r[k]==v}" aria-label="${v} ${LEG[v-1]}">${v}<small>${LEG[v-1]}</small></button>`).join('')}</div></div>`).join('')}</div>`;
+}
+function moreBlock(i,a,full){
+  if(i===SC)return `<div class="cmt"><h3>意見<span class="note">(必填)</span></h3><p class="hint">此欄為必填。各職類專家的意見會彙整後，作為決定量尺的參考。</p><textarea id="txt" placeholder="請寫下您對量尺的意見">${esc(a.txt)}</textarea></div>`;
+  return `<div class="cmt"><h3>意見<span class="note">(選填)</span></h3>${full?`<p class="hint">例如：用語不適合哪些職類、是否有兩個概念混在一題、建議替代文字</p>`:''}<textarea id="txt" placeholder="${full?'請寫下您的意見或建議的題目文字':'請寫下您的意見'}">${esc(a.txt)}</textarea></div>`;
+}
+function card(){
+  const i=st.i,el=document.getElementById('qcard'),a=A(i);
+  document.getElementById('warn').classList.remove('on');
+  if(i===ALL){
+    el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--v)">整體意見</span><span class="qno">最後一頁</span></div><h2>整份問卷還有什麼建議？</h2><p class="desc">請從整份問卷來看，提供您的意見。</p>${st.sub?'':'<p class="subnote"><b>寫完請按下方「送出第一輪」。</b>系統會自動暫存，但只有按下送出，才算完成這一輪。</p>'}
+    <div class="big"><h3 style="font-size:16px;margin:14px 0 6px">是否遺漏重要的教學行為？</h3><textarea id="txt" placeholder="某些職類常見、但目前題目沒有涵蓋的教學行為">${esc(a.txt)}</textarea>
+    <h3 style="font-size:16px;margin:14px 0 6px">其他意見</h3><textarea id="t2" placeholder="例如題數、題目順序、三個面向的分法">${esc(a.t2)}</textarea></div>`;
+    el.querySelector('#t2').oninput=e=>{a.t2=e.target.value;queue(1)};
+  }else if(i===SC){
+    el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--v)">量尺</span><span class="qno">第 1–10 題共用</span></div><h2>10 分制量尺</h2><p class="desc">目前草案的第 1–10 題採用以下 10 分制量尺，請就這個量尺提供您的意見，例如採 10 分制或 5 分制較合適、各等級的描述是否清楚。</p>
+    <div class="strip"><div><b>劣</b>1–2 分</div><div><b>差</b>3–4 分</div><div><b>可</b>5–6 分</div><div><b>良</b>7–8 分</div><div><b>優</b>9–10 分</div><div><b>無法評估</b>沒有足夠機會觀察</div></div>
+    ${moreBlock(i,a,false)}`;
+  }else{
+    const [area,title,desc,no]=Q[i],ar=AREA[area]||AREA.開放,open=area==='開放';
+    el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div><p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`+
+    (open?'':rateBlock(DIMS,a))+moreBlock(i,a,!open);
+  }
+  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{a.r[r.dataset.k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));queue(1);paintTop()}));
+  const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1)};
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').textContent=i===ALL?'送出第一輪':'下一題';
+  paintTop();
+}
+function go(i){st.i=Math.max(0,Math.min(N-1,i));card();window.scrollTo({top:0})}
+document.getElementById('prev').onclick=()=>go(st.i-1);
+function showMiss(miss){
+  const w=document.getElementById('warn');
+  w.innerHTML='還有沒完成的：'+miss.map(i=>`<a href="#survey" data-q="${i}">${i===SC?'量尺意見':'第 '+Q[i][3]+' 題'}</a>`).join('、');w.classList.add('on');
+  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go(+x.dataset.q);document.querySelectorAll('#qcard .row').forEach(r=>{if(!A(st.i).r[r.dataset.k])r.classList.add('miss')});if(st.i===SC&&!A(SC).txt.trim())document.querySelector('#qcard .cmt').classList.add('miss')});
+}
+document.getElementById('next').onclick=async()=>{
+  if(st.i<ALL)return go(st.i+1);
+  const miss=Array.from({length:N},(_,i)=>i).filter(i=>rated(i)&&!done(i));
+  if(miss.length)return showMiss(miss);
+  const b=document.getElementById('next');b.disabled=true;b.textContent='送出中…';
+  const r=await push(1,true);b.disabled=false;b.textContent='送出第一輪';
+  const w=document.getElementById('warn');
+  if(r.ok){location.hash='done';return}
+  if(r.error==='missing'){return showMiss(r.miss.map(x=>x==='scale'?SC:Q.findIndex(q=>q[3]===x)).filter(x=>x>=0))}
+  w.textContent=r.error==='closed'?'這一輪已截止，無法送出。':'送出失敗，請檢查網路後再按一次「送出第一輪」。';w.classList.add('on');
+};
+document.getElementById('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.q)};
+
+function summary(){
+  const sc=(i,dims)=>dims.map(([k,n])=>{const v=A(i).r[k];return v?`<span class="sc" data-l="${n.slice(0,2)}">${v}</span>`:`<span class="sc no" data-l="${n.slice(0,2)}">未評</span>`}).join('');
+  const nm=(no,title,txt)=>`<div class="nm"><b>${no?`<span class="qn">${no}</span>`:''}${esc(title)}</b>${txt?`<p>意見：${esc(txt)}</p>`:''}</div>`;
+  const ed=i=>PH==='r1'?`<button type="button" class="ed" data-q="${i}">修改</button>`:'';
+  let h='';
+  ['知識','技能','態度'].forEach(g=>{
+    const ar=AREA[g];
+    h+=`<div class="sg" style="background:${ar[2]}"><b>${g}</b>${esc(ar[1])}</div><div class="sh"><span>題目</span>${DIMS.map(d=>`<span>${d[1].slice(0,2)}</span>`).join('')}<span></span></div>`;
+    Q.forEach((q,i)=>{if(q[0]===g)h+=`<div class="sr">${nm(q[3],q[1],A(i).txt)}${sc(i,DIMS)}${ed(i)}</div>`});
+  });
+  const oi=Q.findIndex(q=>q[0]==='開放');
+  h+=`<div class="sg" style="background:var(--v)"><b>開放題・量尺・整體意見</b></div>`;
+  if(oi>=0)h+=`<div class="sr wide">${nm(Q[oi][3],Q[oi][1],A(oi).txt||'未填')}${ed(oi)}</div>`;
+  h+=`<div class="sr wide">${nm('','量尺意見',A(SC).txt||'未填(必填)')}${ed(SC)}</div>`;
+  const al=A(ALL);
+  h+=`<div class="sr wide">${nm('','整體意見',[al.txt,al.t2].filter(Boolean).join('／')||'未填')}${ed(ALL)}</div>`;
+  const el=document.getElementById('sum');el.innerHTML=h;
+  el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{st.i=+b.dataset.q;location.hash='survey'});
+  document.querySelector('#v-done .ghost').style.display=PH==='r1'?'':'none';
+}
+
+/* ===== 第一輪結果與第二輪 ===== */
+const KL={keep:'達共識(文字未改)',edit:'達共識(依意見修字)',rev:'未達共識(修改後再評)'};
+const failOf=no=>(ST[no]||[]).filter(c=>c.counted&&!c.pass);
+const kindOf=no=>failOf(no).length?'rev':REV[no]?'edit':'keep';
+const qi=no=>Q.findIndex(q=>q[3]===no);
+/** 自動比對新舊文字，刪掉的字標 del，新加的字標 ins */
+function diffHtml(a,b){
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[];let i=0,j=0;
+  const add=(t,c)=>{const l=ops[ops.length-1];if(l&&l[0]===t)l[1]+=c;else ops.push([t,c])};
+  while(i<n&&j<m){if(a[i]===b[j]){add('=',a[i]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){add('-',a[i]);i++}else{add('+',b[j]);j++}}
+  while(i<n)add('-',a[i++]);while(j<m)add('+',b[j++]);
+  return ops.map(([t,c])=>t==='='?esc(c):t==='-'?`<del>${esc(c)}</del>`:`<ins>${esc(c)}</ins>`).join('');
+}
+const diffBlock=(html,top='')=>`<div class="diff"${top}><span class="lb2">修改前(劃線是刪掉的字)</span><p>${html.replace(/<ins>.*?<\/ins>/g,'')}</p><span class="lb2">修改後(綠底是新加的字)</span><p>${html.replace(/<del>.*?<\/del>/g,'')}</p></div>`;
+const myR=(no,d)=>{const x=((D.a1.items||{})[no]||{}).r||{};return x[DK[d]]||'—'};
+const resBlock=no=>{const s=ST[no]||[],cm=(D.cm1||{})[no]||[],fails=DIMS.filter((x,d)=>s[d]&&s[d].counted&&!s[d].pass).map(x=>x[1]);
+  return `<table class="r1t"><tr><th>項目</th><th>中位數</th><th>四分位距</th><th>您上次給</th></tr>`+
+   DIMS.map(([k,n],d)=>{const c=s[d]||{},bad=c.counted&&!c.pass;return `<tr class="${bad?'bad':''}"><td>${n}${bad?'<span class="x">未達共識</span>':''}</td><td>${num(c.md)}</td><td>${num(c.iqr)}</td><td class="me">${myR(no,d)}</td></tr>`}).join('')+`</table>`+
+   (fails.length?`<p class="badline">${fails.join('、')}未達共識：給 3 或 4 分的專家不夠多，所以依意見修改後請大家再評。</p>`:'')+
+   `<details class="hlp"><summary>中位數、四分位距是什麼？</summary><p>中位數：把所有專家的分數由低到高排，中間那位給的分數。四分位距：0 表示大家意見很一致，數字越大代表意見越分歧。</p></details>`+
+   (cm.length?`<details class="op"><summary><span class="t"><b>第一輪專家意見(${cm.length} 則)</b><span class="pv">${esc(cm[0].t)}</span></span><span class="bt"></span></summary><ul>${cm.map(c=>`<li class="${c.own?'own':''}"><small>${esc(c.who)}</small>${esc(c.t)}</li>`).join('')}</ul></details>`:'<p class="exp">這題第一輪沒有文字意見。</p>')};
+function r1res(){
+  let h='';['知識','技能','態度'].forEach(g=>{const its=I2.filter(q=>q.area===g);if(!its.length)return;h+=`<li class="ah"><b>${g}</b>${AREA[g][1]}</li>`;
+    its.forEach(q=>{const no=q.no,r=REV[no],k=kindOf(no),i=qi(no);
+      const why=k==='keep'?`${AP}有至少 ${NEED} 位專家給 3 或 4 分，維持原文。`:k==='edit'?`${AP}達到共識，依專家提出的用字建議修改，意思不變。`:'';
+      h+=`<li class="ri2"><details data-q="${no}"><summary><span><span class="qn">${no}</span>${esc(i>=0?Q[i][1]:q.name)}</span><span class="chip ${k}">${KL[k]}</span></summary>
+      <div class="why3">${why?`<p>${why}</p>`:''}${resBlock(no)}`+
+      (r?`<p class="cmh">依專家們的意見，修改成這樣</p>${diffBlock(r.html,' style="margin-top:4px"')}`:'')+`</div></details></li>`})});
+  document.getElementById('stl').innerHTML=h;
+  const nk=I2.filter(q=>kindOf(q.no)!=='rev').length,nr=I2.length-nk;
+  document.getElementById('r1host').innerHTML=`<b>${I2.length} 題裡有 ${nk} 題，${AP}達到共識。</b>`+(nr?`另外 ${nr} 題沒有達到共識，已依大家的意見改寫，第二輪請您看看改得好不好。`:'第二輪請大家再確認一次。');
+  const R=D.res1;
+  document.getElementById('r1n').textContent=`${NX} 位`;
+  document.getElementById('r1j').textContent=R.jobsResp===R.jobsTotal?`${R.jobsTotal} 個職類全數回覆`:`${R.jobsResp}／${R.jobsTotal} 個職類回覆`;
+  document.getElementById('r1ok').textContent=`${nk} 題`;
+  document.getElementById('r1rev').textContent=`${nr} 題`;
+  document.getElementById('r1def').textContent=`「達到共識」是指 ${NX} 位專家中，至少 ${NEED} 位給 3 或 4 分(I-CVI ≥ ${THR})。`;
+  document.getElementById('r1sc').innerHTML=(D.sc1||[]).map(c=>`<li class="${c.own?'own':''}"><small>${esc(c.who)}</small>${esc(c.t)}</li>`).join('')||'<li>第一輪沒有量尺意見。</li>';
+  const th=D.themes||[];document.getElementById('themes-card').style.display=th.length?'':'none';
+  document.getElementById('themes').innerHTML=th.map(x=>`<li>${esc(x.title)}${x.desc?`<small>${esc(x.desc)}</small>`:''}</li>`).join('');
+  document.querySelector('#v-r1res .start').style.display=PH==='r2'?'':'none';
+}
+function card2(){
+  const q=I2[r2i],no=q.no,i=qi(no),r=REV[no],ar=AREA[q.area],a=r2a[no]||(r2a[no]={});
+  const oldName=i>=0?Q[i][1]:q.name;
+  let h=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div><p class="qname"><span class="qn">${no}</span>${esc(q.name)}${q.name!==oldName?`<span class="note" style="font-weight:400;margin-left:8px">原名：${esc(oldName)}</span>`:''}</p>`;
+  if(r){h+=`${diffBlock(r.html)}${q.why?`<p class="why2">為什麼這樣改：${esc(q.why)}</p>`:''}`}
+  else{h+=`<h2>${esc(q.text)}</h2>${kindOf(no)==='keep'?`<p class="why2">第一輪${AP}達到共識，文字沒有修改。</p>`:''}`}
+  h+=`<div class="r2sec"><h3><i>1</i>第一輪結果</h3>${resBlock(no)}</div>`;
+  h+=`<div class="r2sec"><h3><i>2</i>請重新評分</h3><div class="rate" style="margin-top:0">`+
+   DIMS.map(([k,n,hint])=>`<div class="row" data-k="${k}"><div class="lb"><b>${n}</b><span>${hint}</span></div><div class="opts">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a[k]==v}" aria-label="${v} ${LEG[v-1]}">${v}<small>${LEG[v-1]}</small></button>`).join('')}</div></div>`).join('')+`</div>`;
+  h+=`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><textarea id="txt2" placeholder="對修訂後的文字還有建議嗎？">${esc(a.t||'')}</textarea></div></div>`;
+  const el=document.getElementById('qcard2');el.innerHTML=h;
+  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{a[rw.dataset.k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rw.classList.remove('miss');queue(2);dots2()}));
+  el.querySelector('#txt2').oninput=e=>{a.t=e.target.value;queue(2)};
+  document.getElementById('warn2').classList.remove('on');
+  document.getElementById('prev2').disabled=r2i===0;
+  document.getElementById('next2').textContent=r2i===I2.length-1?'送出第二輪':'下一題';
+  const nr=I2.filter((x,k)=>kindOf(x.no)==='rev'&&k>r2i).length;
+  document.getElementById('cheer2').textContent=kindOf(no)==='rev'?'這題是第二輪的重點，看看改得好不好。':r?'這題已達共識，只依意見修了幾個字。':(nr?`這題已達共識，快速確認就好。後面還有 ${nr} 題修訂題。`:'這題已達共識，快速確認就好。');
+  dots2();paintStat(2);
+}
+function dots2(){
+  document.getElementById('dots2').innerHTML=I2.map((q,k)=>{const ok=DK.every(d=>(r2a[q.no]||{})[d]);return `<button type="button" data-k="${k}" class="${ok?'ok':''} ${k===r2i?'cur':''}" style="${kindOf(q.no)==='rev'?'border:2px solid #D9534F':''}" aria-label="第${q.no}題">${q.no}</button>`}).join('');
+}
+function go2(k){r2i=Math.max(0,Math.min(I2.length-1,k));card2();window.scrollTo({top:0})}
+document.getElementById('dots2').onclick=e=>{const b=e.target.closest('button');if(b)go2(+b.dataset.k)};
+document.getElementById('prev2').onclick=()=>go2(r2i-1);
+function showMiss2(miss){
+  const w=document.getElementById('warn2');
+  w.innerHTML='還有沒評完的：'+miss.map(k=>`<a href="#r2" data-k="${k}">第 ${I2[k].no} 題</a>`).join('、');w.classList.add('on');
+  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go2(+x.dataset.k);document.querySelectorAll('#qcard2 .row').forEach(r=>{if(!(r2a[I2[r2i].no]||{})[r.dataset.k])r.classList.add('miss')})});
+}
+document.getElementById('next2').onclick=async()=>{
+  if(r2i<I2.length-1)return go2(r2i+1);
+  const miss=I2.map((q,k)=>k).filter(k=>!DK.every(d=>(r2a[I2[k].no]||{})[d]));
+  if(miss.length)return showMiss2(miss);
+  const b=document.getElementById('next2');b.disabled=true;b.textContent='送出中…';
+  const r=await push(2,true);b.disabled=false;b.textContent='送出第二輪';
+  if(r.ok){location.hash='done2';return}
+  if(r.error==='missing')return showMiss2(r.miss.map(x=>I2.findIndex(q=>q.no===x)).filter(x=>x>=0));
+  const w=document.getElementById('warn2');w.textContent=r.error==='closed'?'這一輪已截止，無法送出。':'送出失敗，請檢查網路後再按一次「送出第二輪」。';w.classList.add('on');
+};
+function mine(){
+  let h='';
+  ['知識','技能','態度'].forEach(g=>{h+=`<div class="sg" style="background:${AREA[g][2]}"><b>${g}</b>${esc(AREA[g][1])}</div>`;
+    Q.forEach((q,i)=>{if(q[0]!==g)return;const no=q[3],x=(D.a1.items||{})[no]||{},r=x.r||{};
+      h+=`<div class="sr"><div class="nm"><b><span class="qn">${no}</span>${esc(q[1])}</b>${x.txt?`<p>我寫的：${esc(x.txt)}</p>`:''}</div>${DK.map((k,d)=>{const v=r[k];return `<span class="sc ${!v||v<=2?'no':''}" data-l="${DN[d]}">${v||'未評'}</span>`}).join('')}${D.res1?`<button type="button" class="ed" data-q="${no}">看結果</button>`:''}</div>`})});
+  const el=document.getElementById('mine');el.innerHTML=h;
+  el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{openQ=+b.dataset.q;location.hash='r1res'});
+}
+let openQ=null;
+
+/* ===== 時間線與說明頁 ===== */
+const STAGE={before:0,r1:0,mid:1,r2:2,end:3};
+let STEPD=['','','',''];
+const STEPS=[['第一輪填答','mine','survey'],['第一輪結果','r1res',null],['第二輪填答','r2',null],['結果報告',null,null]];
+function tline(){
+  const cur=STAGE[PH];
+  document.querySelectorAll('main.view').forEach(m=>{const n=m.querySelector('.tline');if(!n)return;const here=m.dataset.here==null?cur:+m.dataset.here;
+    n.innerHTML=STEPS.map(([lb,closedLink,openLink],k)=>{const s=k<cur?'ok':k===cur?'cur':'fu';let href=k<cur?closedLink:k===cur?(cur===0?openLink:closedLink):null;
+      if(href&&!allowed(href))href=null;
+      const tag=href?'a':'span',stx=k<cur?'已完成':k===cur?'進行中':'尚未開始';
+      return `<${tag} class="st ${s} ${k===here?'here':''}" ${href?`href="#${href}"`:''}><span class="c">${k<cur?'✓':k+1}</span><b>${lb}</b><small>${stx}${STEPD[k]?'・'+STEPD[k]:''}</small></${tag}>`}).join('');});
+}
+function introStage(){
+  const k=STAGE[PH],m=document.getElementById('v-intro');m.dataset.s=k;
+  document.getElementById('i-round').textContent=['第一輪　專家審查','第一輪已截止','第二輪　專家審查','專家審查已結束'][k];
+  document.getElementById('i-host').innerHTML='<span class="evl">這次修訂也呼應教學醫院評鑑 5.2.1、6.1.3、6.2.3 與臨培計畫對教師教學評估機制的要求。</span>'+[
+    '<b>題目是否適用於貴職類的臨床教學，想請您幫忙看看！</b>請幫忙逐題打分，您的意見會直接拿來修第二輪的題目。',
+    '<b>第一輪已截止，謝謝您！</b>大家的意見整理好後，第二輪開放時會再通知您。',
+    '<b>第一輪結果出來了！</b>題目已依大家的意見修改，請看完每題的第一輪結果，再逐題重新評一次。',
+    '<b>兩輪都完成了，謝謝您們的協助！</b>'][k];
+  const nowStep=[0,1,2,3][k];
+  document.querySelectorAll('#i-path li').forEach((li,j)=>{li.classList.toggle('now',j===nowStep);
+    li.querySelector('b').textContent=['第一輪','彙整','第二輪','定案'][j]+(j===nowStep&&k<3?'・現在':'')});
+  const go1=document.querySelector('#v-intro .start[data-s="0"] .go2');
+  if(PH==='before'){go1.disabled=true;go1.textContent=`${mdw(D.times.r1open)} 開放填答`}
+}
+const VIEWS=['intro','survey','done','mine','r1res','r2','done2'];
+const OKV={before:['intro'],r1:['intro','survey','done'],mid:['intro','done','mine'],r2:['intro','mine','r1res','r2','done2'],end:['intro','mine','r1res']};
+const allowed=v=>(OKV[PH]||['intro']).includes(v);
+function route(){
+  if(isAdm())return;
+  const h=location.hash.slice(1).split('?')[0],v=VIEWS.includes(h)&&allowed(h)?h:'intro';
+  document.querySelectorAll('main.view').forEach(m=>m.classList.toggle('on',m.id==='v-'+v));
+  if(v==='intro')introStage();
+  if(v==='survey')card();
+  if(v==='done')summary();
+  if(v==='r1res'){r1res();if(openQ!=null){const d=document.querySelector(`#stl details[data-q="${openQ}"]`);if(d){d.open=true;d.scrollIntoView({block:'start'})}openQ=null}}
+  if(v==='mine')mine();
+  if(v==='r2')card2();
+}
+
+/* ===== 啟動 ===== */
+function tick(){
+  if(!D)return;
+  const ms=Math.max(0,D.times.r1close-now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=pad(h);document.getElementById('cd-m').textContent=pad(m);
+  document.getElementById('cd2-d').textContent=daysTo(D.times.r2close);document.getElementById('cd3-d').textContent=daysTo(D.times.r2close);
+}
+async function boot(){
+  if(isAdm())return;   // 管理端網址：交給下面的管理端程式
+  if(!CODE){msg('請使用您的專屬連結','這個網址缺少個人代碼，請打開教學部寄給您的專屬連結。');return}
+  let r;
+  try{r=await api()}catch(e){msg('暫時無法連線','請檢查網路後重新整理這個頁面，若仍無法開啟，請聯絡教學部承辦人。');return}
+  if(!r.ok){msg(r.error==='badcode'?'連結無效':'暫時無法連線',r.error==='badcode'?'請確認您打開的是教學部寄給您的完整連結，或聯絡教學部承辦人。':'請稍後重新整理這個頁面，若仍無法開啟，請聯絡教學部承辦人。');return}
+  D=r;OFF=r.now-Date.now();PH=r.phase;
+  Q=r.items1.map(q=>[q.area,q.name,q.text,q.no]);SC=Q.length;ALL=Q.length+1;N=Q.length+2;
+  fromApi1(r.a1);st.sub=!!r.sub1;
+  const T=r.times;
+  document.getElementById('due-txt').textContent=`${mdw(T.r1close)} ${hm(T.r1close)}`;
+  document.getElementById('due2').textContent=`${mdw(T.r1close)} ${hm(T.r1close)}`;
+  document.getElementById('r2open').textContent=`${mdw(T.r2open)}`;
+  const c1=new Date(T.r1open).getMonth()===new Date(T.r1close).getMonth();
+  STEPD=[`${md(T.r1open)}～${c1?new Date(T.r1close).getDate()+'日':md(T.r1close)}`,md(T.r2open),`${md(T.r2close)}截止`,T.report||''];
+  if(r.res1){
+    I2=r.items2;ST=r.res1.items;NX=r.res1.N;NEED=r.res1.NEED;THR=r.res1.THR;AP=r.res1.apply.length===4?'四項都':'相關性';
+    I2.forEach(q=>{const i=qi(q.no);if(i<0)return;if(q.text!==Q[i][2])REV[q.no]={html:diffHtml(Q[i][2],q.text)}});
+    r2a={};I2.forEach(q=>{const x=(r.a2.items||{})[q.no]||{};r2a[q.no]=Object.assign({},x.r||{},{t:x.txt||''})});r2sub=!!r.sub2;
+    document.querySelectorAll('.lg2').forEach(e=>e.innerHTML=`<span><span class="chip keep">${KL.keep}</span> ${AP}過門檻，維持原文</span><span><span class="chip edit">${KL.edit}</span> ${AP}過門檻，依意見修改用字</span><span><span class="chip rev">${KL.rev}</span> ${AP==='四項都'?'有項目':'相關性'}沒過門檻，改寫後請大家再評</span>`);
+  }
+  // 上次暫存失敗、還留在這台裝置的答案，補送一次
+  [1,2].forEach(round=>{try{const z=JSON.parse(localStorage.getItem(`cvi-${CODE}-r${round}`)||'null');if(z&&PH==='r'+round){
+    if(round===1)fromApi1(z.a);else I2.forEach(q=>{const x=(z.a.items||{})[q.no];if(x)r2a[q.no]=Object.assign({},x.r||{},{t:x.txt||''})});push(round,false)}}catch(e){}});
+  document.querySelectorAll('main.view:not(#v-intro):not(#v-msg) .tline').forEach(n=>n.insertAdjacentHTML('afterend','<a class="why" href="#intro">為什麼要做這件事？看說明</a>'));
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+  tline();tick();setInterval(tick,30000);
+  window.addEventListener('hashchange',route);route();
+}
+boot();
+}
+</script>
+
+<!-- ===== 管理端(網址加 #admin)，需要密碼 ===== -->
+
+<style>
+.login{max-width:420px;margin:12vh auto;padding:0 16px}
+.login .panel{padding:28px 24px}
+.login h1{font-size:28px;font-weight:700;margin:14px 0 6px}
+.login label{display:block;font-weight:700;margin:18px 0 6px}
+.login input{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.login button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700}
+.login .err{color:#D9534F;font-size:14px;min-height:1.6em;margin:8px 0 0}
+.login svg{width:56px;height:56px}
+.rnd{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.rnd button{border:0;background:transparent;padding:10px 16px;font-size:16px}
+.rnd button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.rnd button:disabled{opacity:.4;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.rail button.out{margin-top:auto;border:1px solid #4a4b42;background:transparent;color:#f1efe6;border-radius:12px;padding:10px 14px;font-size:16px;text-align:left}
+@media(max-width:720px){.rail button.out{margin:0}}
+</style>
+
+<main id="v-login" class="view">
+<div class="login"><div class="panel">
+<svg class="mini2" viewBox="0 0 100 100" aria-hidden="true"></svg>
+<h1>共識平台管理端</h1>
+<p class="note">只有教學部承辦人可以進入，畫面會顯示專家姓名。</p>
+<form id="lf">
+<label for="pw">管理端密碼</label>
+<input id="pw" type="password" autocomplete="current-password" required>
+<button type="submit" id="lb">登入</button>
+<p class="err" id="lerr" role="alert"></p>
+</form>
+</div></div>
+</main>
+
+<main id="v-admin" class="view">
+<div class="adm">
+<aside class="rail">
+<div class="brand"><svg class="mini2" viewBox="0 0 100 100" aria-hidden="true"></svg><div><b>共識平台</b><small>管理端</small></div></div>
+<a href="#admin" class="on">首頁</a>
+<a href="#analysis">共識分析</a>
+<a class="off" href="#admin">修訂工作區<em>尚未製作</em></a>
+<button type="button" class="out">登出</button>
+</aside>
+<section class="main">
+<div class="mhead">
+<div><h1 id="htitle">--</h1><p>院級共通評核教師問卷・專家審查</p></div>
+<div class="mode" role="group" aria-label="顯示模式"><button type="button" class="m-a" aria-pressed="true">管理模式</button><button type="button" class="m-r" aria-pressed="false">報告模式</button></div>
+</div>
+<div class="kpis">
+<div class="kpi"><small id="kcdl">距離截止</small><b id="kcd">--</b><span id="kdue">--</span></div>
+<div class="kpi"><small>已回收</small><b id="krec">--</b><span id="krate">--</span></div>
+<div class="kpi"><small>已全數交回的職類</small><b id="kfull">--</b><span id="kjobs">--</span></div>
+<div class="kpi"><small>待檢視題目</small><b id="ktodo">--</b><span id="ktodo2">--</span></div>
+</div>
+<div class="board">
+<div class="panel">
+<h2 id="progh">各職類回收進度</h2>
+<div class="legend"><span><i style="background:var(--g)"></i>已送出</span><span><i style="border:1px dashed var(--mute)"></i>尚未送出</span></div>
+<div id="prog"></div>
+</div>
+<div class="panel">
+<h2>最近送出</h2>
+<ul class="feed" id="feed"></ul>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<main id="v-analysis" class="view">
+<div class="adm">
+<aside class="rail">
+<div class="brand"><svg class="mini2" viewBox="0 0 100 100" aria-hidden="true"></svg><div><b>共識平台</b><small>管理端</small></div></div>
+<a href="#admin">首頁</a>
+<a href="#analysis" class="on">共識分析</a>
+<a class="off" href="#analysis">修訂工作區<em>尚未製作</em></a>
+<button type="button" class="out">登出</button>
+</aside>
+<section class="main">
+<div class="mhead">
+<div><h1 id="atitle">第一輪結果</h1><p id="asub">--</p></div>
+<div class="tools">
+<div class="rnd" role="group" aria-label="輪次"><button type="button" data-r="1" aria-pressed="true">第一輪</button><button type="button" data-r="2" aria-pressed="false">第二輪</button></div>
+<div class="mode" role="group" aria-label="顯示模式"><button type="button" class="m-a" aria-pressed="true">管理模式</button><button type="button" class="m-r" aria-pressed="false">報告模式</button></div>
+</div>
+</div>
+<div class="ak" id="akpi"></div>
+<div class="alay">
+<div class="panel">
+<h2>各題各項 I-CVI</h2>
+<div class="hm" id="hm"></div>
+<div class="thr"><span><i style="background:var(--bg);border:1px solid var(--line)"></i>達標</span><span><i style="background:color-mix(in srgb,var(--bad) 16%,var(--card))"></i>✕ 未達門檻</span><span style="color:var(--bad)">⚑</span><span>有職類給 1 或 2 分</span></div>
+<p class="note" id="apnote"></p>
+</div>
+<div class="panel dt" id="dt"></div>
+</div>
+<div class="board b2">
+<div class="panel"><h2>待檢視清單</h2><ul class="todo" id="todo"></ul></div>
+<div class="panel" id="scpanel"><h2>量尺意見</h2><ul class="cmts" id="pick"></ul></div>
+</div>
+<p class="note" style="margin-top:14px" id="anote"></p>
+</section>
+</div>
+</main>
+
+<script>
+(()=>{
+
+/* 管理端：資料一律向 Apps Script 要，需要密碼 */
+const API=window.CVI_API;
+const COL={g:'#5BD495'};
+const BODY='M22 12C9 14 6 28 6 46C6 64 10 76 22 80L12 96L36 83C58 86 86 84 92 62C97 42 95 16 72 10C54 6 38 9 22 12Z';
+const clown=()=>`<g><path d="${BODY}" fill="${COL.g}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="40" r="12" fill="#fff"/><circle cx="64" cy="38" r="12" fill="#fff"/><circle cx="38" cy="41" r="6.5" fill="#221a35"/><circle cx="66" cy="39" r="6.5" fill="#221a35"/><circle cx="50" cy="54" r="7.5" fill="#E63946"/><circle cx="47.5" cy="51.5" r="2.2" fill="#fff" fill-opacity=".7"/><g transform="translate(0 7)"><path d="M40 60Q50 76 62 59Z" fill="#221a35"/></g></g>`;
+document.querySelectorAll('.mini2').forEach(s=>s.innerHTML=clown());
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),WK='日一二三四五六';
+const fd=ms=>{const d=new Date(ms);return `${d.getMonth()+1}月${d.getDate()}日(${WK[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const DIMS=[['rel','相關性'],['cla','清晰度'],['obs','可觀察性'],['gen','共通適用性']],DN=['相關','清晰','觀察','共通'];
+const LEG=['不適合','大幅修改','大致適合','適合'];
+const AREA={知識:'傳遞臨床知識與思考',技能:'教學技巧',態度:'教學態度與專業典範'};
+const f2=x=>x.toFixed(2);
+let PW='',D={},R=1,report=false,selQ=null;
+try{PW=sessionStorage.getItem('cvi-admin')||''}catch(e){}
+
+async function call(round){
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'admin',pw:PW,round})});
+  return r.json();
+}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v))}
+function route(){
+  if(!isAdm())return;
+  if(!D[1])return show('v-login');
+  const h=location.hash.replace('#','')||'admin';
+  show(h==='analysis'?'v-analysis':'v-admin');
+  paint();window.scrollTo({top:0});
+}
+async function load(){
+  const a=await call(1);
+  if(!a.ok){D={};return a}
+  D={1:a};
+  if(a.phase==='r2'||a.phase==='end'){const b=await call(2);if(b.ok)D[2]=b}
+  R=D[2]?2:1;
+  return a;
+}
+document.getElementById('lf').onsubmit=async e=>{
+  e.preventDefault();const err=document.getElementById('lerr'),btn=document.getElementById('lb');
+  PW=document.getElementById('pw').value;btn.disabled=true;btn.textContent='登入中…';err.textContent='';
+  try{const a=await load();
+    if(!a.ok){err.textContent=a.error==='badpw'?'密碼不正確，請再試一次。':'讀取失敗：'+(a.msg||a.error);}
+    else{try{sessionStorage.setItem('cvi-admin',PW)}catch(x){}document.getElementById('pw').value='';route()}
+  }catch(x){err.textContent='暫時無法連線，請確認網路或 Apps Script 網址。'}
+  btn.disabled=false;btn.textContent='登入';
+};
+document.querySelectorAll('.out').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem('cvi-admin')}catch(e){}PW='';D={};location.hash='admin';show('v-login')});
+document.querySelectorAll('.m-a').forEach(b=>b.onclick=()=>{report=false;paint()});
+document.querySelectorAll('.m-r').forEach(b=>b.onclick=()=>{report=true;paint()});
+document.querySelectorAll('.rnd button').forEach(b=>b.onclick=()=>{if(D[+b.dataset.r]){R=+b.dataset.r;selQ=null;paint()}});
+window.addEventListener('hashchange',route);
+
+/* 匿名標示：同職類有兩位以上專家才寫職類 */
+const nOf=j=>D[1].experts.filter(x=>x.job===j).length;
+const who=e=>{const x=D[1].experts[e];return report?(nOf(x.job)>1?x.job+'職類':'某職類'):x.job+'・'+x.name};
+const sent=s=>String(s).indexOf('已送出')===0;
+
+function paint(){
+  document.querySelectorAll('.m-a').forEach(b=>b.setAttribute('aria-pressed',!report));
+  document.querySelectorAll('.m-r').forEach(b=>b.setAttribute('aria-pressed',report));
+  document.querySelectorAll('.rnd button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.r===R);b.disabled=!D[+b.dataset.r]});
+  home();ana();
+}
+
+function home(){
+  const a=D[1],ph=a.phase,cr=(ph==='r2'||ph==='end')?2:1,T=a.times,now=a.now;
+  document.getElementById('htitle').textContent={before:'第一輪尚未開放',r1:'第一輪進行中',mid:a.r2ok?'第一輪已截止，等待第二輪開放':'第一輪已截止，整理中',r2:'第二輪進行中',end:'兩輪都已截止'}[ph];
+  const due=cr===1?T.r1close:T.r2close,open=cr===1?T.r1open:T.r2open;
+  let cd,cdl='距離截止';
+  if(ph==='before'){cdl='距離開放';cd=Math.max(0,Math.ceil((open-now)/864e5))+' 天'}
+  else if(ph==='mid'){cdl='距離第二輪開放';cd=a.r2ok?Math.max(0,Math.ceil((T.r2open-now)/864e5))+' 天':'題目待確認'}
+  else if(now>due)cd='已截止';
+  else{const h=Math.floor((due-now)/36e5);cd=h>=48?Math.floor(h/24)+' 天':h+' 小時'}
+  document.getElementById('kcdl').textContent=cdl;document.getElementById('kcd').textContent=cd;
+  document.getElementById('kdue').textContent=ph==='mid'?'第二輪開放 '+fd(T.r2open):'截止 '+fd(due);
+  const ex=a.experts,js=a.jobs.filter(j=>ex.some(x=>x.job===j)),sk=cr===1?'s1':'s2';
+  const got=ex.filter(x=>sent(x[sk])).length;
+  document.getElementById('progh').textContent=`各職類回收進度(第${cr===1?'一':'二'}輪)`;
+  document.getElementById('krec').textContent=`${got}／${ex.length}`;
+  document.getElementById('krate').textContent=`回收率 ${ex.length?Math.round(got/ex.length*100):0}%`;
+  const full=js.filter(j=>ex.filter(x=>x.job===j).every(x=>sent(x[sk]))).length;
+  document.getElementById('kfull').textContent=`${full}／${js.length}`;
+  document.getElementById('kjobs').textContent=`共 ${js.length} 個職類`;
+  const d=D[cr],closed=now>due;
+  if(closed&&d){const td=todoList(d);document.getElementById('ktodo').textContent=td.length+' 題';document.getElementById('ktodo2').textContent='未達標或有職類給低分'}
+  else{document.getElementById('ktodo').textContent='截止後';document.getElementById('ktodo2').textContent='自動計算 I-CVI'}
+  document.getElementById('prog').innerHTML=js.map(j=>{const p=ex.filter(x=>x.job===j),ok=p.filter(x=>sent(x[sk])).length;
+    return `<div class="prow"><span class="pn">${esc(j)}</span><div class="ppl">${report?`<span class="${ok===p.length?'ok':''}">${ok}／${p.length} 份</span>`:p.map(x=>`<span class="${sent(x[sk])?'ok':''}" title="${esc(x[sk])}">${sent(x[sk])?'✓ ':''}${esc(x.name)}${x[sk].indexOf('修改')>0?'(之後有修改)':''}</span>`).join('')}</div><span class="pct">${ok===p.length?'完成':'尚缺 '+(p.length-ok)}</span></div>`}).join('');
+  const fe=a.feed||[];
+  document.getElementById('feed').innerHTML=fe.length?fe.map(f=>{const x=ex[f.e];if(!x)return '';const r=f.round===1?'第一輪':'第二輪';
+    return `<li><span>${report?esc(x.job)+'職類 '+r+esc(f.act)+' 1 份':esc(x.job+'・'+x.name)+' '+r+esc(f.act)}</span><time>${fd(f.t)}</time></li>`}).join(''):'<li><span class="note">還沒有人送出。</span></li>';
+}
+
+function todoList(d){return d.items.filter(q=>d.res[q.no]).filter(q=>d.res[q.no].some((c,k)=>(c.counted&&!c.pass)||d.low[q.no][k].length)).map(q=>q.no)}
+
+function ana(){
+  const d=D[R];if(!d)return;
+  const items=d.items.filter(q=>d.res[q.no]),N=d.N;
+  if(selQ==null||!d.res[selQ])selQ=(todoList(d)[0])||(items[0]&&items[0].no);
+  const closed=d.now>(R===1?d.times.r1close:d.times.r2close);
+  const AP=d.apply.length===4?'四項':'相關性';
+  document.getElementById('atitle').textContent=`第${R===1?'一':'二'}輪結果`;
+  document.getElementById('asub').textContent=`${closed?'已截止':'尚未截止，以下為目前已送出的 '+N+' 位專家即時計算'}・門檻 I-CVI ≥ ${d.THR}(本專案自訂)・門檻套用：${AP}`;
+  document.getElementById('apnote').textContent=d.apply.length===4?'':'目前設定只看相關性是否達標，其他三項照常計算，但不列入「未達共識」的判斷。';
+  const cells=items.flatMap(q=>d.res[q.no].filter(c=>c.counted)),pc=cells.filter(c=>c.pass).length;
+  const allp=items.filter(q=>d.res[q.no].every(c=>!c.counted||c.pass)).length,td=todoList(d);
+  const js=d.jobs.filter(j=>d.experts.some(x=>x.job===j));
+  document.getElementById('akpi').innerHTML=[['回收',`${N}／${d.experts.length}`,`門檻需至少 ${d.NEED} 位給 3～4 分`],['達標格數',`${pc}／${cells.length}`,`${items.length} 題 × ${d.apply.length} 項`],[`${AP}全達標`,`${allp}／${items.length} 題`,'文字未改或依意見修字'],['待檢視',`${td.length} 題`,'未達標或有職類給低分']].map(([a,b,c])=>`<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
+  let h=`<span class="hh">題目</span>${DN.map(x=>`<span class="hh">${x}</span>`).join('')}`;
+  ['知識','技能','態度'].forEach(g=>{h+=`<div class="ar"><b>${g}</b>${AREA[g]}</div>`;
+    items.filter(q=>q.area===g).forEach(q=>{const s=d.res[q.no],fl=d.low[q.no].some(l=>l.length);
+      h+=`<button type="button" class="it ${q.no===selQ?'sel':''}" data-q="${q.no}"><span class="qn">${q.no}</span>${esc(q.name)}${fl?'<span class="fl">⚑</span>':''}</button>`+
+      s.map(c=>`<button type="button" class="cell ${c.counted&&!c.pass?'fail':''}" data-q="${q.no}" aria-label="I-CVI ${f2(c.ic)}${c.counted&&!c.pass?'，未達門檻':''}">${N?f2(c.ic):'-'}</button>`).join('')})});
+  const hm=document.getElementById('hm');hm.innerHTML=h;hm.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana()});
+  detail(d);
+  document.getElementById('todo').innerHTML=td.length?td.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],r=[],bad=s.some(c=>c.counted&&!c.pass);
+    s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(`${DN[k]} ${f2(c.ic)} 未達`)});
+    const lw=[...new Set(d.low[no].flat())];if(lw.length&&!r.length)r.push(report?'有職類給 1～2 分':`${lw.join('、')}給 1～2 分`);
+    return `<li><span class="tg ${bad?'bad':''}">${bad?'未達標':'需留意'}</span><span><b>${no} ${esc(q.name)}</b><br><span class="note">${r.join('；')}</span></span><button type="button" data-q="${no}">查看</button></li>`}).join(''):'<li><span class="note">沒有需要檢視的題目。</span></li>';
+  document.querySelectorAll('#todo button').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana();document.getElementById('dt').scrollIntoView({behavior:'smooth',block:'start'})});
+  document.getElementById('scpanel').style.display=R===1?'':'none';
+  document.getElementById('pick').innerHTML=d.sc.length?d.sc.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join(''):'<li class="note" style="background:none;padding:0">還沒有量尺意見。</li>';
+  document.getElementById('anote').textContent='I-CVI＝給 3 或 4 分的專家數 ÷ 已送出的專家數。⚑ 表示有職類在該題某一項給 1 或 2 分，即使整體達標也要人工檢視。整體意見請到試算表「整體意見」分頁查看。';
+}
+function detail(d){
+  const q=d.items.find(x=>x.no===selQ),el=document.getElementById('dt');
+  if(!q){el.innerHTML='<p class="note">還沒有題目。</p>';return}
+  const s=d.res[q.no],N=d.N,C=['#D9534F','#EBA19C','#C9C6BC','#6E6C64'];
+  let h=`<h2>${q.no} ${esc(q.name)}</h2><p class="stm">${esc(q.text)}</p>`;
+  if(q.why)h+=`<p class="note">修改說明：${esc(q.why)}</p>`;
+  h+=s.map((c,k)=>`<div class="dist"><div class="top"><b>${DIMS[k][1]}</b><span>I-CVI <b>${N?f2(c.ic):'-'}</b>${c.counted&&!c.pass?' ✕ 未達':''}${c.counted?'':'(不列入判斷)'}・中位數 ${c.md==null?'-':c.md}・四分位距 ${c.iqr==null?'-':c.iqr}</span></div>
+   <div class="bar5">${N?c.c.map((n,j)=>n?`<span style="width:${n/N*100}%;background:${C[j]};color:${j===2?'#252625':'#fff'}">${n/N>.08?n:''}</span>`:'').join(''):''}<i class="th" style="left:${(1-d.THR)*100}%"></i></div></div>`).join('');
+  h+=`<div class="blg">${LEG.map((t,j)=>`<span><i style="background:${C[j]}"></i>${j+1} ${t}</span>`).join('')}<span>┊ 門檻線，3～4 分要超過這條線</span></div>`;
+  if(report)h+=`<p class="note" style="margin-top:14px">報告模式不顯示各職類的個別分數。</p>`;
+  else{const rt=d.rat[q.no]||{},js=d.jobs.filter(j=>d.experts.some(x=>x.job===j));
+    h+=`<h2 style="margin-top:18px">各職類評分</h2><table class="jt"><thead><tr><th>職類</th>${DN.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+
+    js.map(j=>`<tr><td>${esc(j)}</td>${DIMS.map((x,k)=>{const v=d.experts.map((e,i)=>e.job===j&&rt[i]?rt[i][k]:0).filter(Boolean);return `<td class="${v.some(y=>y<=2)?'lo':''}">${v.join('、')}</td>`}).join('')}</tr>`).join('')+`</tbody></table>`}
+  const cm=d.cm[q.no]||[];
+  h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2>`+(cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">這題沒有文字意見。</p>');
+  el.innerHTML=h;
+}
+if(isAdm())(async()=>{if(PW){try{const a=await load();if(!a.ok)PW=''}catch(e){}}route()})();
+
+})();
+</script>
+</body>
+</html>
