@@ -38,18 +38,26 @@ const MAXTXT = 3000;
 /* ===== 試算表選單 ===== */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('共識平台')
-    .addItem('1. 建立分頁(第一次使用)', 'setupSheets')
-    .addItem('2. 產生個人代碼與專屬連結', 'makeCodes')
-    .addItem('3. 設定管理端密碼', 'setAdminPassword')
-    .addItem('4. 安裝自動計算(每小時檢查一次)', 'installTrigger')
-    .addSeparator()
-    .addItem('立即計算第一輪結果', 'computeRound1')
-    .addItem('立即計算第二輪結果', 'computeRound2')
+    .addItem('1. 第一次設定', 'firstSetup')
+    .addItem('2. 產生專屬連結', 'makeCodes')
+    .addItem('立即計算結果', 'computeNow')
     .addToUi();
 }
 
+/** 第一次設定：建立分頁、設定管理端密碼、安裝自動計算，一次完成 */
+function firstSetup() {
+  const ui = SpreadsheetApp.getUi();
+  setupSheets_();
+  const pw = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
+  if (!pw || ui.alert('管理端密碼', '已經設定過管理端密碼，要重新設定嗎？', ui.ButtonSet.YES_NO) === ui.Button.YES) {
+    if (!askPassword_()) { ui.alert('還沒有設定管理端密碼，請再按一次「1. 第一次設定」。'); return; }
+  }
+  installTrigger_();
+  ui.alert('第一次設定完成！\n\n已建立分頁、設定管理端密碼，截止後每小時會自動計算結果。\n\n下一步：到「專家名單」分頁填姓名、人事號、職類，再按「2. 產生專屬連結」。');
+}
+
 /** 建立所有分頁與欄位標題，已存在的分頁不會被清空 */
-function setupSheets() {
+function setupSheets_() {
   const ss = SpreadsheetApp.getActive();
   ss.setSpreadsheetTimeZone('Asia/Taipei');
   Object.keys(HEAD).forEach(name => {
@@ -71,7 +79,7 @@ function setupSheets() {
       ['結果報告時間', '2月中上旬', '只顯示在專家端時間線'],
       ['門檻', 0.78, '本專案自訂，正式數字在第一輪開始前訂明'],
       ['門檻套用項目', '四項', '待決定：填「四項」或「相關性」'],
-      ['前端網址', 'https://帳號.github.io/儲存庫名稱/', '專家端網頁網址，用來產生專屬連結']
+      ['前端網址', 'https://yeeeeting.github.io/CMHCFSAQP/', '專家端網頁網址，用來產生專屬連結']
     ]);
     set.getRange('B2:B5').setNumberFormat('yyyy/mm/dd hh:mm');
   }
@@ -92,7 +100,6 @@ function setupSheets() {
     ];
     item.getRange(2, 1, Q.length, 6).setValues(Q.map((q, k) => [1, k + 1, q[0], q[1], q[2], '']));
   }
-  SpreadsheetApp.getUi().alert('分頁已建立。請到「專家名單」填姓名、人事號、職類，再執行「2. 產生個人代碼與專屬連結」。');
 }
 
 /** 幫還沒有代碼的專家產生一組隨機、猜不到的個人代碼和專屬連結 */
@@ -114,20 +121,20 @@ function makeCodes() {
   SpreadsheetApp.getUi().alert('新產生 ' + n + ' 組代碼。專屬連結在 E 欄，請個別寄給每位專家，不要整份轉寄。');
 }
 
-function setAdminPassword() {
+/** 詢問並儲存管理端密碼，成功回傳 true */
+function askPassword_() {
   const ui = SpreadsheetApp.getUi();
   const r = ui.prompt('設定管理端密碼', '請輸入至少 8 個字元的密碼(只存在這份程式的設定裡，不會寫進試算表)：', ui.ButtonSet.OK_CANCEL);
-  if (r.getSelectedButton() !== ui.Button.OK) return;
+  if (r.getSelectedButton() !== ui.Button.OK) return false;
   const pw = r.getResponseText().trim();
-  if (pw.length < 8) { ui.alert('密碼至少 8 個字元，請重新設定。'); return; }
+  if (pw.length < 8) { ui.alert('密碼至少 8 個字元。'); return false; }
   PropertiesService.getScriptProperties().setProperty('ADMIN_PASSWORD', pw);
-  ui.alert('管理端密碼已設定。');
+  return true;
 }
 
-function installTrigger() {
+function installTrigger_() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoCompute').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('autoCompute').timeBased().everyHours(1).create();
-  SpreadsheetApp.getUi().alert('已安裝：每小時檢查一次，某一輪截止後會自動計算該輪結果，寫進「結果」分頁。');
 }
 
 /** 時間觸發器：截止後自動計算結果(每輪只算一次，截止時間改過會重算) */
@@ -141,8 +148,13 @@ function autoCompute() {
     P.setProperty(key, String(due.getTime()));
   });
 }
-function computeRound1() { writeResults_(1); SpreadsheetApp.getUi().alert('第一輪結果已寫進「結果」分頁。'); }
-function computeRound2() { writeResults_(2); SpreadsheetApp.getUi().alert('第二輪結果已寫進「結果」分頁。'); }
+/** 手動計算：第二輪開放後連第二輪一起算；截止前算出來的是目前已送出者的暫時結果 */
+function computeNow() {
+  const ph = phase_(settings_(), new Date());
+  writeResults_(1);
+  if (ph === 'r2' || ph === 'end') writeResults_(2);
+  SpreadsheetApp.getUi().alert((ph === 'r2' || ph === 'end' ? '第一輪和第二輪' : '第一輪') + '結果已寫進「結果」分頁。');
+}
 
 /* ===== 網頁入口 ===== */
 function doGet(e) {
