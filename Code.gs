@@ -160,7 +160,7 @@ function computeNow() {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
-    if (p.action === 'state') return json_(state_(String(p.c || '')));
+    if (p.action === 'state') return json_(state_(String(p.code || '')));
     return json_({ success: true });
   } catch (err) {
     return json_({ ok: false, error: 'server', msg: String(err) });

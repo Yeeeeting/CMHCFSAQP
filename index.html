@@ -505,7 +505,7 @@ const DK=DIMS.map(d=>d[0]),DN=['相關','清晰','觀察','共通'];
 const LEG=['不適合','大幅修改','大致適合','適合'];
 const AREA={知識:['知識','傳遞臨床知識與思考','var(--y)'],技能:['技能','教學技巧','var(--b)'],態度:['態度','教學態度與專業典範','var(--p)'],開放:['開放題','學員以文字回饋','var(--v)']};
 async function api(body){
-  const r=body?await fetch(API,{method:'POST',body:JSON.stringify(body)}):await fetch(`${API}?action=state&c=${encodeURIComponent(CODE)}`);
+  const r=body?await fetch(API,{method:'POST',body:JSON.stringify(body)}):await fetch(`${API}?action=state&code=${encodeURIComponent(CODE)}`);
   if(!r.ok)throw new Error('http '+r.status);
   return r.json();
 }
