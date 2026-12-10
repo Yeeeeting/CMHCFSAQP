@@ -194,14 +194,14 @@ small{font-size:14px}
 </div>
 <h3 class="sub">寫意見時，可以想想這些</h3>
 <div class="ask"><span>用語有沒有哪個職類看不懂、不適用？</span><span>一題裡是不是混了兩個概念？</span><span>有沒有遺漏重要的教學行為？</span><span>您會建議怎麼改寫？</span></div>
-<p class="note" style="margin:12px 0 0">量尺頁還會請您對學員用的 10 分制量尺提供意見，例如採 10 分制或 5 分制。分數切得越細，每個分數的描述就要越清楚，可以一併考量。</p>
+<p class="note" style="margin:12px 0 0">第一頁會先請您對學員用的 10 分制量尺提供意見，例如採 10 分制或 5 分制。分數切得越細，每個分數的描述就要越清楚，可以一併考量。</p>
 </details>
 </section>
 
 <section class="card fold" id="i-tips">
 <details><summary><h2>開始前的小提醒</h2><span class="bt"></span></summary>
 <ul class="tl" data-s="0">
-<li><b>分三個面向</b>知識 3 題、技能 4 題、態度 3 題，再加開放題、量尺和整體意見，其中量尺意見是必填。</li>
+<li><b>分三個面向</b>第一頁先看量尺並寫下意見(必填)，接著是知識 3 題、技能 4 題、態度 3 題，最後是開放題和整體意見。</li>
 <li><b>記得按送出</b>會自動暫存，可以分次填，但最後要按「送出第一輪」才算完成。</li>
 <li><b>姓名保密</b>只有教學部承辦人知道是誰填的，回饋給其他專家時不會出現姓名。</li>
 </ul>
@@ -226,6 +226,7 @@ small{font-size:14px}
 .stat.sent{background:color-mix(in srgb,#5BD495 30%,var(--card));border-color:transparent;color:var(--ink)}
 .subnote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:16px}.cheer .av{width:28px;height:28px}
 .dg{flex:none;display:flex;align-items:center;gap:2px;border-radius:999px;padding:3px 4px 3px 8px}
+.dg.solo{padding:3px}
 .dg small{font-size:14px;margin-right:1px;white-space:nowrap}
 .band{display:block;margin:calc(-1*clamp(16px,3vw,24px)) calc(-1*clamp(16px,3vw,24px)) 14px;padding:12px clamp(16px,3vw,24px);border-radius:21px 21px 0 0;font-size:14px}
 .band b{font-size:16px;margin-right:8px}
@@ -534,7 +535,7 @@ function msg(title,text){
 }
 
 /* ===== 資料 ===== */
-let D=null,PH='r1',Q=[],SC=0,ALL=0,N=0,st={i:0,a:{},saved:null,sub:false};
+let D=null,PH='r1',Q=[],SC=0,ALL=0,N=0,ORD=[],st={i:0,a:{},saved:null,sub:false};
 let I2=[],r2i=0,r2a={},r2sub=false,r2saved='',REV={},ST={},NX=0,NEED=0,THR=0.78,AP='四項都';
 const inArea=i=>{const ar=Q[i][0],g=Q.map((q,k)=>k).filter(k=>Q[k][0]===ar);return [g.indexOf(i)+1,g.length]};
 const A=i=>st.a[i]||(st.a[i]={r:{},txt:'',t2:''});
@@ -588,12 +589,12 @@ function paintStat(round,mode){
 /* ===== 第一輪填答 ===== */
 function paintTop(){
   paintStat(1);
-  const grp=[['知識'],['技能'],['態度']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g),AREA[g][2]]).filter(x=>x[1].length);const op=Q.map((q,k)=>k).filter(k=>Q[k][0]==='開放');if(op.length)grp.push(['開放題',op,AREA['開放'][2]]);grp.push(['您的意見',[SC,ALL],'var(--line)']);
+  const grp=[['知識'],['技能'],['態度']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g),AREA[g][2]]).filter(x=>x[1].length);const op=Q.map((q,k)=>k).filter(k=>Q[k][0]==='開放');if(op.length)grp.push(['開放題',op,AREA['開放'][2]]);grp.unshift(['',[SC],'var(--line)']);grp.push(['',[ALL],'var(--line)']);
   const dot=i=>`<button type="button" data-q="${i}" class="${rated(i)&&done(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'} ${i===SC?'req':''}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'整體意見'}</button>`;
-  document.getElementById('dots').innerHTML=grp.map(([g,ix,bg])=>`<div class="dg" style="background:${bg}"><small>${g}</small>${ix.map(dot).join('')}</div>`).join('');
+  document.getElementById('dots').innerHTML=grp.map(([g,ix,bg])=>`<div class="dg${g?'':' solo'}" style="background:${bg}">${g?`<small>${g}</small>`:''}${ix.map(dot).join('')}</div>`).join('');
   const i=st.i;let m;
   if(i===ALL)m='最後一頁了！';
-  else if(i===SC)m='題目都看完了，最後看一下量尺。';
+  else if(i===SC)m='先看一下學員作答用的量尺，寫下您的意見。';
   else{const g=Q[i][0],[k,n]=inArea(i),prev=i>0?Q[i-1][0]:null;
     m=g==='開放'?'三個面向都完成了！再看一題開放題。':(prev&&prev!==g&&prev!=='開放'?`${prev}面向完成！接著是${g}面向。`:(k===1&&i===0?`先從${g}面向開始，共 ${n} 題。`:(n-k?`${g}面向還剩 ${n-k} 題。`:`${g}面向最後一題。`)));}
   document.getElementById('cheer').textContent=m;
@@ -625,20 +626,21 @@ function card(){
   }
   el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{a.r[r.dataset.k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));queue(1);paintTop()}));
   const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1)};
-  document.getElementById('prev').disabled=i===0;
+  document.getElementById('prev').disabled=pos(i)===0;
   document.getElementById('next').textContent=i===ALL?'送出第一輪':'下一題';
   paintTop();
 }
+const pos=i=>ORD.indexOf(i);
 function go(i){st.i=Math.max(0,Math.min(N-1,i));card();window.scrollTo({top:0})}
-document.getElementById('prev').onclick=()=>go(st.i-1);
+document.getElementById('prev').onclick=()=>{if(pos(st.i)>0)go(ORD[pos(st.i)-1])};
 function showMiss(miss){
   const w=document.getElementById('warn');
   w.innerHTML='還有沒完成的：'+miss.map(i=>`<a href="#survey" data-q="${i}">${i===SC?'量尺意見':'第 '+Q[i][3]+' 題'}</a>`).join('、');w.classList.add('on');
   w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go(+x.dataset.q);document.querySelectorAll('#qcard .row').forEach(r=>{if(!A(st.i).r[r.dataset.k])r.classList.add('miss')});if(st.i===SC&&!A(SC).txt.trim())document.querySelector('#qcard .cmt').classList.add('miss')});
 }
 document.getElementById('next').onclick=async()=>{
-  if(st.i<ALL)return go(st.i+1);
-  const miss=Array.from({length:N},(_,i)=>i).filter(i=>rated(i)&&!done(i));
+  if(st.i!==ALL)return go(ORD[pos(st.i)+1]);
+  const miss=ORD.filter(i=>rated(i)&&!done(i));
   if(miss.length)return showMiss(miss);
   const b=document.getElementById('next');b.disabled=true;b.textContent='送出中…';
   const r=await push(1,true);b.disabled=false;b.textContent='送出第一輪';
@@ -653,16 +655,15 @@ function summary(){
   const sc=(i,dims)=>dims.map(([k,n])=>{const v=A(i).r[k];return v?`<span class="sc" data-l="${n.slice(0,2)}">${v}<small>${LEG[v-1]}</small></span>`:`<span class="sc no" data-l="${n.slice(0,2)}">未評</span>`}).join('');
   const nm=(no,title,txt)=>`<div class="nm"><b>${no?`<span class="qn">${no}</span>`:''}${esc(title)}</b>${txt?`<p>意見：${esc(txt)}</p>`:''}</div>`;
   const ed=i=>PH==='r1'?`<button type="button" class="ed" data-q="${i}">修改</button>`:'';
-  let h='';
+  let h=`<div class="sg" style="background:var(--line)"><b>量尺</b>學員作答用的 10 分制</div><div class="sr wide">${nm('','量尺意見',A(SC).txt||'未填(必填)')}${ed(SC)}</div>`;
   ['知識','技能','態度'].forEach(g=>{
     const ar=AREA[g];
     h+=`<div class="sg" style="background:${ar[2]}"><b>${g}</b>${esc(ar[1])}</div><div class="sh"><span>題目</span>${DIMS.map(d=>`<span>${d[1].slice(0,2)}</span>`).join('')}<span></span></div>`;
     Q.forEach((q,i)=>{if(q[0]===g)h+=`<div class="sr">${nm(q[3],q[1],A(i).txt)}${sc(i,DIMS)}${ed(i)}</div>`});
   });
   const oi=Q.findIndex(q=>q[0]==='開放');
-  h+=`<div class="sg" style="background:var(--v)"><b>開放題・量尺・整體意見</b></div>`;
+  h+=`<div class="sg" style="background:var(--v)"><b>開放題・整體意見</b></div>`;
   if(oi>=0)h+=`<div class="sr wide">${nm(Q[oi][3],Q[oi][1],A(oi).txt||'未填')}${ed(oi)}</div>`;
-  h+=`<div class="sr wide">${nm('','量尺意見',A(SC).txt||'未填(必填)')}${ed(SC)}</div>`;
   const al=A(ALL);
   h+=`<div class="sr wide">${nm('','整體意見',[al.txt,al.t2].filter(Boolean).join('／')||'未填')}${ed(ALL)}</div>`;
   const el=document.getElementById('sum');el.innerHTML=h;
@@ -820,7 +821,7 @@ async function boot(){
   try{r=await api()}catch(e){msg('暫時無法連線','請檢查網路後重新整理這個頁面，若仍無法開啟，請聯絡教學部承辦人。');return}
   if(!r.ok){msg(r.error==='badcode'?'連結無效':'暫時無法連線',r.error==='badcode'?'請確認您打開的是教學部寄給您的完整連結，或聯絡教學部承辦人。':'請稍後重新整理這個頁面，若仍無法開啟，請聯絡教學部承辦人。');return}
   D=r;OFF=r.now-Date.now();PH=r.phase;
-  Q=r.items1.map(q=>[q.area,q.name,q.text,q.no]);SC=Q.length;ALL=Q.length+1;N=Q.length+2;
+  Q=r.items1.map(q=>[q.area,q.name,q.text,q.no]);SC=Q.length;ALL=Q.length+1;N=Q.length+2;ORD=[SC,...Q.map((q,k)=>k),ALL];st.i=SC;
   fromApi1(r.a1);st.sub=!!r.sub1;
   const T=r.times;
   document.getElementById('due-txt').textContent=`${mdw(T.r1close)} ${hm(T.r1close)}`;
