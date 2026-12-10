@@ -624,7 +624,7 @@ function card(){
     el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div><p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`+
     (open?'':rateBlock(DIMS,a))+moreBlock(i,a,!open);
   }
-  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{a.r[r.dataset.k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));queue(1);paintTop()}));
+  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));queue(1);paintTop()}));
   const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1)};
   document.getElementById('prev').disabled=pos(i)===0;
   document.getElementById('next').textContent=i===ALL?'送出第一輪':'下一題';
@@ -726,7 +726,7 @@ function card2(){
    DIMS.map(([k,n,hint])=>`<div class="row" data-k="${k}"><div class="lb"><b>${n}</b><span>${hint}</span></div><div class="opts">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a[k]==v}" aria-label="${v} ${LEG[v-1]}">${v}<small>${LEG[v-1]}</small></button>`).join('')}</div></div>`).join('')+`</div>`;
   h+=`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><textarea id="txt2" placeholder="對修訂後的文字還有建議嗎？">${esc(a.t||'')}</textarea></div></div>`;
   const el=document.getElementById('qcard2');el.innerHTML=h;
-  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{a[rw.dataset.k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rw.classList.remove('miss');queue(2);dots2()}));
+  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=rw.dataset.k,off=a[k]===+b.dataset.v;if(off)delete a[k];else a[k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));rw.classList.remove('miss');queue(2);dots2()}));
   el.querySelector('#txt2').oninput=e=>{a.t=e.target.value;queue(2)};
   document.getElementById('warn2').classList.remove('on');
   document.getElementById('prev2').disabled=r2i===0;
