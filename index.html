@@ -198,7 +198,7 @@ small{font-size:14px}
 <div class="demo">
 <p class="note" style="margin:10px 0 0">填答時長這樣，可以先按按看</p>
 <div class="rate" style="margin-top:6px"><div class="row" id="demorow"><div class="lb"><b>相關性</b><span>是否評量臨床教師的教學表現</span></div><div class="opts"><button type="button" aria-pressed="false">1<small>不適合</small></button><button type="button" aria-pressed="false">2<small>大幅修改</small></button><button type="button" aria-pressed="false">3<small>大致適合</small></button><button type="button" aria-pressed="true">4<small>適合</small></button></div></div></div>
-<p class="note">1 不適合、2 需大幅修改、3 大致適合但需小修、4 適合。</p>
+<p class="note">1 不適合、2 需大幅修改、3 大致適合但需小修、4 適合。給 1 或 2 分時，意見欄必填，請直接寫出建議修改成的文字。</p>
 </div>
 <h3 class="sub">寫意見時，可以想想這些</h3>
 <div class="ask"><span>用語有沒有哪個職類看不懂、不適用？</span><span>一題裡是不是混了兩個概念？</span><span>有沒有遺漏重要的教學行為？</span><span>您會建議怎麼改寫？</span></div>
@@ -552,7 +552,8 @@ const A=i=>st.a[i]||(st.a[i]={r:{},txt:'',t2:''});
 const dimsOf=i=>i<Q.length&&Q[i][0]!=='開放'?DIMS:[];
 const rated=i=>dimsOf(i).length>0||i===SC;
 const filled=i=>rated(i)&&i!==SC?done(i):!!(A(i).txt||'').trim()||!!(A(i).t2||'').trim();
-const done=i=>i===SC?!!A(i).txt.trim():dimsOf(i).every(d=>A(i).r[d[0]]);
+const low=r=>Object.values(r||{}).some(v=>v&&v<=2);
+const done=i=>i===SC?!!A(i).txt.trim():dimsOf(i).every(d=>A(i).r[d[0]])&&(!low(A(i).r)||!!(A(i).txt||'').trim());
 const label=i=>i<Q.length?(Q[i][0]==='開放'?'開放題':`${Q[i][0]}　${inArea(i).join('／')}`):i===SC?'10 分制量尺':'還有什麼建議';
 
 function fromApi1(a){
@@ -616,15 +617,15 @@ function rateBlock(dims,a){
 }
 function moreBlock(i,a,full){
   if(i===SC)return `<div class="cmt"><h3>意見<span class="note">(必填)</span></h3><p class="hint">此欄為必填。各職類專家的意見會彙整後，作為決定量尺的參考。</p><textarea id="txt" placeholder="請寫下您對量尺的意見">${esc(a.txt)}</textarea></div>`;
-  return `<div class="cmt"><h3>意見<span class="note">(選填)</span></h3>${full?`<p class="hint">例如：用語不適合哪些職類、是否有兩個概念混在一題、建議替代文字</p>`:''}<textarea id="txt" placeholder="${full?'請寫下您的意見或建議的題目文字':'請寫下您的意見'}">${esc(a.txt)}</textarea></div>`;
+  return full?`<div class="cmt"><h3>意見<span class="note" id="rq">(${low(a.r)?'必填':'選填'})</span></h3><p class="hint">有給 1 或 2 分時必填，請直接寫出建議修改成的文字。也可以寫用語不適合哪些職類、是否有兩個概念混在一題。</p><textarea id="txt" placeholder="例如：建議改成「能……」">${esc(a.txt)}</textarea></div>`
+  :`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><p class="hint">這題學員不評分，只寫文字。請看這樣問學員是否容易回答、用語是否合適，或建議改成的問法。</p><textarea id="txt" placeholder="例如：建議改成「……」">${esc(a.txt)}</textarea></div>`;
 }
 function card(){
   const i=st.i,el=document.getElementById('qcard'),a=A(i);
   document.getElementById('warn').classList.remove('on');
   if(i===ALL){
     el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--line)">最後一頁</span><span class="qno">選填</span></div><h2>整份問卷還有什麼建議？</h2><p class="desc">請從整份問卷來看，提供您的意見。</p>${st.sub?'':'<p class="subnote"><b>寫完請按下方「送出第一輪」。</b>系統會自動暫存，但只有按下送出，才算完成這一輪。</p>'}
-    <div class="big"><h3 style="font-size:16px;margin:14px 0 6px">是否遺漏重要的教學行為？</h3><textarea id="txt" placeholder="某些職類常見、但目前題目沒有涵蓋的教學行為">${esc(a.txt)}</textarea>
-    <h3 style="font-size:16px;margin:14px 0 6px">其他意見</h3><textarea id="t2" placeholder="例如題數、題目順序、三個面向的分法">${esc(a.t2)}</textarea></div>`;
+    <div class="big"><textarea id="t2" placeholder="例如：有沒有遺漏重要的教學行為、題數、題目順序、三個面向的分法">${esc(a.t2)}</textarea></div>`;
     el.querySelector('#t2').oninput=e=>{a.t2=e.target.value;queue(1);paintTop()};
   }else if(i===SC){
     el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--line)">量尺</span><span class="qno">第 1–10 題共用</span></div><h2>10 分制量尺</h2><p class="desc">目前草案的第 1–10 題採用以下 10 分制量尺，請就這個量尺提供您的意見，例如採 10 分制或 5 分制較合適、各等級的描述是否清楚。</p>
@@ -632,10 +633,10 @@ function card(){
     ${moreBlock(i,a,false)}`;
   }else{
     const [area,title,desc,no]=Q[i],ar=AREA[area]||AREA.開放,open=area==='開放';
-    el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div><p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`+
+    el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div>`+(open?`<p class="qname"><span class="qn">${no}</span>學員會看到的題目</p><h2>${esc(title)}</h2>`:`<p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`)+
     (open?'':rateBlock(DIMS,a))+moreBlock(i,a,!open);
   }
-  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));queue(1);paintTop()}));
+  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));const q=el.querySelector('#rq');if(q)q.textContent=low(a.r)?'(必填)':'(選填)';if(!low(a.r))el.querySelector('.cmt').classList.remove('miss');queue(1);paintTop()}));
   const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1);paintTop()};
   document.getElementById('prev').disabled=pos(i)===0;
   document.getElementById('next').textContent=i===ALL?'送出第一輪':'下一題';
@@ -647,7 +648,7 @@ document.getElementById('prev').onclick=()=>{if(pos(st.i)>0)go(ORD[pos(st.i)-1])
 function showMiss(miss){
   const w=document.getElementById('warn');
   w.innerHTML='還有沒完成的：'+miss.map(i=>`<a href="#survey" data-q="${i}">${i===SC?'量尺意見':'第 '+Q[i][3]+' 題'}</a>`).join('、');w.classList.add('on');
-  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go(+x.dataset.q);document.querySelectorAll('#qcard .row').forEach(r=>{if(!A(st.i).r[r.dataset.k])r.classList.add('miss')});if(st.i===SC&&!A(SC).txt.trim())document.querySelector('#qcard .cmt').classList.add('miss')});
+  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go(+x.dataset.q);document.querySelectorAll('#qcard .row').forEach(r=>{if(!A(st.i).r[r.dataset.k])r.classList.add('miss')});if((st.i===SC||low(A(st.i).r))&&!(A(st.i).txt||'').trim())document.querySelector('#qcard .cmt').classList.add('miss')});
 }
 document.getElementById('next').onclick=async()=>{
   if(st.i!==ALL)return go(ORD[pos(st.i)+1]);
@@ -736,10 +737,10 @@ function card2(){
   h+=`<div class="r2sec"><h3><i>1</i>第一輪結果</h3>${resBlock(no)}</div>`;
   h+=`<div class="r2sec"><h3><i>2</i>請重新評分</h3><div class="rate" style="margin-top:0">`+
    DIMS.map(([k,n,hint])=>`<div class="row" data-k="${k}"><div class="lb"><b>${n}</b><span>${hint}</span></div><div class="opts">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a[k]==v}" aria-label="${v} ${LEG[v-1]}">${v}<small>${LEG[v-1]}</small></button>`).join('')}</div></div>`).join('')+`</div>`;
-  h+=`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><textarea id="txt2" placeholder="對修訂後的文字還有建議嗎？">${esc(a.t||'')}</textarea></div></div>`;
+  h+=`<div class="cmt"><h3>意見<span class="note" id="rq2">(${low2(a)?'必填':'選填'})</span></h3><p class="hint">有給 1 或 2 分時必填，請直接寫出建議修改成的文字。</p><textarea id="txt2" placeholder="例如：建議改成「能……」">${esc(a.t||'')}</textarea></div></div>`;
   const el=document.getElementById('qcard2');el.innerHTML=h;
-  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=rw.dataset.k,off=a[k]===+b.dataset.v;if(off)delete a[k];else a[k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));rw.classList.remove('miss');queue(2);dots2()}));
-  el.querySelector('#txt2').oninput=e=>{a.t=e.target.value;queue(2)};
+  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=rw.dataset.k,off=a[k]===+b.dataset.v;if(off)delete a[k];else a[k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));rw.classList.remove('miss');el.querySelector('#rq2').textContent=low2(a)?'(必填)':'(選填)';if(!low2(a))el.querySelector('.cmt').classList.remove('miss');queue(2);dots2()}));
+  el.querySelector('#txt2').oninput=e=>{a.t=e.target.value;e.target.parentElement.classList.remove('miss');queue(2);dots2()};
   document.getElementById('warn2').classList.remove('on');
   document.getElementById('prev2').disabled=r2i===0;
   document.getElementById('next2').textContent=r2i===I2.length-1?'送出第二輪':'下一題';
@@ -747,8 +748,10 @@ function card2(){
   document.getElementById('cheer2').textContent=kindOf(no)==='rev'?'這題是第二輪的重點，看看改得好不好。':r?'這題已達共識，只依意見修了幾個字。':(nr?`這題已達共識，快速確認就好。後面還有 ${nr} 題修訂題。`:'這題已達共識，快速確認就好。');
   dots2();paintStat(2);
 }
+const low2=a=>DK.some(d=>a[d]&&a[d]<=2);
+const ok2=no=>{const a=r2a[no]||{};return DK.every(d=>a[d])&&(!low2(a)||!!(a.t||'').trim())};
 function dots2(){
-  const dot=k=>{const q=I2[k],ok=DK.every(d=>(r2a[q.no]||{})[d]);return `<button type="button" data-k="${k}" class="${ok?'ok':''} ${k===r2i?'cur':''} ${kindOf(q.no)==='rev'?'rev':''}" aria-label="第${q.no}題">${q.no}</button>`};
+  const dot=k=>{const q=I2[k],ok=ok2(q.no);return `<button type="button" data-k="${k}" class="${ok?'ok':''} ${k===r2i?'cur':''} ${kindOf(q.no)==='rev'?'rev':''}" aria-label="第${q.no}題">${q.no}</button>`};
   document.getElementById('dots2').innerHTML=['知識','技能','態度'].map(g=>[g,I2.map((q,k)=>k).filter(k=>I2[k].area===g)]).filter(x=>x[1].length).map(([g,ix])=>`<div class="dg" style="background:${AREA[g][2]}"><small>${g}</small>${ix.map(dot).join('')}</div>`).join('');
 }
 function go2(k){r2i=Math.max(0,Math.min(I2.length-1,k));card2();window.scrollTo({top:0})}
@@ -757,11 +760,11 @@ document.getElementById('prev2').onclick=()=>go2(r2i-1);
 function showMiss2(miss){
   const w=document.getElementById('warn2');
   w.innerHTML='還有沒評完的：'+miss.map(k=>`<a href="#r2" data-k="${k}">第 ${I2[k].no} 題</a>`).join('、');w.classList.add('on');
-  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go2(+x.dataset.k);document.querySelectorAll('#qcard2 .row').forEach(r=>{if(!(r2a[I2[r2i].no]||{})[r.dataset.k])r.classList.add('miss')})});
+  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go2(+x.dataset.k);const a=r2a[I2[r2i].no]||{};document.querySelectorAll('#qcard2 .row').forEach(r=>{if(!a[r.dataset.k])r.classList.add('miss')});if(low2(a)&&!(a.t||'').trim())document.querySelector('#qcard2 .cmt').classList.add('miss')});
 }
 document.getElementById('next2').onclick=async()=>{
   if(r2i<I2.length-1)return go2(r2i+1);
-  const miss=I2.map((q,k)=>k).filter(k=>!DK.every(d=>(r2a[I2[k].no]||{})[d]));
+  const miss=I2.map((q,k)=>k).filter(k=>!ok2(I2[k].no));
   if(miss.length)return showMiss2(miss);
   const b=document.getElementById('next2');b.disabled=true;b.textContent='送出中…';
   const r=await push(2,true);b.disabled=false;b.textContent='送出第二輪';
@@ -788,7 +791,7 @@ function tline(){
   document.querySelectorAll('main.view').forEach(m=>{const n=m.querySelector('.tline');if(!n)return;const here=m.dataset.here==null?cur:+m.dataset.here;
     n.innerHTML=STEPS.map(([lb,closedLink,openLink],k)=>{const s=k<cur?'ok':k===cur?'cur':'fu';let href=k<cur?closedLink:k===cur?(cur===0?openLink:closedLink):null;
       if(href&&!allowed(href))href=null;
-      const tag=href?'a':'span',stx=k<cur?'已完成':k===cur?'進行中':'尚未開始';
+      const tag=href?'a':'span',stx=k<cur?'已完成':k===cur?'進行中':'預計';
       return `<${tag} class="st ${s} ${k===here?'here':''}" ${href?`href="#${href}"`:''}><span class="c">${k<cur?'✓':k+1}</span><b>${lb}</b><small>${stx}${STEPD[k]?'・'+STEPD[k]:''}</small></${tag}>`}).join('');});
 }
 function introStage(){
@@ -840,8 +843,7 @@ async function boot(){
   document.getElementById('due-txt').textContent=`${mdw(T.r1close)} ${hm(T.r1close)}`;
   document.getElementById('due2').textContent=`${mdw(T.r1close)} ${hm(T.r1close)}`;
   document.getElementById('r2open').textContent=`${mdw(T.r2open)}`;
-  const c1=new Date(T.r1open).getMonth()===new Date(T.r1close).getMonth();
-  STEPD=[`${md(T.r1open)}～${c1?new Date(T.r1close).getDate()+'日':md(T.r1close)}`,md(T.r2open),`${md(T.r2close)}截止`,T.report||''];
+  STEPD=[`即日起～${md(T.r1close)}`,md(T.r2open),`${md(T.r2close)}截止`,T.report||''];
   if(r.res1){
     I2=r.items2;ST=r.res1.items;NX=r.res1.N;NEED=r.res1.NEED;THR=r.res1.THR;AP=r.res1.apply.length===4?'四項都':'相關性';
     I2.forEach(q=>{const i=qi(q.no);if(i<0)return;if(q.text!==Q[i][2])REV[q.no]={html:diffHtml(Q[i][2],q.text)}});
