@@ -181,7 +181,7 @@ summary:focus{outline:none}summary:focus-visible{outline:3px solid #22B6C9;outli
 <div class="pts">
 <div><b>誰會填？</b>受訓學員用它來評帶自己的臨床教師，以形成性回饋為主，目的是幫教師看見自己的帶教表現。評題目時，請想像學員拿到這題會怎麼作答。</div>
 <div><b>題目從哪來？</b>依師資培育中心擬定的初階、進階教師核心能力設計，並參考 MCTQ(Stalmeijer 等，2010)與 Copeland 和 Hewson(2000)的臨床教學評估工具。</div>
-<div><b>為什麼找您？</b>您是由貴職類教學訓練計畫主持人推薦的專家，每個職類至少一位，您的看法代表貴職類的臨床帶教現場。</div>
+<div><b>為什麼找您？</b>您是由貴職類推薦的專家，每個職類至少一位，您的看法代表貴職類的臨床帶教現場。</div>
 </div>
 <div class="team"><b>專家組成，共 21 位</b><div class="tm"><span class="n">3 位</span><span><span class="nw">護理</span>、<span class="nw">西醫</span></span></div><div class="tm"><span class="n">2 位</span><span><span class="nw">藥事</span>、<span class="nw">醫放</span>、<span class="nw">醫檢</span></span></div><div class="tm"><span class="n">1 位</span><span><span class="nw">營養</span>、<span class="nw">呼吸</span>、<span class="nw">聽力</span>、<span class="nw">物治</span>、<span class="nw">職治</span>、<span class="nw">臨心</span>、<span class="nw">語治</span>、<span class="nw">牙醫</span>、<span class="nw">中醫</span></span></div></div>
 </details>
@@ -191,7 +191,7 @@ summary:focus{outline:none}summary:focus-visible{outline:3px solid #22B6C9;outli
 <details><summary><h2>兩輪怎麼進行？</h2><span class="bt"></span></summary>
 <ol class="path" id="i-path">
 <li><span class="dotn">1</span><b>第一輪</b><span class="pd"></span><span class="pt">逐題評分，寫下修改建議</span></li>
-<li><span class="dotn">2</span><b>彙整</b><span class="pd"></span><span class="pt">整理分數和各職類意見，<span class="nw">匿名回饋給所有專家</span></span></li>
+<li><span class="dotn">2</span><b>彙整</b><span class="pd"></span><span class="pt">整理分數和各職類意見，回饋給所有專家，<span class="nw">不呈現姓名</span></span></li>
 <li><span class="dotn">3</span><b>第二輪</b><span class="pd"></span><span class="pt">看完彙整和修訂版題目，再評一次</span></li>
 <li><span class="dotn">4</span><b>定案</b><span class="pd"></span></li>
 </ol>
@@ -204,7 +204,7 @@ summary:focus{outline:none}summary:focus-visible{outline:3px solid #22B6C9;outli
 <div><b>相關性</b>真的在評教師的教學嗎</div>
 <div><b>清晰度</b>各職類讀起來意思一樣嗎</div>
 <div><b>可觀察性</b>學生看得到教師這樣做嗎</div>
-<div><b>共通適用性</b>放在您們職類也適用嗎</div>
+<div><b>共通適用性</b>放在貴職類也適用嗎</div>
 </div>
 <div class="demo">
 <p class="note" style="margin:10px 0 0">填答時長這樣，可以先按按看</p>
@@ -220,7 +220,7 @@ summary:focus{outline:none}summary:focus-visible{outline:3px solid #22B6C9;outli
 <section class="card fold" id="i-tips">
 <details><summary><h2>開始前的小提醒</h2><span class="bt"></span></summary>
 <ul class="tl" data-s="0">
-<li><b>分三個面向</b>第一頁先看量尺並寫下意見(必填)，接著是知識 3 題、技能 4 題、態度 3 題，最後是開放題，以及「還有什麼建議」(選填)。</li>
+<li><b>填答順序</b>第一頁先看量尺並寫下意見(必填)，接著是知識 3 題、技能 4 題、態度 3 題三個面向，最後是開放題，以及「還有什麼建議」(選填)。</li>
 <li><b>記得按送出</b>會自動暫存，可以分次填，但最後要按「送出第一輪」才算完成。</li>
 <li><b>姓名保密</b>只有教學部承辦人知道是誰填的，回饋給其他專家時不會出現姓名。</li>
 </ul>
@@ -639,7 +639,7 @@ function rateBlock(dims,a){
 }
 function moreBlock(i,a,full){
   if(i===SC)return `<div class="cmt"><h3>意見<span class="note">(必填)</span></h3><p class="hint">此欄為必填。各職類專家的意見會彙整後，作為決定量尺的參考。</p><textarea id="txt" placeholder="請寫下您對量尺的意見">${esc(a.txt)}</textarea></div>`;
-  return full?`<div class="cmt"><h3>意見<span class="note" id="rq">(${low(a.r)?'必填':'選填'})</span></h3><p class="hint">有給 1 或 2 分時必填，請直接寫出建議修改成的文字。也可以寫用語不適合哪些職類、是否有兩個概念混在一題。</p><textarea id="txt" placeholder="例如：建議改成「能……」">${esc(a.txt)}</textarea></div>`
+  return full?`<div class="cmt"><h3>意見<span class="note" id="rq">(${low(a.r)?'必填':'選填'})</span></h3><p class="hint">給 1 或 2 分時必填，請直接寫出建議修改成的文字。也可以寫用語不適合哪些職類、是否有兩個概念混在一題。</p><textarea id="txt" placeholder="例如：建議改成「能……」">${esc(a.txt)}</textarea></div>`
   :`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><p class="hint">例如：用語是否適合各職類、建議替代文字</p><textarea id="txt" placeholder="請寫下您的意見或建議的題目文字">${esc(a.txt)}</textarea></div>`;
 }
 function card(){
@@ -761,7 +761,7 @@ function card2(){
   h+=`<div class="r2sec"><h3><i>1</i>第一輪結果</h3>${resBlock(no)}</div>`;
   h+=`<div class="r2sec"><h3><i>2</i>請重新評分</h3><div class="rate" style="margin-top:0">`+
    DIMS.map(([k,n,hint])=>`<div class="row" data-k="${k}"><div class="lb"><b>${n}</b><span>${hint}</span></div><div class="opts">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a[k]==v}" aria-label="${v} ${LEG[v-1]}">${v}<small>${LEG[v-1]}</small></button>`).join('')}</div></div>`).join('')+`</div>`;
-  h+=`<div class="cmt"><h3>意見<span class="note" id="rq2">(${low2(a)?'必填':'選填'})</span></h3><p class="hint">有給 1 或 2 分時必填，請直接寫出建議修改成的文字。</p><textarea id="txt2" placeholder="例如：建議改成「能……」">${esc(a.t||'')}</textarea></div></div>`;
+  h+=`<div class="cmt"><h3>意見<span class="note" id="rq2">(${low2(a)?'必填':'選填'})</span></h3><p class="hint">給 1 或 2 分時必填，請直接寫出建議修改成的文字。</p><textarea id="txt2" placeholder="例如：建議改成「能……」">${esc(a.t||'')}</textarea></div></div>`;
   const el=document.getElementById('qcard2');el.innerHTML=h;
   el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=rw.dataset.k,off=a[k]===+b.dataset.v;if(off)delete a[k];else a[k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));rw.classList.remove('miss');{const q=el.querySelector('#rq2'),was=q.textContent==='(必填)';q.textContent=low2(a)?'(必填)':'(選填)';if(!was&&low2(a))jiggle(el.querySelector('.cmt'))}if(!low2(a))el.querySelector('.cmt').classList.remove('miss');queue(2);dots2()}));
   el.querySelector('#txt2').oninput=e=>{a.t=e.target.value;e.target.parentElement.classList.remove('miss');queue(2);dots2()};
@@ -1080,7 +1080,7 @@ function home(){
   else if(now>due)cd='已截止';
   else{const h=Math.floor((due-now)/36e5);cd=h>=48?Math.floor(h/24)+' 天':h+' 小時'}
   document.getElementById('kcdl').textContent=cdl;document.getElementById('kcd').textContent=cd;
-  document.getElementById('kdue').textContent=ph==='mid'?'第二輪開放 '+fd(T.r2open):'截止 '+fd(due);
+  document.getElementById('kdue').textContent=ph==='before'?'開放 '+fd(open):ph==='mid'?'第二輪開放 '+fd(T.r2open):'截止 '+fd(due);
   const ex=a.experts,js=a.jobs.filter(j=>ex.some(x=>x.job===j)),sk=cr===1?'s1':'s2';
   const got=ex.filter(x=>sent(x[sk])).length;
   document.getElementById('progh').textContent=`各職類回收進度(第${cr===1?'一':'二'}輪)`;
