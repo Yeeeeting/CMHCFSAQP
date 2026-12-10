@@ -120,6 +120,8 @@ small{font-size:14px}
 .stamp b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:3px}
 .go2{flex:1;min-width:180px;min-height:52px;border:0;border-radius:14px;background:#5BD495;color:#252625;font-size:16px;font-weight:700;transition:transform .2s,background .2s}.go2:not(:disabled):hover{background:#4CC386}.go2:disabled{background:var(--ink);color:var(--bg)}
 .go2:not(:disabled){animation:glow 3s ease-out infinite}.go2:not(:disabled):hover{transform:translateY(-2px)}
+.go2 .gt{display:inline-block}.go2:not(:disabled) .gt{animation:gtp 2.6s ease-in-out infinite}
+@keyframes gtp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.7}}
 .go2:not(:disabled)::after{content:'→';display:inline-block;margin-left:8px;animation:nudge 3s ease-in-out infinite}
 @keyframes glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,#5BD495 70%,transparent)}70%,100%{box-shadow:0 0 0 10px color-mix(in srgb,#5BD495 0%,transparent)}}
 @keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateX(5px)}}
@@ -163,12 +165,12 @@ summary:focus{outline:none}summary:focus-visible{outline:3px solid #22B6C9;outli
 </div>
 <div class="start" data-s="0">
 <span class="stamp">還剩<b id="cd-d">--</b>天<b id="cd-h">--</b>時<b id="cd-m">--</b>分</span>
-<button class="go2" type="button" data-go="survey">好，我來評</button>
+<button class="go2" type="button" data-go="survey"><span class="gt">好，我來評</span></button>
 <p class="note">約 20～30 分鐘，會自動暫存，可以分次填。<span class="nw">截止：<span id="due-txt">--</span></span>。</p>
 </div>
 <div class="start" data-s="2">
 <span class="stamp">第二輪還剩<b id="cd3-d">--</b>天</span>
-<button class="go2" type="button" data-go="r2">前往第二輪</button>
+<button class="go2" type="button" data-go="r2"><span class="gt">前往第二輪</span></button>
 <p class="note">每題上方有第一輪結果，看完再重新評分，同樣會自動暫存，可以分次填。</p>
 </div>
 </section>
@@ -416,7 +418,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 </div>
 <div class="start">
 <span class="stamp">第二輪還剩<b id="cd2-d">--</b>天</span>
-<button class="go2" type="button" data-go="r2">看完了，開始第二輪</button>
+<button class="go2" type="button" data-go="r2"><span class="gt">看完了，開始第二輪</span></button>
 <p class="note">第二輪大約 15 分鐘，同樣會自動暫存。</p>
 </div>
 </section>
