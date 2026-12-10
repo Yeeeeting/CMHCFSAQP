@@ -246,6 +246,14 @@ small{font-size:14px}
 .dots button.rev{border:2px solid #D9534F}
 .dots button.cur{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
 .dots button.txt{width:auto;border-radius:999px;padding:0 10px;white-space:nowrap}
+.dots button.miss{background:#D9534F;border:1px solid #D9534F;color:#fff;font-weight:700;animation:blink 1.1s ease-in-out infinite}
+.dots button.miss.cur{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #D9534F}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.12)}}
+.shake{animation:shake .5s ease-in-out}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.cheer.alert #cheer,.cheer.alert #cheer2{color:#D9534F;font-weight:700}
+.next.ready{animation:ready 1.6s ease-in-out infinite}
+@keyframes ready{50%{transform:scale(1.03)}}
 .dots>:first-child{margin-left:auto}.dots>:last-child{margin-right:auto}
 @media(min-width:561px){.dots{flex-wrap:wrap;justify-content:center;gap:8px 6px;overflow:visible}.dots>:first-child,.dots>:last-child{margin:0}}
 .dots button{position:relative}
@@ -605,14 +613,16 @@ function paintStat(round,mode){
 function paintTop(){
   paintStat(1);
   const grp=[['知識'],['技能'],['態度']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g),AREA[g][2]]).filter(x=>x[1].length);const op=Q.map((q,k)=>k).filter(k=>Q[k][0]==='開放');if(op.length)grp.push(['開放題',op,AREA['開放'][2]]);grp.unshift(['',[SC],'var(--line)']);grp.push(['',[ALL],'var(--line)']);
-  const dot=i=>`<button type="button" data-q="${i}" class="${filled(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
+  const dot=i=>`<button type="button" data-q="${i}" class="${filled(i)?'ok':st.miss.includes(i)?'miss':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
   document.getElementById('dots').innerHTML=grp.map(([g,ix,bg])=>`<div class="dg${g?'':' solo'}" style="background:${bg}">${g?`<small>${g}</small>`:''}${ix.map(dot).join('')}</div>`).join('');
   const i=st.i;let m;
   if(i===ALL)m='最後一頁了！';
   else if(i===SC)m='先看一下學員作答用的量尺，寫下您的意見。';
   else{const g=Q[i][0],[k,n]=inArea(i),prev=i>0?Q[i-1][0]:null;
     m=g==='開放'?'三個面向都完成了！再看一題開放題。':(prev&&prev!==g&&prev!=='開放'?`${prev}面向完成！接著是${g}面向。`:(k===1&&i===0?`先從${g}面向開始，共 ${n} 題。`:(n-k?`${g}面向還剩 ${n-k} 題。`:`${g}面向最後一題。`)));}
-  document.getElementById('cheer').textContent=m;
+  const left=st.miss.filter(x=>!filled(x)).length;if(left)m=`還有 ${left} 項沒完成，請點紅色圈圈。`;else st.miss=[];
+  document.getElementById('cheer').textContent=m;document.getElementById('cheer').parentElement.classList.toggle('alert',!!left);
+  const nx=document.getElementById('next');if(nx)nx.classList.toggle('ready',i===ALL&&!st.sub&&ORD.every(x=>!rated(x)||done(x)));
   const c=document.querySelector('#dots .cur'),dd=document.getElementById('dots');if(c)dd.scrollLeft=Math.max(0,c.offsetLeft-dd.offsetLeft-dd.clientWidth/2);
 }
 function rateBlock(dims,a){
@@ -639,19 +649,21 @@ function card(){
     el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div>`+(open?`<p class="qname"><span class="qn">${no}</span>開放題</p><h2>${esc(title)}</h2>`:`<p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`)+
     (open?'':rateBlock(DIMS,a))+moreBlock(i,a,!open);
   }
-  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));const q=el.querySelector('#rq');if(q)q.textContent=low(a.r)?'(必填)':'(選填)';if(!low(a.r))el.querySelector('.cmt').classList.remove('miss');queue(1);paintTop()}));
+  el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));const q=el.querySelector('#rq');if(q){const was=q.textContent==='(必填)';q.textContent=low(a.r)?'(必填)':'(選填)';if(!was&&low(a.r))jiggle(el.querySelector('.cmt'))}if(!low(a.r))el.querySelector('.cmt').classList.remove('miss');queue(1);paintTop()}));
   const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1);paintTop()};
   document.getElementById('prev').disabled=pos(i)===0;
   document.getElementById('next').textContent=i===ALL?'送出第一輪':'下一題';
-  paintTop();
+  paintTop();markMiss();
 }
 const pos=i=>ORD.indexOf(i);
+st.miss=[];let miss2=[];
+const jiggle=el=>{if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+function markMiss(){if(!st.miss.includes(st.i))return;const a=A(st.i);document.querySelectorAll('#qcard .row').forEach(r=>{if(!a.r[r.dataset.k])r.classList.add('miss')});if((st.i===SC||low(a.r))&&!(a.txt||'').trim()){const c=document.querySelector('#qcard .cmt');if(c)c.classList.add('miss')}}
 function go(i){st.i=Math.max(0,Math.min(N-1,i));card();window.scrollTo({top:0})}
 document.getElementById('prev').onclick=()=>{if(pos(st.i)>0)go(ORD[pos(st.i)-1])};
 function showMiss(miss){
-  const w=document.getElementById('warn');
-  w.innerHTML='還有沒完成的：'+miss.map(i=>`<a href="#survey" data-q="${i}">${i===SC?'量尺意見':'第 '+Q[i][3]+' 題'}</a>`).join('、');w.classList.add('on');
-  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go(+x.dataset.q);document.querySelectorAll('#qcard .row').forEach(r=>{if(!A(st.i).r[r.dataset.k])r.classList.add('miss')});if((st.i===SC||low(A(st.i).r))&&!(A(st.i).txt||'').trim())document.querySelector('#qcard .cmt').classList.add('miss')});
+  st.miss=miss;paintTop();markMiss();window.scrollTo({top:0,behavior:'smooth'});
+  jiggle(document.getElementById('cheerav'));jiggle(document.getElementById('cheer'));
 }
 document.getElementById('next').onclick=async()=>{
   if(st.i!==ALL)return go(ORD[pos(st.i)+1]);
@@ -742,28 +754,31 @@ function card2(){
    DIMS.map(([k,n,hint])=>`<div class="row" data-k="${k}"><div class="lb"><b>${n}</b><span>${hint}</span></div><div class="opts">${[1,2,3,4].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a[k]==v}" aria-label="${v} ${LEG[v-1]}">${v}<small>${LEG[v-1]}</small></button>`).join('')}</div></div>`).join('')+`</div>`;
   h+=`<div class="cmt"><h3>意見<span class="note" id="rq2">(${low2(a)?'必填':'選填'})</span></h3><p class="hint">有給 1 或 2 分時必填，請直接寫出建議修改成的文字。</p><textarea id="txt2" placeholder="例如：建議改成「能……」">${esc(a.t||'')}</textarea></div></div>`;
   const el=document.getElementById('qcard2');el.innerHTML=h;
-  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=rw.dataset.k,off=a[k]===+b.dataset.v;if(off)delete a[k];else a[k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));rw.classList.remove('miss');el.querySelector('#rq2').textContent=low2(a)?'(必填)':'(選填)';if(!low2(a))el.querySelector('.cmt').classList.remove('miss');queue(2);dots2()}));
+  el.querySelectorAll('.row').forEach(rw=>rw.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=rw.dataset.k,off=a[k]===+b.dataset.v;if(off)delete a[k];else a[k]=+b.dataset.v;rw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));rw.classList.remove('miss');{const q=el.querySelector('#rq2'),was=q.textContent==='(必填)';q.textContent=low2(a)?'(必填)':'(選填)';if(!was&&low2(a))jiggle(el.querySelector('.cmt'))}if(!low2(a))el.querySelector('.cmt').classList.remove('miss');queue(2);dots2()}));
   el.querySelector('#txt2').oninput=e=>{a.t=e.target.value;e.target.parentElement.classList.remove('miss');queue(2);dots2()};
   document.getElementById('warn2').classList.remove('on');
   document.getElementById('prev2').disabled=r2i===0;
   document.getElementById('next2').textContent=r2i===I2.length-1?'送出第二輪':'下一題';
   const nr=I2.filter((x,k)=>kindOf(x.no)==='rev'&&k>r2i).length;
-  document.getElementById('cheer2').textContent=kindOf(no)==='rev'?'這題是第二輪的重點，看看改得好不好。':r?'這題已達共識，只依意見修了幾個字。':(nr?`這題已達共識，快速確認就好。後面還有 ${nr} 題修訂題。`:'這題已達共識，快速確認就好。');
+  const c2=document.getElementById('cheer2');c2.dataset.norm=c2.textContent=kindOf(no)==='rev'?'這題是第二輪的重點，看看改得好不好。':r?'這題已達共識，只依意見修了幾個字。':(nr?`這題已達共識，快速確認就好。後面還有 ${nr} 題修訂題。`:'這題已達共識，快速確認就好。');
   dots2();paintStat(2);
+  if(miss2.includes(r2i)){document.querySelectorAll('#qcard2 .row').forEach(r=>{if(!a[r.dataset.k])r.classList.add('miss')});if(low2(a)&&!(a.t||'').trim())el.querySelector('.cmt').classList.add('miss')}
 }
 const low2=a=>DK.some(d=>a[d]&&a[d]<=2);
 const ok2=no=>{const a=r2a[no]||{};return DK.every(d=>a[d])&&(!low2(a)||!!(a.t||'').trim())};
 function dots2(){
-  const dot=k=>{const q=I2[k],ok=ok2(q.no);return `<button type="button" data-k="${k}" class="${ok?'ok':''} ${k===r2i?'cur':''} ${kindOf(q.no)==='rev'?'rev':''}" aria-label="第${q.no}題">${q.no}</button>`};
+  const dot=k=>{const q=I2[k],ok=ok2(q.no);return `<button type="button" data-k="${k}" class="${ok?'ok':miss2.includes(k)?'miss':''} ${k===r2i?'cur':''} ${kindOf(q.no)==='rev'?'rev':''}" aria-label="第${q.no}題">${q.no}</button>`};
+  const left=miss2.filter(k=>!ok2(I2[k].no)).length,c2=document.getElementById('cheer2');if(!left)miss2=[];
+  c2.textContent=left?`還有 ${left} 題沒完成，請點紅色圈圈。`:(c2.dataset.norm||c2.textContent);c2.parentElement.classList.toggle('alert',!!left);
+  document.getElementById('next2').classList.toggle('ready',r2i===I2.length-1&&I2.every(q=>ok2(q.no)));
   document.getElementById('dots2').innerHTML=['知識','技能','態度'].map(g=>[g,I2.map((q,k)=>k).filter(k=>I2[k].area===g)]).filter(x=>x[1].length).map(([g,ix])=>`<div class="dg" style="background:${AREA[g][2]}"><small>${g}</small>${ix.map(dot).join('')}</div>`).join('');
 }
 function go2(k){r2i=Math.max(0,Math.min(I2.length-1,k));card2();window.scrollTo({top:0})}
 document.getElementById('dots2').onclick=e=>{const b=e.target.closest('button');if(b)go2(+b.dataset.k)};
 document.getElementById('prev2').onclick=()=>go2(r2i-1);
 function showMiss2(miss){
-  const w=document.getElementById('warn2');
-  w.innerHTML='還有沒評完的：'+miss.map(k=>`<a href="#r2" data-k="${k}">第 ${I2[k].no} 題</a>`).join('、');w.classList.add('on');
-  w.querySelectorAll('a').forEach(x=>x.onclick=e=>{e.preventDefault();go2(+x.dataset.k);const a=r2a[I2[r2i].no]||{};document.querySelectorAll('#qcard2 .row').forEach(r=>{if(!a[r.dataset.k])r.classList.add('miss')});if(low2(a)&&!(a.t||'').trim())document.querySelector('#qcard2 .cmt').classList.add('miss')});
+  miss2=miss;card2();window.scrollTo({top:0,behavior:'smooth'});
+  jiggle(document.getElementById('cheerav2'));jiggle(document.getElementById('cheer2'));
 }
 document.getElementById('next2').onclick=async()=>{
   if(r2i<I2.length-1)return go2(r2i+1);
