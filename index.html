@@ -201,7 +201,7 @@ small{font-size:14px}
 <section class="card fold" id="i-tips">
 <details><summary><h2>開始前的小提醒</h2><span class="bt"></span></summary>
 <ul class="tl" data-s="0">
-<li><b>分三個面向</b>第一頁先看量尺並寫下意見(必填)，接著是知識 3 題、技能 4 題、態度 3 題，最後是開放題和整體意見。</li>
+<li><b>分三個面向</b>第一頁先看量尺並寫下意見(必填)，接著是知識 3 題、技能 4 題、態度 3 題，最後是開放題，以及「還有什麼建議」(選填)。</li>
 <li><b>記得按送出</b>會自動暫存，可以分次填，但最後要按「送出第一輪」才算完成。</li>
 <li><b>姓名保密</b>只有教學部承辦人知道是誰填的，回饋給其他專家時不會出現姓名。</li>
 </ul>
@@ -542,7 +542,7 @@ const A=i=>st.a[i]||(st.a[i]={r:{},txt:'',t2:''});
 const dimsOf=i=>i<Q.length&&Q[i][0]!=='開放'?DIMS:[];
 const rated=i=>dimsOf(i).length>0||i===SC;
 const done=i=>i===SC?!!A(i).txt.trim():dimsOf(i).every(d=>A(i).r[d[0]]);
-const label=i=>i<Q.length?(Q[i][0]==='開放'?'開放題':`${Q[i][0]}　${inArea(i).join('／')}`):i===SC?'10 分制量尺':'整體意見';
+const label=i=>i<Q.length?(Q[i][0]==='開放'?'開放題':`${Q[i][0]}　${inArea(i).join('／')}`):i===SC?'10 分制量尺':'還有什麼建議';
 
 function fromApi1(a){
   st.a={};Q.forEach((q,i)=>{const x=(a.items||{})[q[3]]||{};st.a[i]={r:Object.assign({},x.r||{}),txt:x.txt||'',t2:''}});
@@ -590,7 +590,7 @@ function paintStat(round,mode){
 function paintTop(){
   paintStat(1);
   const grp=[['知識'],['技能'],['態度']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g),AREA[g][2]]).filter(x=>x[1].length);const op=Q.map((q,k)=>k).filter(k=>Q[k][0]==='開放');if(op.length)grp.push(['開放題',op,AREA['開放'][2]]);grp.unshift(['',[SC],'var(--line)']);grp.push(['',[ALL],'var(--line)']);
-  const dot=i=>`<button type="button" data-q="${i}" class="${rated(i)&&done(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'} ${i===SC?'req':''}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'整體意見'}</button>`;
+  const dot=i=>`<button type="button" data-q="${i}" class="${rated(i)&&done(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'} ${i===SC?'req':''}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
   document.getElementById('dots').innerHTML=grp.map(([g,ix,bg])=>`<div class="dg${g?'':' solo'}" style="background:${bg}">${g?`<small>${g}</small>`:''}${ix.map(dot).join('')}</div>`).join('');
   const i=st.i;let m;
   if(i===ALL)m='最後一頁了！';
@@ -611,7 +611,7 @@ function card(){
   const i=st.i,el=document.getElementById('qcard'),a=A(i);
   document.getElementById('warn').classList.remove('on');
   if(i===ALL){
-    el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--v)">整體意見</span><span class="qno">最後一頁</span></div><h2>整份問卷還有什麼建議？</h2><p class="desc">請從整份問卷來看，提供您的意見。</p>${st.sub?'':'<p class="subnote"><b>寫完請按下方「送出第一輪」。</b>系統會自動暫存，但只有按下送出，才算完成這一輪。</p>'}
+    el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--line)">最後一頁</span><span class="qno">選填</span></div><h2>整份問卷還有什麼建議？</h2><p class="desc">請從整份問卷來看，提供您的意見。</p>${st.sub?'':'<p class="subnote"><b>寫完請按下方「送出第一輪」。</b>系統會自動暫存，但只有按下送出，才算完成這一輪。</p>'}
     <div class="big"><h3 style="font-size:16px;margin:14px 0 6px">是否遺漏重要的教學行為？</h3><textarea id="txt" placeholder="某些職類常見、但目前題目沒有涵蓋的教學行為">${esc(a.txt)}</textarea>
     <h3 style="font-size:16px;margin:14px 0 6px">其他意見</h3><textarea id="t2" placeholder="例如題數、題目順序、三個面向的分法">${esc(a.t2)}</textarea></div>`;
     el.querySelector('#t2').oninput=e=>{a.t2=e.target.value;queue(1)};
@@ -662,10 +662,10 @@ function summary(){
     Q.forEach((q,i)=>{if(q[0]===g)h+=`<div class="sr">${nm(q[3],q[1],A(i).txt)}${sc(i,DIMS)}${ed(i)}</div>`});
   });
   const oi=Q.findIndex(q=>q[0]==='開放');
-  h+=`<div class="sg" style="background:var(--v)"><b>開放題・整體意見</b></div>`;
+  h+=`<div class="sg" style="background:var(--v)"><b>開放題・還有什麼建議</b></div>`;
   if(oi>=0)h+=`<div class="sr wide">${nm(Q[oi][3],Q[oi][1],A(oi).txt||'未填')}${ed(oi)}</div>`;
   const al=A(ALL);
-  h+=`<div class="sr wide">${nm('','整體意見',[al.txt,al.t2].filter(Boolean).join('／')||'未填')}${ed(ALL)}</div>`;
+  h+=`<div class="sr wide">${nm('','還有什麼建議',[al.txt,al.t2].filter(Boolean).join('／')||'未填')}${ed(ALL)}</div>`;
   const el=document.getElementById('sum');el.innerHTML=h;
   el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{st.i=+b.dataset.q;location.hash='survey'});
   document.querySelector('#v-done .ghost').style.display=PH==='r1'?'':'none';
