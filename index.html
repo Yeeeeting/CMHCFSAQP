@@ -237,7 +237,6 @@ small{font-size:14px}
 .dots>:first-child{margin-left:auto}.dots>:last-child{margin-right:auto}
 @media(min-width:561px){.dots{flex-wrap:wrap;justify-content:center;gap:8px 6px;overflow:visible}.dots>:first-child,.dots>:last-child{margin:0}}
 .dots button{position:relative}
-.dots button.req:not(.ok)::after{content:"";position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:#D9534F;box-shadow:0 0 0 2px var(--card)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);overflow:hidden}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tag{font-size:16px;font-weight:700;padding:2px 12px;border-radius:999px}
@@ -590,7 +589,7 @@ function paintStat(round,mode){
 function paintTop(){
   paintStat(1);
   const grp=[['知識'],['技能'],['態度']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g),AREA[g][2]]).filter(x=>x[1].length);const op=Q.map((q,k)=>k).filter(k=>Q[k][0]==='開放');if(op.length)grp.push(['開放題',op,AREA['開放'][2]]);grp.unshift(['',[SC],'var(--line)']);grp.push(['',[ALL],'var(--line)']);
-  const dot=i=>`<button type="button" data-q="${i}" class="${filled(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'} ${i===SC?'req':''}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
+  const dot=i=>`<button type="button" data-q="${i}" class="${filled(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
   document.getElementById('dots').innerHTML=grp.map(([g,ix,bg])=>`<div class="dg${g?'':' solo'}" style="background:${bg}">${g?`<small>${g}</small>`:''}${ix.map(dot).join('')}</div>`).join('');
   const i=st.i;let m;
   if(i===ALL)m='最後一頁了！';
