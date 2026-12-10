@@ -57,9 +57,17 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2
 
 <style>
 .wrap{max-width:760px;margin:0 auto;padding:clamp(16px,3vw,28px) 16px 40px}
+@media(min-width:1100px){
+.wrap{max-width:1200px;padding-left:40px;padding-right:40px}
+#qcard:has(>.rate),#qcard2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;align-items:start}
+#qcard>*,#qcard2>*{grid-column:1}
+#qcard>.band,#qcard2>.band{grid-column:1/-1}
+#qcard>.rate{grid-column:2;grid-row:2/span 8}
+#qcard2>.r2sec:last-child{grid-column:2;grid-row:2/span 8;margin-top:0;padding-top:0;border-top:0}
+}
 .crew{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
 .crew .m{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
-.crew .m:nth-child(2){animation-delay:.4s}.crew .m:nth-child(3){animation-delay:.8s}.crew .m:nth-child(4){animation-delay:1.2s}.crew .m:nth-child(5){animation-delay:1.6s}
+.crew>g:nth-child(2) .m{animation-delay:.4s}.crew>g:nth-child(3) .m{animation-delay:.8s}.crew>g:nth-child(4) .m{animation-delay:1.2s}.crew>g:nth-child(5) .m{animation-delay:1.6s}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .card.fold{padding-top:0;padding-bottom:0}.fold>details>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:18px 0}.fold>details>summary::-webkit-details-marker{display:none}.fold>details>summary h2{flex:1;margin:0;font-size:22px;font-weight:700}.fold>details[open]{padding-bottom:20px}
 .fold .bt{font-size:16px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;white-space:nowrap}.fold .bt::after{content:"點開看"}.fold details[open] .bt::after{content:"收起"}
@@ -232,8 +240,9 @@ small{font-size:14px}
 .qname{margin:0;font-size:16px;font-weight:700}.qn{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:8px}
 .dots button{flex:none;width:32px;height:32px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;padding:0}
 .dots button.ok{background:var(--card);border:1px solid var(--card);color:var(--ink);font-weight:700}
+.dots button.rev{border:2px solid #D9534F}
 .dots button.cur{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
-.dots button.txt{width:auto;border-radius:999px;padding:0 10px;white-space:nowrap;font-weight:700;color:var(--ink)}
+.dots button.txt{width:auto;border-radius:999px;padding:0 10px;white-space:nowrap}
 .dots>:first-child{margin-left:auto}.dots>:last-child{margin-right:auto}
 @media(min-width:561px){.dots{flex-wrap:wrap;justify-content:center;gap:8px 6px;overflow:visible}.dots>:first-child,.dots>:last-child{margin:0}}
 .dots button{position:relative}
@@ -290,7 +299,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .sum h2{font-size:16px;font-weight:700}
 .sg{border-radius:14px;padding:8px 14px;margin-top:12px;font-size:14px}
 .sg b{font-size:16px;margin-right:8px}
-.sr,.sh{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,76px) 64px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sr,.sh{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,76px) 84px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .sh{font-size:14px;color:var(--mute);text-align:center;padding:8px 0 4px}
 .sh span:first-child{text-align:left}
 .sr .nm b{font-size:16px}.sr .nm .qn{margin-right:6px}
@@ -299,8 +308,8 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .sc small{display:block;font-size:14px;font-weight:400}
 .sc.no{font-weight:400;font-size:14px;color:#D9534F;background:color-mix(in srgb,#FF5F5F 12%,transparent)}
 .ed{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;padding:0 14px;font-size:16px;font-weight:700;white-space:nowrap}
-.sr.wide{grid-template-columns:minmax(0,1fr) 64px}
-@media(max-width:560px){.sh{display:none}.sr{grid-template-columns:repeat(4,minmax(0,1fr)) 64px}.sr .nm{grid-column:1/-1}.sr.wide{grid-template-columns:minmax(0,1fr) 64px}.sr.wide .nm{grid-column:auto}.sc::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--mute)}}
+.sr.wide{grid-template-columns:minmax(0,1fr) 84px}
+@media(max-width:560px){.sh{display:none}.sr{grid-template-columns:repeat(4,minmax(0,1fr))}.sr .nm{grid-column:1/4}.sr .ed{grid-column:4;grid-row:1;justify-self:end}.sr.wide{grid-template-columns:minmax(0,1fr) 84px}.sr.wide .nm{grid-column:auto}.sr.wide .ed{grid-column:auto;grid-row:auto}.sc::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--mute)}}
 </style>
 <main id="v-done" class="view" data-stage="0">
 <div class="wrap">
@@ -340,7 +349,6 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 <span class="round">第一輪・已截止</span>
 <h1>我的第一輪答案</h1>
 <p class="note" style="margin:-8px 0 12px">第一輪已截止，這裡只能查看。想知道大家怎麼評、為什麼這樣修改，點每題的「看結果」。</p>
-<div class="sh"><span>題目</span><span>相關</span><span>清晰</span><span>觀察</span><span>共通</span><span></span></div>
 <div id="mine"></div>
 </section>
 </div>
@@ -454,6 +462,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .op summary .bt::after{content:"點開看"}.op[open] summary .bt::after{content:"收起"}
 .op summary .bt{transition:background .2s,color .2s,border-color .2s}.op summary:hover .bt{background:var(--ink);color:#fff;border-color:var(--ink)}.op[open]>summary .bt,.op[open]>summary:hover .bt{background:#5BD495;border-color:#5BD495;color:#252625}
 .op ul{margin:0;padding:0 12px 10px 2em}
+#r1sc{margin:0;padding-left:2em}#r1sc li{font-size:16px;margin:6px 0}#r1sc small{color:var(--mute);font-size:14px;margin-right:6px}#r1sc li.own{background:color-mix(in srgb,#5BD495 22%,transparent);border-radius:8px;padding:2px 6px}
 .op li{font-size:16px;margin:6px 0}
 .op small{color:var(--mute);font-size:14px;margin-right:6px}
 </style>
@@ -489,10 +498,10 @@ function mascot(c,x,y,s,o={}){
   const px=o.look||0,nose=o.nose,flip=o.flip?`translate(100 0) scale(-1 1)`:'';
   const md=o.mood||(o.happy?4:3),dy=nose?7:0;
   const M={4:`<path d="M40 60Q50 76 62 59Z" fill="#221a35"/>`,3:`<path d="M43 60Q50 72 58 58Z" fill="#221a35"/>`}[md];
-  return `<g class="m" transform="translate(${x} ${y}) scale(${s})"><g transform="${flip}"><path d="${BODY}" fill="${c}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/></g>`+
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="m"><g transform="${flip}"><path d="${BODY}" fill="${c}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/></g>`+
   `<circle cx="36" cy="40" r="12" fill="#fff"/><circle cx="64" cy="38" r="12" fill="#fff"/><circle class="pu" data-x="${38+px}" data-y="${41}" cx="${38+px}" cy="${41}" r="6.5" fill="#221a35"/><circle class="pu" data-x="${66+px}" data-y="${39}" cx="${66+px}" cy="${39}" r="6.5" fill="#221a35"/>`+
   (nose?`<circle cx="50" cy="${nose}" r="7.5" fill="#E63946"/><circle cx="47.5" cy="${nose-2.5}" r="2.2" fill="#fff" fill-opacity=".7"/>`:'')+
-  `<g transform="translate(0 ${dy})">${M}</g></g>`;
+  `<g transform="translate(0 ${dy})">${M}</g></g></g>`;
 }
 function crew(id,happy){
   document.getElementById(id).innerHTML=mascot(COL.o,10,40,1.35,{look:2,happy})+mascot(COL.r,385,30,1.3,{look:-2,flip:1,happy})+mascot(COL.t,300,72,1.15,{look:-1,happy})+mascot(COL.y,180,4,1.55,{happy})+mascot(COL.g,95,78,1.2,{look:2,nose:54,happy:1});
@@ -615,7 +624,7 @@ function card(){
     <h3 style="font-size:16px;margin:14px 0 6px">其他意見</h3><textarea id="t2" placeholder="例如題數、題目順序、三個面向的分法">${esc(a.t2)}</textarea></div>`;
     el.querySelector('#t2').oninput=e=>{a.t2=e.target.value;queue(1);paintTop()};
   }else if(i===SC){
-    el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--v)">量尺</span><span class="qno">第 1–10 題共用</span></div><h2>10 分制量尺</h2><p class="desc">目前草案的第 1–10 題採用以下 10 分制量尺，請就這個量尺提供您的意見，例如採 10 分制或 5 分制較合適、各等級的描述是否清楚。</p>
+    el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--line)">量尺</span><span class="qno">第 1–10 題共用</span></div><h2>10 分制量尺</h2><p class="desc">目前草案的第 1–10 題採用以下 10 分制量尺，請就這個量尺提供您的意見，例如採 10 分制或 5 分制較合適、各等級的描述是否清楚。</p>
     <div class="strip"><div><b>劣</b>1–2 分</div><div><b>差</b>3–4 分</div><div><b>可</b>5–6 分</div><div><b>良</b>7–8 分</div><div><b>優</b>9–10 分</div><div><b>無法評估</b>沒有足夠機會觀察</div></div>
     ${moreBlock(i,a,false)}`;
   }else{
@@ -651,20 +660,21 @@ document.getElementById('next').onclick=async()=>{
 document.getElementById('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.q)};
 
 function summary(){
-  const sc=(i,dims)=>dims.map(([k,n])=>{const v=A(i).r[k];return v?`<span class="sc" data-l="${n.slice(0,2)}">${v}<small>${LEG[v-1]}</small></span>`:`<span class="sc no" data-l="${n.slice(0,2)}">未評</span>`}).join('');
+  const sc=(i,dims)=>dims.map(([k,n],d)=>{const v=A(i).r[k];return v?`<span class="sc" data-l="${DN[d]}">${v}<small>${LEG[v-1]}</small></span>`:`<span class="sc no" data-l="${DN[d]}">未評</span>`}).join('');
   const nm=(no,title,txt)=>`<div class="nm"><b>${no?`<span class="qn">${no}</span>`:''}${esc(title)}</b>${txt?`<p>意見：${esc(txt)}</p>`:''}</div>`;
   const ed=i=>PH==='r1'?`<button type="button" class="ed" data-q="${i}">修改</button>`:'';
   let h=`<div class="sg" style="background:var(--line)"><b>量尺</b>學員作答用的 10 分制</div><div class="sr wide">${nm('','量尺意見',A(SC).txt||'未填(必填)')}${ed(SC)}</div>`;
   ['知識','技能','態度'].forEach(g=>{
     const ar=AREA[g];
-    h+=`<div class="sg" style="background:${ar[2]}"><b>${g}</b>${esc(ar[1])}</div><div class="sh"><span>題目</span>${DIMS.map(d=>`<span>${d[1].slice(0,2)}</span>`).join('')}<span></span></div>`;
+    h+=`<div class="sg" style="background:${ar[2]}"><b>${g}</b>${esc(ar[1])}</div><div class="sh"><span>題目</span>${DN.map(d=>`<span>${d}</span>`).join('')}<span></span></div>`;
     Q.forEach((q,i)=>{if(q[0]===g)h+=`<div class="sr">${nm(q[3],q[1],A(i).txt)}${sc(i,DIMS)}${ed(i)}</div>`});
   });
   const oi=Q.findIndex(q=>q[0]==='開放');
-  h+=`<div class="sg" style="background:var(--v)"><b>開放題・還有什麼建議</b></div>`;
+  h+=`<div class="sg" style="background:var(--v)"><b>開放題</b>選填</div>`;
   if(oi>=0)h+=`<div class="sr wide">${nm(Q[oi][3],Q[oi][1],A(oi).txt||'未填')}${ed(oi)}</div>`;
   const al=A(ALL);
-  h+=`<div class="sr wide">${nm('','還有什麼建議',[al.txt,al.t2].filter(Boolean).join('／')||'未填')}${ed(ALL)}</div>`;
+  h+=`<div class="sg" style="background:var(--line)"><b>還有什麼建議</b>選填</div>`;
+  h+=`<div class="sr wide">${nm('','整份問卷',[al.txt,al.t2].filter(Boolean).join('／')||'未填')}${ed(ALL)}</div>`;
   const el=document.getElementById('sum');el.innerHTML=h;
   el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{st.i=+b.dataset.q;location.hash='survey'});
   document.querySelector('#v-done .ghost').style.display=PH==='r1'?'':'none';
@@ -735,7 +745,8 @@ function card2(){
   dots2();paintStat(2);
 }
 function dots2(){
-  document.getElementById('dots2').innerHTML=I2.map((q,k)=>{const ok=DK.every(d=>(r2a[q.no]||{})[d]);return `<button type="button" data-k="${k}" class="${ok?'ok':''} ${k===r2i?'cur':''}" style="${kindOf(q.no)==='rev'?'border:2px solid #D9534F':''}" aria-label="第${q.no}題">${q.no}</button>`}).join('');
+  const dot=k=>{const q=I2[k],ok=DK.every(d=>(r2a[q.no]||{})[d]);return `<button type="button" data-k="${k}" class="${ok?'ok':''} ${k===r2i?'cur':''} ${kindOf(q.no)==='rev'?'rev':''}" aria-label="第${q.no}題">${q.no}</button>`};
+  document.getElementById('dots2').innerHTML=['知識','技能','態度'].map(g=>[g,I2.map((q,k)=>k).filter(k=>I2[k].area===g)]).filter(x=>x[1].length).map(([g,ix])=>`<div class="dg" style="background:${AREA[g][2]}"><small>${g}</small>${ix.map(dot).join('')}</div>`).join('');
 }
 function go2(k){r2i=Math.max(0,Math.min(I2.length-1,k));card2();window.scrollTo({top:0})}
 document.getElementById('dots2').onclick=e=>{const b=e.target.closest('button');if(b)go2(+b.dataset.k)};
@@ -757,9 +768,9 @@ document.getElementById('next2').onclick=async()=>{
 };
 function mine(){
   let h='';
-  ['知識','技能','態度'].forEach(g=>{h+=`<div class="sg" style="background:${AREA[g][2]}"><b>${g}</b>${esc(AREA[g][1])}</div>`;
+  ['知識','技能','態度'].forEach(g=>{h+=`<div class="sg" style="background:${AREA[g][2]}"><b>${g}</b>${esc(AREA[g][1])}</div><div class="sh"><span>題目</span>${DN.map(d=>`<span>${d}</span>`).join('')}<span></span></div>`;
     Q.forEach((q,i)=>{if(q[0]!==g)return;const no=q[3],x=(D.a1.items||{})[no]||{},r=x.r||{};
-      h+=`<div class="sr"><div class="nm"><b><span class="qn">${no}</span>${esc(q[1])}</b>${x.txt?`<p>我寫的：${esc(x.txt)}</p>`:''}</div>${DK.map((k,d)=>{const v=r[k];return `<span class="sc ${!v||v<=2?'no':''}" data-l="${DN[d]}">${v?v+'<small>'+LEG[v-1]+'</small>':'未評'}</span>`}).join('')}${D.res1?`<button type="button" class="ed" data-q="${no}">看結果</button>`:''}</div>`})});
+      h+=`<div class="sr"><div class="nm"><b><span class="qn">${no}</span>${esc(q[1])}</b>${x.txt?`<p>意見：${esc(x.txt)}</p>`:''}</div>${DK.map((k,d)=>{const v=r[k];return `<span class="sc ${v?'':'no'}" data-l="${DN[d]}">${v?v+'<small>'+LEG[v-1]+'</small>':'未評'}</span>`}).join('')}${D.res1?`<button type="button" class="ed" data-q="${no}">看結果</button>`:''}</div>`})});
   const el=document.getElementById('mine');el.innerHTML=h;
   el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{openQ=+b.dataset.q;location.hash='r1res'});
 }
