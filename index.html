@@ -230,9 +230,9 @@ small{font-size:14px}
 .band{display:block;margin:calc(-1*clamp(16px,3vw,24px)) calc(-1*clamp(16px,3vw,24px)) 14px;padding:12px clamp(16px,3vw,24px);border-radius:21px 21px 0 0;font-size:14px}
 .band b{font-size:16px;margin-right:8px}
 .qname{margin:0;font-size:16px;font-weight:700}.qn{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:8px}
-.dots button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:14px;font-variant-numeric:tabular-nums;padding:0}
-.dots button.ok{background:var(--g);border-color:transparent}
-.dots button.cur{box-shadow:inset 0 0 0 2px var(--ink)}
+.dots button{flex:none;width:32px;height:32px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;padding:0}
+.dots button.ok{background:var(--card);border:1px solid var(--card);color:var(--ink);font-weight:700}
+.dots button.cur{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
 .dots button.txt{width:auto;border-radius:999px;padding:0 9px;white-space:nowrap}
 .q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);overflow:hidden}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -287,12 +287,13 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .sum h2{font-size:16px;font-weight:700}
 .sg{border-radius:14px;padding:8px 14px;margin-top:12px;font-size:14px}
 .sg b{font-size:16px;margin-right:8px}
-.sr,.sh{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,48px) 64px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sr,.sh{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,76px) 64px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .sh{font-size:14px;color:var(--mute);text-align:center;padding:8px 0 4px}
 .sh span:first-child{text-align:left}
 .sr .nm b{font-size:16px}.sr .nm .qn{margin-right:6px}
 .sr .nm p{margin:2px 0 0;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sc{text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:10px;background:var(--bg);padding:6px 0}
+.sc{text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;border-radius:10px;background:var(--bg);padding:6px 0;line-height:1.3}
+.sc small{display:block;font-size:14px;font-weight:400}
 .sc.no{font-weight:400;font-size:14px;color:#D9534F;background:color-mix(in srgb,#FF5F5F 12%,transparent)}
 .ed{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;padding:0 14px;font-size:16px;font-weight:700;white-space:nowrap}
 .sr.wide{grid-template-columns:minmax(0,1fr) 64px}
@@ -645,7 +646,7 @@ document.getElementById('next').onclick=async()=>{
 document.getElementById('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.q)};
 
 function summary(){
-  const sc=(i,dims)=>dims.map(([k,n])=>{const v=A(i).r[k];return v?`<span class="sc" data-l="${n.slice(0,2)}">${v}</span>`:`<span class="sc no" data-l="${n.slice(0,2)}">未評</span>`}).join('');
+  const sc=(i,dims)=>dims.map(([k,n])=>{const v=A(i).r[k];return v?`<span class="sc" data-l="${n.slice(0,2)}">${v}<small>${LEG[v-1]}</small></span>`:`<span class="sc no" data-l="${n.slice(0,2)}">未評</span>`}).join('');
   const nm=(no,title,txt)=>`<div class="nm"><b>${no?`<span class="qn">${no}</span>`:''}${esc(title)}</b>${txt?`<p>意見：${esc(txt)}</p>`:''}</div>`;
   const ed=i=>PH==='r1'?`<button type="button" class="ed" data-q="${i}">修改</button>`:'';
   let h='';
@@ -754,7 +755,7 @@ function mine(){
   let h='';
   ['知識','技能','態度'].forEach(g=>{h+=`<div class="sg" style="background:${AREA[g][2]}"><b>${g}</b>${esc(AREA[g][1])}</div>`;
     Q.forEach((q,i)=>{if(q[0]!==g)return;const no=q[3],x=(D.a1.items||{})[no]||{},r=x.r||{};
-      h+=`<div class="sr"><div class="nm"><b><span class="qn">${no}</span>${esc(q[1])}</b>${x.txt?`<p>我寫的：${esc(x.txt)}</p>`:''}</div>${DK.map((k,d)=>{const v=r[k];return `<span class="sc ${!v||v<=2?'no':''}" data-l="${DN[d]}">${v||'未評'}</span>`}).join('')}${D.res1?`<button type="button" class="ed" data-q="${no}">看結果</button>`:''}</div>`})});
+      h+=`<div class="sr"><div class="nm"><b><span class="qn">${no}</span>${esc(q[1])}</b>${x.txt?`<p>我寫的：${esc(x.txt)}</p>`:''}</div>${DK.map((k,d)=>{const v=r[k];return `<span class="sc ${!v||v<=2?'no':''}" data-l="${DN[d]}">${v?v+'<small>'+LEG[v-1]+'</small>':'未評'}</span>`}).join('')}${D.res1?`<button type="button" class="ed" data-q="${no}">看結果</button>`:''}</div>`})});
   const el=document.getElementById('mine');el.innerHTML=h;
   el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{openQ=+b.dataset.q;location.hash='r1res'});
 }
