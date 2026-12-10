@@ -19,7 +19,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.nw{white-space:nowrap}body{text-wrap:pretty}
+#cheer{flex:1;min-width:0}
+h1,h2,h3{line-height:1.4;letter-spacing:0;text-wrap:pretty;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #22B6C9;outline-offset:2px}
 .view{display:none}.view.on{display:block}
@@ -146,7 +148,7 @@ small{font-size:14px}
 <nav class="tline" aria-label="審查時間線"></nav>
 <section class="card first">
 <span class="round" id="i-round">第一輪　專家審查</span>
-<h1>來幫評核教師的題目<em>把關</em>吧！</h1>
+<h1>來幫評核教師的題目<span class="nw"><em>把關</em>吧！</span></h1>
 <div class="chat2">
 <div class="ln2"><svg class="av" data-c="o" viewBox="0 0 100 100" aria-hidden="true"></svg><p>欸，我們職類評教師用的表單，跟別的職類都不一樣耶？</p></div>
 <div class="ln2"><svg class="av" data-c="y" viewBox="0 0 100 100" aria-hidden="true"></svg><p>對啊，全院含醫師 14 個職類，只有 6 個在用 CFD 上的院級問卷。</p></div>
@@ -157,7 +159,7 @@ small{font-size:14px}
 <div class="start" data-s="0">
 <span class="stamp">還剩<b id="cd-d">--</b>天<b id="cd-h">--</b>時<b id="cd-m">--</b>分</span>
 <button class="go2" type="button" data-go="survey">好，我來評</button>
-<p class="note">約 20～30 分鐘，會自動暫存，可以分次填。截止：<span id="due-txt">--</span>。</p>
+<p class="note">約 20～30 分鐘，會自動暫存，可以分次填。<span class="nw">截止：<span id="due-txt">--</span></span>。</p>
 </div>
 <div class="start" data-s="2">
 <span class="stamp">第二輪還剩<b id="cd3-d">--</b>天</span>
@@ -188,7 +190,7 @@ small{font-size:14px}
 </section>
 
 <section class="card fold">
-<details><summary><h2>怎麼評？每題看四件事</h2><span class="bt"></span></summary>
+<details><summary><h2>怎麼評？<span class="nw">每題看四件事</span></h2><span class="bt"></span></summary>
 <div class="dl">
 <div><b>相關性</b>真的在評教師的教學嗎</div>
 <div><b>清晰度</b>各職類讀起來意思一樣嗎</div>
@@ -229,7 +231,7 @@ small{font-size:14px}
 .toprow b{font-size:16px}
 .saved{color:var(--mute);font-size:14px;white-space:nowrap}
 .dots{display:flex;gap:4px;padding:2px;overflow-x:auto;scrollbar-width:none}.dots::-webkit-scrollbar{display:none}
-.cheer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;font-size:14px;color:var(--mute)}
+.cheer{display:flex;flex-wrap:nowrap;align-items:center;gap:4px 8px;margin-top:6px;font-size:14px;color:var(--mute)}
 .stat{margin-left:auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px}.stat b{color:var(--ink)}
 .stat.sent{background:color-mix(in srgb,#5BD495 30%,var(--card));border-color:transparent;color:var(--ink)}
 .subnote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:16px}.cheer .av{width:28px;height:28px}
@@ -265,7 +267,7 @@ small{font-size:14px}
 .strip div{background:var(--bg);border-radius:10px;padding:6px 2px}.strip b{display:block;font-size:16px}
 .cmt{margin-top:14px}.cmt.miss textarea{border-color:#D9534F;background:color-mix(in srgb,#FF5F5F 8%,var(--bg))}.cmt h3{font-size:16px;font-weight:700;margin:0 0 4px}.cmt .note{font-weight:400;margin-left:4px}.hint{margin:0 0 8px;font-size:14px;color:var(--mute)}
 textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.5 inherit;font-family:inherit;padding:10px 12px}
-.big textarea{min-height:110px}
+.big{margin-top:14px}.big textarea{min-height:110px}
 .navbar{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:10px 0 12px;display:flex;gap:10px}
 .navbar button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700}
 .navbar .next{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -291,13 +293,14 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .donecard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,40px);text-align:center}
 .donecard h1{font-size:28px;font-weight:700;margin-top:6px}
 .donecard p{color:var(--ink);margin:10px auto 0;max-width:30em}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;text-align:left}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;text-align:center}
 .facts div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:16px}
 .facts b{display:block;font-size:16px}
-.ghost{display:inline-block;margin-top:20px;padding:0 22px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:700}
 @media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+.ghost{display:inline-block;margin-top:20px;padding:0 22px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:700}
+
 .sum{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px);margin-top:16px}
-.sum h2{font-size:16px;font-weight:700}
+.sum h2{font-size:22px;font-weight:700}
 .sg{border-radius:14px;padding:8px 14px;margin-top:12px;font-size:14px}
 .sg b{font-size:16px;margin-right:8px}
 .sr,.sh{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,76px) 84px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -317,8 +320,8 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 <nav class="tline" aria-label="審查時間線"></nav>
 <section class="donecard">
 <svg class="crew" id="crew2" viewBox="0 0 520 200" role="img" aria-label="吉祥物慶祝"></svg>
-<h1>第一輪已送出，謝謝您</h1>
-<p>您的評分和意見已經收到。截止前如果想修改，打開同一個連結就能回到填答頁。</p>
+<h1>第一輪已送出，<span class="nw">謝謝您</span></h1>
+<p>您的評分和意見已經收到。<span class="nw">截止前如果想修改，</span><span class="nw">打開同一個連結就能回到填答頁。</span></p>
 <div class="facts">
 <div><b>本輪截止</b><span id="due2">--</span></div>
 <div><b>第二輪預計開放</b><span id="r2open">--</span></div>
@@ -337,8 +340,8 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 <nav class="tline" aria-label="審查時間線"></nav>
 <section class="donecard">
 <svg class="crew" id="crew3" viewBox="0 0 520 200" role="img" aria-label="吉祥物慶祝"></svg>
-<h1>第二輪已送出，謝謝您</h1>
-<p>您的第二輪評分和意見已經收到，截止前如果想修改，打開同一個連結就能回到填答頁。</p>
+<h1>第二輪已送出，<span class="nw">謝謝您</span></h1>
+<p>您的第二輪評分和意見已經收到，<span class="nw">截止前如果想修改，</span><span class="nw">打開同一個連結就能回到填答頁。</span></p>
 <button class="ghost" type="button" data-go="r2">回去修改答案</button>
 </section>
 </div>
@@ -389,7 +392,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 <nav class="tline" aria-label="審查時間線"></nav>
 <section class="card first">
 <span class="round">第一輪結果</span>
-<h1>謝謝大家！第一輪的結果出爐了</h1>
+<h1>謝謝大家！<span class="nw">第一輪的結果出爐了</span></h1>
 <div class="chat2">
 <div class="ln2 hostln" style="align-self:flex-start;flex-direction:row;animation-delay:0s!important"><svg class="av" data-c="g" viewBox="0 0 100 100" aria-hidden="true" style="width:52px;height:52px"></svg><p id="r1host"></p></div>
 </div>
@@ -773,10 +776,14 @@ document.getElementById('next2').onclick=async()=>{
   const w=document.getElementById('warn2');w.textContent=r.error==='closed'?'這一輪已截止，無法送出。':'送出失敗，請檢查網路後再按一次「送出第二輪」。';w.classList.add('on');
 };
 function mine(){
-  let h='';
+  const a1=D.a1||{},wn=(t,x)=>`<div class="sr wide"><div class="nm"><b>${t}</b><p>意見：${esc(x||'未填')}</p></div></div>`;
+  let h=`<div class="sg" style="background:var(--line)"><b>量尺</b>學員作答用的 10 分制</div>`+wn('量尺意見',a1.scale);
   ['知識','技能','態度'].forEach(g=>{h+=`<div class="sg" style="background:${AREA[g][2]}"><b>${g}</b>${esc(AREA[g][1])}</div><div class="sh"><span>題目</span>${DN.map(d=>`<span>${d}</span>`).join('')}<span></span></div>`;
     Q.forEach((q,i)=>{if(q[0]!==g)return;const no=q[3],x=(D.a1.items||{})[no]||{},r=x.r||{};
       h+=`<div class="sr"><div class="nm"><b><span class="qn">${no}</span>${esc(q[1])}</b>${x.txt?`<p>意見：${esc(x.txt)}</p>`:''}</div>${DK.map((k,d)=>{const v=r[k];return `<span class="sc ${v?'':'no'}" data-l="${DN[d]}">${v?v+'<small>'+LEG[v-1]+'</small>':'未評'}</span>`}).join('')}${D.res1?`<button type="button" class="ed" data-q="${no}">看結果</button>`:''}</div>`})});
+  const oi=Q.findIndex(q=>q[0]==='開放');
+  if(oi>=0)h+=`<div class="sg" style="background:var(--v)"><b>開放題</b>選填</div>`+wn(`<span class="qn">${Q[oi][3]}</span>${esc(Q[oi][1])}`,((a1.items||{})[Q[oi][3]]||{}).txt);
+  const ov=a1.overall||{};h+=`<div class="sg" style="background:var(--line)"><b>還有什麼建議</b>選填</div>`+wn('整份問卷',[ov.miss,ov.other].filter(Boolean).join('／'));
   const el=document.getElementById('mine');el.innerHTML=h;
   el.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{openQ=+b.dataset.q;location.hash='r1res'});
 }
@@ -792,7 +799,7 @@ function tline(){
     n.innerHTML=STEPS.map(([lb,closedLink,openLink],k)=>{const s=k<cur?'ok':k===cur?'cur':'fu';let href=k<cur?closedLink:k===cur?(cur===0?openLink:closedLink):null;
       if(href&&!allowed(href))href=null;
       const tag=href?'a':'span',stx=k<cur?'已完成':k===cur?'進行中':'預計';
-      return `<${tag} class="st ${s} ${k===here?'here':''}" ${href?`href="#${href}"`:''}><span class="c">${k<cur?'✓':k+1}</span><b>${lb}</b><small>${stx}${STEPD[k]?'・'+STEPD[k]:''}</small></${tag}>`}).join('');});
+      return `<${tag} class="st ${s} ${k===here?'here':''}" ${href?`href="#${href}"`:''}><span class="c">${k<cur?'✓':k+1}</span><b>${lb}</b><small>${stx}${STEPD[k]?'・'+(k===0&&k<cur?STEPD[k].replace(/^即日起～(.*)$/,'$1截止'):STEPD[k]):''}</small></${tag}>`}).join('');});
 }
 function introStage(){
   const k=STAGE[PH],m=document.getElementById('v-intro');m.dataset.s=k;
