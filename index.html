@@ -118,10 +118,10 @@ small{font-size:14px}
 .start{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .stamp{display:inline-flex;align-items:baseline;gap:3px;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:14px;white-space:nowrap}
 .stamp b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:3px}
-.go2{flex:1;min-width:180px;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700;transition:transform .2s}
+.go2{flex:1;min-width:180px;min-height:52px;border:0;border-radius:14px;background:#5BD495;color:#252625;font-size:16px;font-weight:700;transition:transform .2s,background .2s}.go2:not(:disabled):hover{background:#4CC386}.go2:disabled{background:var(--ink);color:var(--bg)}
 .go2:not(:disabled){animation:glow 3s ease-out infinite}.go2:not(:disabled):hover{transform:translateY(-2px)}
 .go2:not(:disabled)::after{content:'→';display:inline-block;margin-left:8px;animation:nudge 3s ease-in-out infinite}
-@keyframes glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,#5BD495 60%,transparent)}70%,100%{box-shadow:0 0 0 10px color-mix(in srgb,#5BD495 0%,transparent)}}
+@keyframes glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,#5BD495 70%,transparent)}70%,100%{box-shadow:0 0 0 10px color-mix(in srgb,#5BD495 0%,transparent)}}
 @keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateX(5px)}}
 .start .note{flex-basis:100%;margin:0}
 .pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -132,7 +132,8 @@ small{font-size:14px}
 .path li{position:relative;text-align:center;font-size:14px;line-height:1.5;padding:0 4px}
 .dotn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:16px;font-weight:700;position:relative}
 .path .now .dotn{background:#5BD495;border-color:#5BD495;color:#252625}
-.path b{display:block;font-size:16px}
+.path b{display:block;font-size:16px}.path .pd{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}.path .pd:empty{display:none}.path .pt{display:block}
+summary:focus{outline:none}summary:focus-visible{outline:3px solid #22B6C9;outline-offset:2px;border-radius:12px}
 .dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .dl div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5}
 .dl b{display:block;font-size:16px}
@@ -145,7 +146,7 @@ small{font-size:14px}
 .tl li{font-size:14px;line-height:1.55;padding-left:28px;position:relative}
 .tl li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#5BD495;color:#252625;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .tl b{display:block;font-size:16px}
-@media(max-width:640px){.pts,.dl,.tl{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr);gap:14px}.path::before{left:21px;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed var(--line)}.path li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;text-align:left;align-items:center}.dotn{margin:0;grid-row:span 2}.ln2{max-width:100%}}
+@media(max-width:640px){.pts,.dl,.tl{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr);gap:14px}.path::before{left:21px;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed var(--line)}.path li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;text-align:left;align-items:center}.dotn{margin:0;grid-row:span 3;align-self:start}.path .pd,.path .pt,.path b{grid-column:2}.ln2{max-width:100%}}
 @media (prefers-reduced-motion:reduce){.ln2{opacity:1}}
 </style>
 <div class="wrap">
@@ -185,10 +186,10 @@ small{font-size:14px}
 <section class="card fold">
 <details><summary><h2>兩輪怎麼進行？</h2><span class="bt"></span></summary>
 <ol class="path" id="i-path">
-<li><span class="dotn">1</span><b>第一輪</b>逐題評分，寫下修改建議</li>
-<li><span class="dotn">2</span><b>彙整</b>整理分數和各職類意見，匿名回饋給所有專家</li>
-<li><span class="dotn">3</span><b>第二輪</b>看完彙整和修訂版題目，再評一次</li>
-<li><span class="dotn">4</span><b>定案</b></li>
+<li><span class="dotn">1</span><b>第一輪</b><span class="pd"></span><span class="pt">逐題評分，寫下修改建議</span></li>
+<li><span class="dotn">2</span><b>彙整</b><span class="pd"></span><span class="pt">整理分數和各職類意見，<span class="nw">匿名回饋給所有專家</span></span></li>
+<li><span class="dotn">3</span><b>第二輪</b><span class="pd"></span><span class="pt">看完彙整和修訂版題目，再評一次</span></li>
+<li><span class="dotn">4</span><b>定案</b><span class="pd"></span></li>
 </ol>
 </details>
 </section>
@@ -870,6 +871,8 @@ async function boot(){
   document.getElementById('due2').textContent=`${mdw(T.r1close)} ${hm(T.r1close)}`;
   document.getElementById('r2open').textContent=`${mdw(T.r2open)}`;
   STEPD=[`即日起～${md(T.r1close)}`,md(T.r2open),`${md(T.r2close)}截止`,T.report||''];
+  {const DAY=864e5,a=new Date(T.r1close).getTime()+DAY,z=new Date(T.r2open).getTime()-DAY,pd=[`即日起～${md(T.r1close)}`,z>=a?`${md(a)}～${md(z)}`:'',`${md(T.r2open)}～${md(T.r2close)}`,T.report||''];
+   document.querySelectorAll('#i-path .pd').forEach((e,j)=>e.textContent=pd[j])}
   if(r.res1){
     I2=r.items2;ST=r.res1.items;NX=r.res1.N;NEED=r.res1.NEED;THR=r.res1.THR;AP=r.res1.apply.length===4?'四項都':'相關性';
     I2.forEach(q=>{const i=qi(q.no);if(i<0)return;if(q.text!==Q[i][2])REV[q.no]={html:diffHtml(Q[i][2],q.text)}});
