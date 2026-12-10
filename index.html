@@ -541,6 +541,7 @@ const inArea=i=>{const ar=Q[i][0],g=Q.map((q,k)=>k).filter(k=>Q[k][0]===ar);retu
 const A=i=>st.a[i]||(st.a[i]={r:{},txt:'',t2:''});
 const dimsOf=i=>i<Q.length&&Q[i][0]!=='開放'?DIMS:[];
 const rated=i=>dimsOf(i).length>0||i===SC;
+const filled=i=>rated(i)&&i!==SC?done(i):!!(A(i).txt||'').trim()||!!(A(i).t2||'').trim();
 const done=i=>i===SC?!!A(i).txt.trim():dimsOf(i).every(d=>A(i).r[d[0]]);
 const label=i=>i<Q.length?(Q[i][0]==='開放'?'開放題':`${Q[i][0]}　${inArea(i).join('／')}`):i===SC?'10 分制量尺':'還有什麼建議';
 
@@ -590,7 +591,7 @@ function paintStat(round,mode){
 function paintTop(){
   paintStat(1);
   const grp=[['知識'],['技能'],['態度']].map(([g])=>[g,Q.map((q,k)=>k).filter(k=>Q[k][0]===g),AREA[g][2]]).filter(x=>x[1].length);const op=Q.map((q,k)=>k).filter(k=>Q[k][0]==='開放');if(op.length)grp.push(['開放題',op,AREA['開放'][2]]);grp.unshift(['',[SC],'var(--line)']);grp.push(['',[ALL],'var(--line)']);
-  const dot=i=>`<button type="button" data-q="${i}" class="${rated(i)&&done(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'} ${i===SC?'req':''}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
+  const dot=i=>`<button type="button" data-q="${i}" class="${filled(i)?'ok':''} ${i===st.i?'cur':''} ${i<Q.length?'':'txt'} ${i===SC?'req':''}" aria-label="${i<Q.length?'問卷第'+Q[i][3]+'題':label(i)}">${i<Q.length?Q[i][3]:i===SC?'量尺意見':'還有什麼建議'}</button>`;
   document.getElementById('dots').innerHTML=grp.map(([g,ix,bg])=>`<div class="dg${g?'':' solo'}" style="background:${bg}">${g?`<small>${g}</small>`:''}${ix.map(dot).join('')}</div>`).join('');
   const i=st.i;let m;
   if(i===ALL)m='最後一頁了！';
@@ -614,7 +615,7 @@ function card(){
     el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--line)">最後一頁</span><span class="qno">選填</span></div><h2>整份問卷還有什麼建議？</h2><p class="desc">請從整份問卷來看，提供您的意見。</p>${st.sub?'':'<p class="subnote"><b>寫完請按下方「送出第一輪」。</b>系統會自動暫存，但只有按下送出，才算完成這一輪。</p>'}
     <div class="big"><h3 style="font-size:16px;margin:14px 0 6px">是否遺漏重要的教學行為？</h3><textarea id="txt" placeholder="某些職類常見、但目前題目沒有涵蓋的教學行為">${esc(a.txt)}</textarea>
     <h3 style="font-size:16px;margin:14px 0 6px">其他意見</h3><textarea id="t2" placeholder="例如題數、題目順序、三個面向的分法">${esc(a.t2)}</textarea></div>`;
-    el.querySelector('#t2').oninput=e=>{a.t2=e.target.value;queue(1)};
+    el.querySelector('#t2').oninput=e=>{a.t2=e.target.value;queue(1);paintTop()};
   }else if(i===SC){
     el.innerHTML=`<div class="qhead"><span class="tag" style="background:var(--v)">量尺</span><span class="qno">第 1–10 題共用</span></div><h2>10 分制量尺</h2><p class="desc">目前草案的第 1–10 題採用以下 10 分制量尺，請就這個量尺提供您的意見，例如採 10 分制或 5 分制較合適、各等級的描述是否清楚。</p>
     <div class="strip"><div><b>劣</b>1–2 分</div><div><b>差</b>3–4 分</div><div><b>可</b>5–6 分</div><div><b>良</b>7–8 分</div><div><b>優</b>9–10 分</div><div><b>無法評估</b>沒有足夠機會觀察</div></div>
@@ -625,7 +626,7 @@ function card(){
     (open?'':rateBlock(DIMS,a))+moreBlock(i,a,!open);
   }
   el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));queue(1);paintTop()}));
-  const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1)};
+  const tx=el.querySelector('#txt');if(tx)tx.oninput=e=>{a.txt=e.target.value;tx.parentElement.classList.remove('miss');queue(1);paintTop()};
   document.getElementById('prev').disabled=pos(i)===0;
   document.getElementById('next').textContent=i===ALL?'送出第一輪':'下一題';
   paintTop();
