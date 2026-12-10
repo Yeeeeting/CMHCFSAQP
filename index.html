@@ -534,7 +534,7 @@ const MC={o:['o',{look:2}],y:['y',{}],r:['r',{look:-2,flip:1}],t:['t',{look:-1}]
 document.querySelectorAll('.av[data-c]').forEach(s=>{const [c,o]=MC[s.dataset.c];s.innerHTML=mascot(COL[c],0,0,1,o)});
 let raf=0;
 document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
-  document.querySelectorAll('#v-intro.on svg').forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3.5,d/40);
+  document.querySelectorAll('main.view.on g.m').forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3.5,d/40);
     s.querySelectorAll('.pu').forEach(p=>{p.setAttribute('cx',+p.dataset.x+dx/d*k);p.setAttribute('cy',+p.dataset.y+dy/d*k)})})})});
 document.querySelectorAll('#demorow button').forEach(b=>b.onclick=()=>document.querySelectorAll('#demorow button').forEach(y=>y.setAttribute('aria-pressed',y===b)));
 document.getElementById('cheerav').innerHTML=mascot(COL.g,0,0,1,{nose:54,happy:1});
