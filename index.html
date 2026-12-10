@@ -618,7 +618,7 @@ function rateBlock(dims,a){
 function moreBlock(i,a,full){
   if(i===SC)return `<div class="cmt"><h3>意見<span class="note">(必填)</span></h3><p class="hint">此欄為必填。各職類專家的意見會彙整後，作為決定量尺的參考。</p><textarea id="txt" placeholder="請寫下您對量尺的意見">${esc(a.txt)}</textarea></div>`;
   return full?`<div class="cmt"><h3>意見<span class="note" id="rq">(${low(a.r)?'必填':'選填'})</span></h3><p class="hint">有給 1 或 2 分時必填，請直接寫出建議修改成的文字。也可以寫用語不適合哪些職類、是否有兩個概念混在一題。</p><textarea id="txt" placeholder="例如：建議改成「能……」">${esc(a.txt)}</textarea></div>`
-  :`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><p class="hint">這題學員不評分，只寫文字。請看這樣問學員是否容易回答、用語是否合適，或建議改成的問法。</p><textarea id="txt" placeholder="例如：建議改成「……」">${esc(a.txt)}</textarea></div>`;
+  :`<div class="cmt"><h3>意見<span class="note">(選填)</span></h3><p class="hint">例如：用語是否適合各職類、建議替代文字</p><textarea id="txt" placeholder="請寫下您的意見或建議的題目文字">${esc(a.txt)}</textarea></div>`;
 }
 function card(){
   const i=st.i,el=document.getElementById('qcard'),a=A(i);
@@ -633,7 +633,7 @@ function card(){
     ${moreBlock(i,a,false)}`;
   }else{
     const [area,title,desc,no]=Q[i],ar=AREA[area]||AREA.開放,open=area==='開放';
-    el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div>`+(open?`<p class="qname"><span class="qn">${no}</span>學員會看到的題目</p><h2>${esc(title)}</h2>`:`<p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`)+
+    el.innerHTML=`<div class="band" style="background:${ar[2]}"><b>${ar[0]}</b>${esc(ar[1])}</div>`+(open?`<p class="qname"><span class="qn">${no}</span>開放題</p><h2>${esc(title)}</h2>`:`<p class="qname"><span class="qn">${no}</span>${esc(title)}</p><h2>${esc(desc)}</h2>`)+
     (open?'':rateBlock(DIMS,a))+moreBlock(i,a,!open);
   }
   el.querySelectorAll('.row').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k,off=a.r[k]===+b.dataset.v;if(off)delete a.r[k];else a.r[k]=+b.dataset.v;r.classList.remove('miss');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!off&&x===b));const q=el.querySelector('#rq');if(q)q.textContent=low(a.r)?'(必填)':'(選填)';if(!low(a.r))el.querySelector('.cmt').classList.remove('miss');queue(1);paintTop()}));
