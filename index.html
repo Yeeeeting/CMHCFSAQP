@@ -1066,9 +1066,8 @@ document.querySelectorAll('.m-r').forEach(b=>b.onclick=()=>{report=true;paint()}
 document.querySelectorAll('.rnd button').forEach(b=>b.onclick=()=>{if(D[+b.dataset.r]){R=+b.dataset.r;selQ=null;paint()}});
 window.addEventListener('hashchange',route);
 
-/* 匿名標示：同職類有兩位以上專家才寫職類 */
-const nOf=j=>D[1].experts.filter(x=>x.job===j).length;
-const who=e=>{const x=D[1].experts[e];return report?(nOf(x.job)>1?x.job+'職類':'某職類'):x.job+'・'+x.name};
+/* 報告模式只寫職類，不寫姓名(12月11日宜婷決定) */
+const who=e=>{const x=D[1].experts[e];return report?x.job+'職類':x.job+'・'+x.name};
 const sent=s=>String(s).indexOf('已送出')===0;
 
 function paint(){
