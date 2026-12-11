@@ -64,6 +64,43 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2
 <style>.login{max-width:420px;margin:12vh auto;padding:0 16px}.login .panel{padding:28px 24px}.login h1{font-size:28px;font-weight:700;margin:14px 0 6px}.login label{display:block;font-weight:700;margin:18px 0 6px}.login input{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}.login button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700}.login .err{color:#D9534F;font-size:14px;min-height:1.6em;margin:8px 0 0}.login svg{width:56px;height:56px}:is(.adm,.login) .rnd{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}:is(.adm,.login) .rnd button{border:0;background:transparent;padding:10px 16px;font-size:16px}:is(.adm,.login) .rnd button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}:is(.adm,.login) .rnd button:disabled{opacity:.4;cursor:default}:is(.adm,.login) .tools{display:flex;flex-wrap:wrap;gap:10px}:is(.adm,.login) .rail button.out{margin-top:auto;border:1px solid #4a4b42;background:transparent;color:#f1efe6;border-radius:12px;padding:10px 14px;font-size:16px;text-align:left}
 @media(max-width:720px){:is(.adm,.login) .rail button.out{margin:0}}
 </style>
+<style>
+.adm .rv{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.adm .ql{list-style:none;margin:0;padding:0}.adm .ql .ah{font-size:14px;color:var(--mute);padding:12px 4px 4px;border-bottom:1px solid var(--line)}.adm .ql .ah b{font-size:16px;color:var(--ink);margin-right:6px}
+.adm .ql button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:8px 10px;margin-top:4px;font-size:16px;color:var(--ink)}
+.adm .ql button.sel{background:var(--bg);outline:2px solid var(--ink)}
+.adm .ql .st{grid-column:1/-1;font-size:14px;color:var(--mute)}.adm .ql .st.ok{color:var(--ink);font-weight:700}.adm .ql .st.ok::before{content:"✓ ";color:#1f9e6a}
+.adm .rtag{font-size:14px;border-radius:999px;padding:1px 10px;white-space:nowrap;border:1px solid var(--line);align-self:center;font-weight:400}
+.adm .rtag.bad{border-color:transparent;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
+.adm .rved h2{font-size:22px;font-weight:700;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.adm .rved .stm{font-size:16px;margin:6px 0 0}
+.adm .rved h3{font-size:16px;font-weight:700;margin:22px 0 8px}
+.adm .rved .rs{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:16px}
+.adm .rved .rs a{font-size:14px;color:var(--mute)}
+.adm .seg{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.adm .seg button{border:0;background:transparent;min-height:52px;padding:0 22px;font-size:16px;font-weight:700;color:var(--ink)}
+.adm .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.adm .rved .hint{font-size:14px;color:var(--mute);margin:8px 0 0}.adm .rved .hint.bad{color:var(--bad)}
+.adm .rved label.f{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.adm .rved input[type=text],.adm .rved textarea,.adm .th3 input,.adm .th3 textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;background:var(--card);color:var(--ink)}
+.adm .rved textarea,.adm .th3 textarea{min-height:88px;resize:vertical}
+.adm .rved .cmk{list-style:none;margin:0;padding:0}.adm .rved .cmk li{margin-top:8px}
+.adm .rved .cmk label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;cursor:pointer}
+.adm .rved .cmk input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#252625}
+.adm .rved .cmk small{display:block;font-size:14px;color:var(--mute)}
+.adm .rved .cmk.off label{cursor:default}
+.adm .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);align-items:center}
+.adm .pb{border:0;border-radius:14px;min-height:52px;padding:0 24px;font-size:16px;font-weight:700;background:var(--ink);color:var(--bg)}
+.adm .pb:disabled{opacity:.35;cursor:default}
+.adm .sb{border:1px solid var(--line);border-radius:14px;min-height:52px;padding:0 20px;font-size:16px;font-weight:700;background:var(--card);color:var(--ink)}
+.adm .pb.done{background:#5BD495;color:#252625}
+.adm .acts .msg{font-size:14px;color:var(--bad)}
+.adm .th3{display:grid;gap:12px}.adm .th3 .row{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1.6fr);gap:10px;align-items:start}.adm .th3 .row b{padding-top:12px;font-size:16px}
+.adm .th3 textarea{min-height:52px}
+.adm .pub ul{list-style:none;margin:0 0 14px;padding:0}.adm .pub li{font-size:16px;padding:6px 0}.adm .pub li::before{content:"○ ";color:var(--mute)}.adm .pub li.ok::before{content:"✓ ";color:#1f9e6a;font-weight:700}
+.adm .demo{margin-top:14px;border:1px dashed var(--mute);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.adm .rv{grid-template-columns:minmax(0,1fr)}.adm .th3 .row{grid-template-columns:2em minmax(0,1fr)}.adm .th3 .row textarea{grid-column:2}}
+</style>
 </head>
 <body>
 
@@ -517,7 +554,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 <script>
 /* ===== 連線設定：部署 Apps Script 後，把網址貼在這裡(專家端和管理端共用) ===== */
 window.CVI_API='https://script.google.com/macros/s/AKfycbzHECISwMikpz4M6OfJWgm56uzqg6eugjAzoQvclb0qhXRExDp0UH_036LCFOUw_MfL/exec';
-window.isAdm=()=>/^#(admin|analysis)/.test(location.hash);
+window.isAdm=()=>/^#(admin|analysis|revise)/.test(location.hash);
 </script>
 <script>
 {
@@ -949,7 +986,7 @@ boot();
 <div class="brand"><svg class="mini2" viewBox="0 0 100 100" aria-hidden="true"></svg><div><b>共識平台</b><small>管理端</small></div></div>
 <a href="#admin" class="on">首頁</a>
 <a href="#analysis">共識分析</a>
-<a class="off" href="#admin">修訂工作區<em>尚未製作</em></a>
+<a href="#revise">修訂工作區</a>
 <button type="button" class="out">登出</button>
 </aside>
 <section class="main">
@@ -977,13 +1014,38 @@ boot();
 </div>
 </main>
 
+<main id="v-revise" class="view">
+<div class="adm">
+<aside class="rail">
+<div class="brand"><svg class="mini2" viewBox="0 0 100 100" aria-hidden="true"></svg><div><b>共識平台</b><small>管理端</small></div></div>
+<a href="#admin">首頁</a>
+<a href="#analysis">共識分析</a>
+<a href="#revise" class="on">修訂工作區</a>
+<button type="button" class="out">登出</button>
+</aside>
+<section class="main">
+<div class="mhead">
+<div><p class="stg"><span id="rstage">第一輪已截止・整理中</span>修訂工作區</p><h1 id="rtitle">--</h1></div>
+</div>
+<div class="hsum"><div class="hbar" role="progressbar" aria-label="確認進度"><i id="rbar"></i></div><p id="rsub" style="margin:8px 0 0;font-size:14px;color:var(--mute)">每題選「不修改」或「修改文字」，學姐確認後按「確認這題」。10 題都確認、三件事寫好，就可以發布第二輪。第 11 題開放題不進第二輪。</p></div>
+<p class="demo">畫面示意：目前還沒接上試算表，這頁的內容不會存檔。</p>
+<div class="rv">
+<div class="panel"><h2>題目</h2><ul class="ql" id="ql"></ul></div>
+<div class="panel rved" id="ed"></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>大家最常提到的三件事</h2><p class="hint" style="margin:-6px 0 12px;font-size:14px;color:var(--mute)">專家在第一輪結果頁會看到，可以留空，留空就不顯示這一塊。</p><div class="th3" id="th3"></div></div>
+<div class="panel pub" style="margin-top:14px"><h2>發布第二輪</h2><ul id="pubck"></ul><button type="button" class="pb" id="pubb" disabled>發布第二輪</button><p class="hint" id="pubn" style="font-size:14px;color:var(--mute);margin:10px 0 0"></p></div>
+</section>
+</div>
+</main>
+
 <main id="v-analysis" class="view">
 <div class="adm">
 <aside class="rail">
 <div class="brand"><svg class="mini2" viewBox="0 0 100 100" aria-hidden="true"></svg><div><b>共識平台</b><small>管理端</small></div></div>
 <a href="#admin">首頁</a>
 <a href="#analysis" class="on">共識分析</a>
-<a class="off" href="#analysis">修訂工作區<em>尚未製作</em></a>
+<a href="#revise">修訂工作區</a>
 <button type="button" class="out">登出</button>
 </aside>
 <section class="main">
@@ -1039,7 +1101,7 @@ function route(){
   if(!isAdm())return;
   if(!D[1])return show('v-login');
   const h=location.hash.replace('#','')||'admin';
-  show(h==='analysis'?'v-analysis':'v-admin');
+  show(h==='analysis'?'v-analysis':h==='revise'?'v-revise':'v-admin');
   paint();window.scrollTo({top:0});
 }
 async function load(){
@@ -1074,7 +1136,7 @@ function paint(){
   document.querySelectorAll('.m-a').forEach(b=>b.setAttribute('aria-pressed',!report));
   document.querySelectorAll('.m-r').forEach(b=>b.setAttribute('aria-pressed',report));
   document.querySelectorAll('.rnd button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.r===R);b.disabled=!D[+b.dataset.r]});
-  home();ana();
+  home();ana();rev();
 }
 
 function home(){
@@ -1154,6 +1216,69 @@ function detail(d){
   const cm=d.cm[q.no]||[];
   h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2>`+(cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">這題沒有文字意見。</p>');
   el.innerHTML=h;
+}
+
+/* ===== 修訂工作區(畫面示意，尚未接後端) ===== */
+const WS={q:{},th:[{t:'',d:''},{t:'',d:''},{t:'',d:''}]};let rq=null;
+function dHtml(a,b){
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[];let i=0,j=0;const add=(t,c)=>{const l=ops[ops.length-1];if(l&&l[0]===t)l[1]+=c;else ops.push([t,c])};
+  while(i<n&&j<m){if(a[i]===b[j]){add('=',a[i]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){add('-',a[i]);i++}else{add('+',b[j]);j++}}
+  while(i<n)add('-',a[i++]);while(j<m)add('+',b[j++]);
+  const bef=ops.map(([t,c])=>t==='='?esc(c):t==='-'?`<del>${esc(c)}</del>`:'').join(''),aft=ops.map(([t,c])=>t==='='?esc(c):t==='+'?`<ins>${esc(c)}</ins>`:'').join('');
+  return `<div class="diff"><span class="lb2">修改前(劃線是刪掉的字)</span><p>${bef}</p><span class="lb2">修改後(綠底是新加的字)</span><p>${aft}</p></div>`;
+}
+const wq=q=>WS.q[q.no]||(WS.q[q.no]={mode:'',name:q.name,text:q.text,why:'',basis:[],ok:false});
+function rReason(d,no){const s=d.res[no],N=d.N,r=[];s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(`${DIMS[k][1]}只有 ${c.c[2]+c.c[3]}／${N} 位給 3 或 4 分(需 ${d.NEED} 位)`)});
+  const lw=[...new Set(d.low[no].flat())];let w=r.length?r.join('；')+'，未達共識。':'四項都達到共識。';
+  if(lw.length)w+=(r.length?'另外':'但')+lw.join('、')+'有人給 1～2 分，建議檢視意見。';return w}
+const rTag=(d,no)=>{const s=d.res[no],bad=s.some(c=>c.counted&&!c.pass),fl=d.low[no].some(l=>l.length);return bad?'<span class="rtag bad">未達共識</span>':fl?'<span class="rtag">需留意</span>':''};
+const rSt=w=>w.ok?['ok','已確認・'+(w.mode==='edit'?'修改文字':'不修改')]:w.mode==='edit'?['','修改文字・待確認']:w.mode==='keep'?['','不修改・待確認']:['','待處理'];
+function rev(){
+  const d=D[1];if(!d||!document.getElementById('ql'))return;
+  const items=d.items.filter(q=>d.res[q.no]);if(rq==null||!items.some(q=>q.no===rq))rq=(todoList(d)[0])||items[0].no;
+  const ok=items.filter(q=>wq(q).ok).length,tn=WS.th.filter(x=>x.t.trim()).length;
+  document.getElementById('rtitle').textContent=ok===items.length?`${items.length} 題都確認了`+(tn?'，可以發布第二輪':''):`${items.length} 題中已確認 ${ok} 題，還有 ${items.length-ok} 題待處理`;
+  document.getElementById('rbar').style.width=(ok/items.length*100)+'%';
+  let h='';['知識','技能','態度'].forEach(g=>{h+=`<li class="ah"><b>${g}</b>${AREA[g]}</li>`;
+    items.filter(q=>q.area===g).forEach(q=>{const w=wq(q),[c,t]=rSt(w);h+=`<li><button type="button" class="${q.no===rq?'sel':''}" data-q="${q.no}"><span>${q.no}　${esc(q.name)}</span>${rTag(d,q.no)}<span class="st ${c}">${t}</span></button></li>`})});
+  const ql=document.getElementById('ql');ql.innerHTML=h;ql.querySelectorAll('button').forEach(b=>b.onclick=()=>{rq=+b.dataset.q;rev();if(innerWidth<1000)document.getElementById('ed').scrollIntoView({behavior:'smooth'})});
+  edit(d,items);
+  const th=document.getElementById('th3');if(!th.dataset.built){th.dataset.built=1;th.innerHTML=WS.th.map((x,i)=>`<div class="row"><b>${i+1}</b><input type="text" data-i="${i}" data-k="t" placeholder="標題，例如：用語再白話一點"><textarea data-i="${i}" data-k="d" placeholder="說明(選填)"></textarea></div>`).join('');
+    th.querySelectorAll('[data-i]').forEach(el=>el.oninput=()=>{WS.th[+el.dataset.i][el.dataset.k]=el.value;pub(items)})}
+  pub(items);
+}
+function pub(items){
+  const ok=items.filter(q=>wq(q).ok).length,tn=WS.th.filter(x=>x.t.trim()).length,all=ok===items.length;
+  document.getElementById('pubck').innerHTML=`<li class="${all?'ok':''}">每題都確認(${ok}／${items.length})</li><li class="${tn?'ok':''}">三件事(已寫 ${tn} 件，可以留空)</li>`;
+  document.getElementById('pubb').disabled=!all;
+  const T=D[1].times;document.getElementById('pubn').textContent=`發布後，修改過的題目和三件事會寫進試算表，第二輪在 ${fd(T.r2open)} 開放時，專家就會看到。`;
+}
+function edit(d,items){
+  const q=items.find(x=>x.no===rq),w=wq(q),el=document.getElementById('ed'),cm=d.cm[q.no]||[],bad=d.res[q.no].some(c=>c.counted&&!c.pass),E=w.mode==='edit';
+  let h=`<h2>第 ${q.no} 題　${esc(q.name)}${rTag(d,q.no)}</h2><p class="stm">${esc(q.text)}</p>`;
+  h+=`<h3>第一輪結果</h3><div class="rs">${rReason(d,q.no)} <a href="#analysis" data-q="${q.no}">看分數細節</a></div>`;
+  h+=`<h3>處理方式</h3><div class="seg" role="group"><button type="button" data-m="keep" aria-pressed="${w.mode==='keep'}">不修改</button><button type="button" data-m="edit" aria-pressed="${E}">修改文字</button></div>`;
+  if(bad)h+=`<p class="hint">依規則，未達共識的題目要修改後請大家再評。</p>`;
+  if(E){h+=`<label class="f" for="rn">修改後的題目名稱</label><input type="text" id="rn" value="${esc(w.name)}"><label class="f" for="rt">修改後的題目文字</label><textarea id="rt">${esc(w.text)}</textarea><div id="rdf"></div>
+    <label class="f" for="rw">修改原因(專家在第二輪會看到)</label><textarea id="rw" placeholder="例如：依清晰度的意見，改成不同職類都看得懂的說法。">${esc(w.why)}</textarea>`}
+  h+=`<h3>專家意見(${cm.length})${E?'<span style="font-weight:400;font-size:14px;color:var(--mute);margin-left:8px">勾選這次修改依據的意見</span>':''}</h3>`+(cm.length?`<ul class="cmk ${E?'':'off'}">${cm.map(([e,t],i)=>`<li><label>${E?`<input type="checkbox" data-b="${i}" ${w.basis.includes(i)?'checked':''}>`:''}<span><small>${esc(who(e))}</small>${esc(t)}</span></label></li>`).join('')}</ul>`:'<p class="hint">這題沒有文字意見。</p>');
+  const i=items.indexOf(q),nx=items[i+1];
+  h+=`<div class="acts">${w.ok?`<button type="button" class="pb done" id="rok">✓ 已確認，取消確認</button>`:`<button type="button" class="pb" id="rok">確認這題</button>`}${nx?`<button type="button" class="sb" id="rnx">下一題</button>`:''}<span class="msg" id="rmsg"></span></div>`;
+  el.innerHTML=h;
+  const df=()=>{const x=document.getElementById('rdf');if(x)x.innerHTML=(w.name!==q.name||w.text!==q.text)?dHtml(q.name+'：'+q.text,w.name+'：'+w.text):'<p class="hint">還沒有修改文字。</p>'};df();
+  el.querySelector('.rs a').onclick=()=>{selQ=q.no};
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{w.mode=b.dataset.m;w.ok=false;rev()});
+  [['rn','name'],['rt','text'],['rw','why']].forEach(([id,k])=>{const x=document.getElementById(id);if(x)x.oninput=()=>{w[k]=x.value;if(w.ok){w.ok=false;rev();document.getElementById(id).focus()}else df()}});
+  el.querySelectorAll('[data-b]').forEach(c=>c.onchange=()=>{const n=+c.dataset.b;w.basis=c.checked?[...w.basis,n]:w.basis.filter(x=>x!==n)});
+  document.getElementById('rok').onclick=()=>{const m=document.getElementById('rmsg');
+    if(w.ok){w.ok=false;return rev()}
+    if(!w.mode)return m.textContent='請先選「不修改」或「修改文字」。';
+    if(E&&w.name===q.name&&w.text===q.text)return m.textContent='還沒有修改文字。';
+    if(E&&!w.why.trim())return m.textContent='請寫修改原因，專家在第二輪會看到。';
+    w.ok=true;rev()};
+  const n=document.getElementById('rnx');if(n)n.onclick=()=>{rq=nx.no;rev();window.scrollTo({top:document.querySelector('#v-revise .rv').offsetTop-10,behavior:'smooth'})};
 }
 if(isAdm())(async()=>{if(PW){try{const a=await load();if(!a.ok)PW=''}catch(e){}}route()})();
 
