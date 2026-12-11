@@ -45,6 +45,15 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2
 </style>
 <style>.adm{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}:is(.adm,.login) .rail{background:var(--rail);color:#f1efe6;padding:22px 16px;display:flex;flex-direction:column;gap:6px}:is(.adm,.login) .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}:is(.adm,.login) .brand svg{width:44px;height:44px;flex:none}:is(.adm,.login) .brand b{display:block;line-height:1.2}:is(.adm,.login) .brand small{opacity:.65;font-size:14px}:is(.adm,.login) .rail a{display:flex;justify-content:space-between;align-items:center;color:#f1efe6;text-decoration:none;padding:11px 14px;border-radius:12px;font-size:16px}:is(.adm,.login) .rail a.on{background:#f1efe6;color:#23241f;font-weight:700}:is(.adm,.login) .rail a.off{opacity:.5;pointer-events:none}:is(.adm,.login) .rail a em{font-style:normal;font-size:14px;opacity:.7}:is(.adm,.login) .main{padding:clamp(20px,3vw,36px) max(3vw,16px)}:is(.adm,.login) .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}:is(.adm,.login) .mhead h1{font-size:28px;font-weight:700}:is(.adm,.login) .mhead p{margin:4px 0 0;color:var(--mute);font-size:14px}:is(.adm,.login) .mode{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}:is(.adm,.login) .mode button{border:0;background:transparent;padding:10px 16px;font-size:16px}:is(.adm,.login) .mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}:is(.adm,.login) .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:20px}:is(.adm,.login) .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}:is(.adm,.login) .kpi small{color:var(--mute);font-size:14px}:is(.adm,.login) .kpi b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;white-space:nowrap}:is(.adm,.login) .kpi span{font-size:14px;color:var(--mute)}:is(.adm,.login) .board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}:is(.adm,.login) .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}:is(.adm,.login) .panel h2{font-size:16px;font-weight:700;margin-bottom:12px}:is(.adm,.login) .prow{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}:is(.adm,.login) .prow:last-child{border-bottom:0}:is(.adm,.login) .prow .pn{font-weight:700}:is(.adm,.login) .ppl{display:flex;flex-wrap:wrap;gap:6px}:is(.adm,.login) .ppl span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px dashed var(--mute);white-space:nowrap}:is(.adm,.login) .ppl span.ok{background:var(--g);border:1px solid transparent}:is(.adm,.login) .pct{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}:is(.adm,.login) .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:6px}:is(.adm,.login) .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}:is(.adm,.login) .feed{list-style:none;margin:0;padding:0}:is(.adm,.login) .feed li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}:is(.adm,.login) .feed li:last-child{border-bottom:0}:is(.adm,.login) .feed time{color:var(--mute);font-size:14px;white-space:nowrap}:is(.adm,.login) #nextstep{margin-top:14px;background:var(--y);border-radius:14px;padding:12px 14px;font-size:16px}
 @media(max-width:900px){:is(.adm,.login) .board{grid-template-columns:minmax(0,1fr)}}
+.adm .stg{margin:0 0 6px;color:var(--mute);font-size:14px}.adm .stg span{display:inline-block;background:var(--g);color:#252625;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:8px}
+.adm .hsum{margin-top:16px}.adm .hbar{height:14px;border-radius:999px;background:var(--line);overflow:hidden}.adm .hbar i{display:block;height:100%;background:#5BD495;border-radius:999px;transition:width .6s}
+.adm #hsub{margin:8px 0 0;font-size:14px;color:var(--mute)}.adm #htodo{margin:6px 0 0;font-size:16px;font-weight:700}.adm #htodo:empty{display:none}
+.adm .hjobs{margin-top:14px}.adm .hg{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.adm .hg:first-child{border-top:0;padding-top:0}
+.adm .hg>b{font-size:16px}.adm .hg>b small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px;white-space:nowrap}.adm .hg>b{padding-top:3px}.adm .hg .js{display:flex;flex-wrap:wrap;gap:6px}
+.adm .hg .js span{font-size:16px;padding:3px 12px;border-radius:999px;border:1px dashed var(--mute);background:var(--bg)}.adm .hg.full .js span{background:var(--g);border:1px solid transparent}.adm .hg.part .js span{background:color-mix(in srgb,#5BD495 25%,var(--card));border:1px solid transparent}
+.adm .hg .none{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.adm .hg{grid-template-columns:minmax(0,1fr);gap:6px}}
+
 @media(max-width:720px){.adm{grid-template-columns:minmax(0,1fr)}:is(.adm,.login) .rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px}:is(.adm,.login) .brand{margin:0 auto 0 0}:is(.adm,.login) .rail a{padding:8px 12px}:is(.adm,.login) .rail a em{display:none}}
 </style>
 <style>:root{--bad:#D9534F}:is(.adm,.login) .ak{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:20px}:is(.adm,.login) .alay{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}:is(.adm,.login) .hm{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,64px);gap:4px;font-size:14px}:is(.adm,.login) .hm .hh{color:var(--mute);text-align:center;padding:4px 0}:is(.adm,.login) .hm .hh:first-child{text-align:left}:is(.adm,.login) .hm .ar{grid-column:1/-1;padding:10px 6px 4px;margin-top:4px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}:is(.adm,.login) .hm .ar b{font-size:16px;margin-right:6px;color:var(--ink)}:is(.adm,.login) .hm .it{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:10px;cursor:pointer;border:0;background:transparent;text-align:left;font-size:16px}:is(.adm,.login) .hm .it .qn{color:var(--ink);margin-right:0}:is(.adm,.login) .hm .it.sel{background:var(--bg);outline:2px solid var(--ink)}:is(.adm,.login) .hm .it .fl{margin-left:auto;font-size:14px;color:var(--bad);white-space:nowrap}:is(.adm,.login) .cell{border:0;border-radius:10px;height:40px;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--ink);background:var(--bg)}:is(.adm,.login) .cell.fail{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad);font-weight:700}:is(.adm,.login) .cell.fail::after{content:" ✕";font-weight:400;font-size:14px}:is(.adm,.login) .thr{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}:is(.adm,.login) .thr i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}:is(.adm,.login) .dt h2{font-size:16px;font-weight:700;margin:0}:is(.adm,.login) .dt .stm{margin:4px 0 12px;font-size:16px}:is(.adm,.login) .dist{margin-top:12px}:is(.adm,.login) .dist .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;position:static;padding:0;background:none}:is(.adm,.login) .dist .top b{font-size:16px}:is(.adm,.login) .bar5{position:relative;display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:4px;background:var(--line)}:is(.adm,.login) .bar5 span{display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;min-width:0;overflow:hidden}:is(.adm,.login) .bar5 .th{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ink)}:is(.adm,.login) .blg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);margin-top:10px}:is(.adm,.login) .blg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}:is(.adm,.login) .jt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}:is(.adm,.login) .jt th{color:var(--mute);font-weight:400;text-align:center;padding:4px}:is(.adm,.login) .jt th:first-child,:is(.adm,.login) .jt td:first-child{text-align:left}:is(.adm,.login) .jt td{text-align:center;padding:6px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}:is(.adm,.login) .jt td.lo{color:var(--bad);font-weight:700}:is(.adm,.login) .cmts{list-style:none;margin:8px 0 0;padding:0}:is(.adm,.login) .cmts li{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px}:is(.adm,.login) .cmts small{display:block;font-size:14px;color:var(--mute)}:is(.adm,.login) .todo{list-style:none;margin:0;padding:0}:is(.adm,.login) .todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:16px}:is(.adm,.login) .todo li:first-child{border-top:0}:is(.adm,.login) .todo .tg{flex:none;font-size:14px;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1px solid var(--line)}:is(.adm,.login) .todo .tg.bad{border-color:transparent;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}:is(.adm,.login) .todo button{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;padding:0 14px;font-size:16px;font-weight:700}:is(.adm,.login) .b2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -944,18 +953,14 @@ boot();
 </aside>
 <section class="main">
 <div class="mhead">
-<div><h1 id="htitle">--</h1><p>院級共通評核教師問卷・專家審查</p></div>
+<div><p class="stg"><span id="hstage">--</span>院級共通評核教師問卷・專家審查</p><h1 id="htitle">--</h1></div>
 <div class="mode" role="group" aria-label="顯示模式"><button type="button" class="m-a" aria-pressed="true">管理模式</button><button type="button" class="m-r" aria-pressed="false">報告模式</button></div>
 </div>
-<div class="kpis">
-<div class="kpi"><small id="kcdl">距離截止</small><b id="kcd">--</b><span id="kdue">--</span></div>
-<div class="kpi"><small>已回收</small><b id="krec">--</b><span id="krate">--</span></div>
-<div class="kpi"><small>已全數交回的職類</small><b id="kfull">--</b><span id="kjobs">--</span></div>
-<div class="kpi"><small>待檢視題目</small><b id="ktodo">--</b><span id="ktodo2">--</span></div>
-</div>
+<div class="hsum"><div class="hbar" role="progressbar" aria-label="回收率"><i id="hbar"></i></div><p id="hsub">--</p><p id="htodo"></p></div>
+<div class="panel hjobs"><h2>職類完成狀況</h2><div id="hgrp"></div></div>
 <div class="board">
 <div class="panel">
-<h2 id="progh">各職類回收進度</h2>
+<h2 id="progh">各職類明細</h2>
 <div class="legend"><span><i style="background:var(--g)"></i>已送出</span><span><i style="border:1px dashed var(--mute)"></i>尚未送出</span></div>
 <div id="prog"></div>
 </div>
@@ -1071,27 +1076,26 @@ function paint(){
 }
 
 function home(){
-  const a=D[1],ph=a.phase,cr=(ph==='r2'||ph==='end')?2:1,T=a.times,now=a.now;
-  document.getElementById('htitle').textContent={before:'第一輪尚未開放',r1:'第一輪進行中',mid:a.r2ok?'第一輪已截止，等待第二輪開放':'第一輪已截止，整理中',r2:'第二輪進行中',end:'兩輪都已截止'}[ph];
+  const a=D[1],ph=a.phase,cr=(ph==='r2'||ph==='end')?2:1,T=a.times,now=a.now,rn=cr===1?'第一輪':'第二輪';
+  document.getElementById('hstage').textContent={before:'第一輪尚未開放',r1:'第一輪進行中',mid:a.r2ok?'等待第二輪開放':'第一輪已截止・整理中',r2:'第二輪進行中',end:'兩輪都已截止'}[ph];
   const due=cr===1?T.r1close:T.r2close,open=cr===1?T.r1open:T.r2open;
-  let cd,cdl='距離截止';
-  if(ph==='before'){cdl='距離開放';cd=Math.max(0,Math.ceil((open-now)/864e5))+' 天'}
-  else if(ph==='mid'){cdl='距離第二輪開放';cd=a.r2ok?Math.max(0,Math.ceil((T.r2open-now)/864e5))+' 天':'題目待確認'}
-  else if(now>due)cd='已截止';
-  else{const h=Math.floor((due-now)/36e5);cd=h>=48?Math.floor(h/24)+' 天':h+' 小時'}
-  document.getElementById('kcdl').textContent=cdl;document.getElementById('kcd').textContent=cd;
-  document.getElementById('kdue').textContent=ph==='before'?'開放 '+fd(open):ph==='mid'?'第二輪開放 '+fd(T.r2open):'截止 '+fd(due);
   const ex=a.experts,js=a.jobs.filter(j=>ex.some(x=>x.job===j)),sk=cr===1?'s1':'s2';
-  const got=ex.filter(x=>sent(x[sk])).length;
-  document.getElementById('progh').textContent=`各職類回收進度(第${cr===1?'一':'二'}輪)`;
-  document.getElementById('krec').textContent=`${got}／${ex.length}`;
-  document.getElementById('krate').textContent=`回收率 ${ex.length?Math.round(got/ex.length*100):0}%`;
-  const full=js.filter(j=>ex.filter(x=>x.job===j).every(x=>sent(x[sk]))).length;
-  document.getElementById('kfull').textContent=`${full}／${js.length}`;
-  document.getElementById('kjobs').textContent=`共 ${js.length} 個職類`;
+  const got=ex.filter(x=>sent(x[sk])).length,pc=ex.length?Math.round(got/ex.length*100):0;
+  let cd;{const h=Math.floor((due-now)/36e5);cd=h>=48?Math.floor(h/24)+' 天':Math.max(0,h)+' 小時'}
+  const rec=`${rn}已回收 ${got}／${ex.length} 份(${pc}%)`;
+  let t,sub;
+  if(ph==='before'){t=`第一輪尚未開放，${fd(open)} 開放`;sub=`專家名單共 ${ex.length} 位`}
+  else if(ph==='mid'){t=`第一輪已截止，回收 ${got}／${ex.length} 份(${pc}%)`+(a.r2ok?`，第二輪 ${Math.max(0,Math.ceil((T.r2open-now)/864e5))} 天後開放`:'，第二輪題目整理中');sub='第二輪開放 '+fd(T.r2open)}
+  else if(now>due){t=`${rn}已截止，回收 ${got}／${ex.length} 份(${pc}%)`;sub='截止 '+fd(due)}
+  else{t=`${rec}，距離截止還有 ${cd}`;sub='截止 '+fd(due)}
+  document.getElementById('htitle').textContent=t;document.getElementById('hsub').textContent=sub;
+  document.getElementById('hbar').style.width=(ph==='before'?0:pc)+'%';
   const d=D[cr],closed=now>due;
-  if(closed&&d){const td=todoList(d);document.getElementById('ktodo').textContent=td.length+' 題';document.getElementById('ktodo2').textContent='未達標或有職類給低分'}
-  else{document.getElementById('ktodo').textContent='截止後';document.getElementById('ktodo2').textContent='自動計算 I-CVI'}
+  document.getElementById('htodo').textContent=closed&&d?`待檢視題目 ${todoList(d).length} 題(未達標或有職類給 1～2 分)，請到「共識分析」查看`:'';
+  const cnt=j=>{const p=ex.filter(x=>x.job===j);return [p.filter(x=>sent(x[sk])).length,p.length]};
+  const G3=[['full','已全數交回',js.filter(j=>{const [o,n]=cnt(j);return o===n})],['part','部分交回',js.filter(j=>{const [o,n]=cnt(j);return o>0&&o<n})],['zero','尚未有人交回',js.filter(j=>cnt(j)[0]===0)]];
+  document.getElementById('hgrp').innerHTML=G3.map(([c,l,arr])=>`<div class="hg ${c}"><b>${l}<small>${arr.length} 個職類</small></b><div class="js">${arr.length?arr.map(j=>`<span>${esc(j)}${c==='part'?' '+cnt(j).join('／'):''}</span>`).join(''):'<span class="none" style="border:0;background:none;padding:0">無</span>'}</div></div>`).join('');
+  document.getElementById('progh').textContent=`各職類明細(${rn})`;
   document.getElementById('prog').innerHTML=js.map(j=>{const p=ex.filter(x=>x.job===j),ok=p.filter(x=>sent(x[sk])).length;
     return `<div class="prow"><span class="pn">${esc(j)}</span><div class="ppl">${report?`<span class="${ok===p.length?'ok':''}">${ok}／${p.length} 份</span>`:p.map(x=>`<span class="${sent(x[sk])?'ok':''}" title="${esc(x[sk])}">${sent(x[sk])?'✓ ':''}${esc(x.name)}${x[sk].indexOf('修改')>0?'(之後有修改)':''}</span>`).join('')}</div><span class="pct">${ok===p.length?'完成':'尚缺 '+(p.length-ok)}</span></div>`}).join('');
   const fe=a.feed||[];
