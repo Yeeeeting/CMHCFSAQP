@@ -103,6 +103,20 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2
 .adm .hm .ar .ac{padding:1px 10px;border-radius:999px}.adm .ac-知識{background:var(--y)}.adm .ac-技能{background:var(--b)}.adm .ac-態度{background:var(--p)}
 .adm .hm .it .fl{color:#c98a00}
 </style>
+<style>
+@media(min-width:721px){
+.adm>.rail{position:sticky;top:0;height:100vh;overflow-y:auto}
+.adm{transition:grid-template-columns .2s}
+body.railc .adm{grid-template-columns:64px minmax(0,1fr)}
+body.railc .adm>.rail{padding:22px 10px;align-items:center}
+body.railc .adm>.rail>:not(.rtg):not(.brand){display:none}
+body.railc .adm>.rail .brand>div{display:none}
+body.railc .adm>.rail .brand{margin-bottom:6px}
+}
+.adm .rtg{border:1px solid #4a4b42;background:transparent;color:#f1efe6;border-radius:12px;min-height:40px;padding:0 12px;font-size:14px;text-align:left;margin-bottom:10px}
+.adm .rtg:hover{background:#f1efe6;color:#23241f}
+@media(max-width:720px){.adm .rtg{display:none}}
+</style>
 </head>
 <body>
 
@@ -1063,6 +1077,12 @@ const COL={g:'#5BD495'};
 const BODY='M22 12C9 14 6 28 6 46C6 64 10 76 22 80L12 96L36 83C58 86 86 84 92 62C97 42 95 16 72 10C54 6 38 9 22 12Z';
 const clown=()=>`<g><path d="${BODY}" fill="${COL.g}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="40" r="12" fill="#fff"/><circle cx="64" cy="38" r="12" fill="#fff"/><circle cx="38" cy="41" r="6.5" fill="#221a35"/><circle cx="66" cy="39" r="6.5" fill="#221a35"/><circle cx="50" cy="54" r="7.5" fill="#E63946"/><circle cx="47.5" cy="51.5" r="2.2" fill="#fff" fill-opacity=".7"/><g transform="translate(0 7)"><path d="M40 60Q50 76 62 59Z" fill="#221a35"/></g></g>`;
 document.querySelectorAll('.mini2').forEach(s=>s.innerHTML=clown());
+/* 左側選單收合(記在這台電腦) */
+const RC='cvi-railc';try{if(localStorage.getItem(RC)==='1')document.body.classList.add('railc')}catch(e){}
+const rtgLabel=()=>document.querySelectorAll('.rtg').forEach(b=>{const c=document.body.classList.contains('railc');b.textContent=c?'»':'« 收合選單';b.setAttribute('aria-label',c?'展開選單':'收合選單');b.title=c?'展開選單':'收合選單'});
+document.querySelectorAll('.adm>.rail').forEach(r=>{const b=document.createElement('button');b.type='button';b.className='rtg';b.onclick=()=>{const c=document.body.classList.toggle('railc');try{localStorage.setItem(RC,c?'1':'0')}catch(e){}rtgLabel()};r.querySelector('.brand').after(b)});rtgLabel();
+/* 回到最上面：和專家端同一顆 TOP 按鈕 */
+const atop=document.getElementById('totop');if(atop){const f=()=>{if(isAdm())atop.classList.toggle('on',scrollY>200)};addEventListener('scroll',f,{passive:true});if(isAdm())atop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'})}
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),WK='日一二三四五六';
 const fd=ms=>{const d=new Date(ms);return `${d.getMonth()+1}月${d.getDate()}日(${WK[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}`};
@@ -1148,7 +1168,7 @@ function home(){
     return `<li><span>${report?esc(x.job)+'職類 '+r+esc(f.act)+' 1 份':esc(x.job+'・'+x.name)+' '+r+esc(f.act)}</span><time>${fd(f.t)}</time></li>`}).join(''):'<li><span class="note">還沒有人送出。</span></li>';
 }
 
-function todoList(d){return d.items.filter(q=>d.res[q.no]).filter(q=>d.res[q.no].some((c,k)=>(c.counted&&!c.pass)||d.low[q.no][k].length)).map(q=>q.no)}
+function todoList(d){if(!d.N)return [];return d.items.filter(q=>d.res[q.no]).filter(q=>d.res[q.no].some((c,k)=>(c.counted&&!c.pass)||d.low[q.no][k].length)).map(q=>q.no)}
 
 function ana(){
   const d=D[R];if(!d)return;
@@ -1159,7 +1179,7 @@ function ana(){
   const rn=R===1?'第一輪':'第二輪';document.getElementById('astage').textContent=rn;
   const cells=items.flatMap(q=>d.res[q.no].filter(c=>c.counted));
   const allp=items.filter(q=>d.res[q.no].every(c=>!c.counted||c.pass)).length,td=todoList(d);
-  const nfail=items.filter(q=>d.res[q.no].some(c=>c.counted&&!c.pass)).length,nflag=td.length-nfail;
+  const nfail=N?items.filter(q=>d.res[q.no].some(c=>c.counted&&!c.pass)).length:0,nflag=td.length-nfail;
   document.getElementById('atitle').textContent=!N?`${rn}還沒有專家送出`:nfail?(R===1?`${nfail} 題要依專家意見修改，第二輪再請大家評一次`:`${nfail} 題第二輪仍未達共識`):`${items.length} 題都達到共識`;
   document.getElementById('akt').innerHTML=N?`<div class="ok"><span class="l">達到共識</span><span class="n">${allp}<small>題</small></span><span class="d">${AP}都有至少 ${d.NEED} 位專家給 3 或 4 分</span></div><div class="${nfail?'bad':''}"><span class="l">未達共識</span><span class="n">${nfail}<small>題</small></span><span class="d">${R===1?'要依意見修改，第二輪請大家再評':'第二輪仍不夠多位專家給 3 或 4 分'}</span></div><div class="${nflag?'kw':''}"><span class="l">需留意</span><span class="n">${nflag}<small>題</small></span><span class="d">都達標，但有職類給 1～2 分</span></div>`:'';
   document.getElementById('anowt').textContent=`未達共識＝給 3 或 4 分的專家不到 ${d.NEED} 位(共 ${N} 位已送出)。`;
@@ -1169,7 +1189,7 @@ function ana(){
   ['知識','技能','態度'].forEach(g=>{h+=`<div class="ar"><b class="ac ac-${g}">${g}</b>${AREA[g]}</div>`;
     items.filter(q=>q.area===g).forEach(q=>{const s=d.res[q.no],fl=d.low[q.no].some(l=>l.length);
       h+=`<button type="button" class="it ${q.no===selQ?'sel':''}" data-q="${q.no}"><span class="qn">${q.no}</span>${esc(q.name)}${fl?'<span class="fl">⚑</span>':''}</button>`+
-      s.map(c=>`<button type="button" class="cell ${c.counted&&!c.pass?'fail':''}" data-q="${q.no}" aria-label="I-CVI ${f2(c.ic)}${c.counted&&!c.pass?'，未達門檻':''}">${N?f2(c.ic):'-'}</button>`).join('')})});
+      s.map(c=>`<button type="button" class="cell ${N&&c.counted&&!c.pass?'fail':''}" data-q="${q.no}" aria-label="I-CVI ${f2(c.ic)}${c.counted&&!c.pass?'，未達門檻':''}">${N?f2(c.ic):'-'}</button>`).join('')})});
   const hm=document.getElementById('hm');hm.innerHTML=h;hm.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana()});
   detail(d);
   document.getElementById('todo').innerHTML=td.length?td.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],bad=s.some(c=>c.counted&&!c.pass);
@@ -1195,7 +1215,7 @@ function detail(d){
   const s=d.res[q.no],N=d.N,C=['#D9534F','#EBA19C','#CDE8C0','#5BD495'];
   let h=`<h2>${q.no} ${esc(q.name)}</h2><p class="stm">${esc(q.text)}</p>`;
   if(q.why)h+=`<p class="note">修改說明：${esc(q.why)}</p>`;
-  h+=s.map((c,k)=>`<div class="dist"><div class="top"><b>${DIMS[k][1]}</b><span>${N?(c.c[2]+c.c[3])+'／'+N+' 位給 3 或 4 分・':''}I-CVI <b>${N?f2(c.ic):'-'}</b>${c.counted&&!c.pass?' ✕ 未達':''}${c.counted?'':'(不列入判斷)'}${R===2?`・中位數 ${c.md==null?'-':c.md}・四分位距 ${c.iqr==null?'-':c.iqr}`:''}</span></div>
+  h+=s.map((c,k)=>`<div class="dist"><div class="top"><b>${DIMS[k][1]}</b><span>${N?(c.c[2]+c.c[3])+'／'+N+' 位給 3 或 4 分・':''}I-CVI <b>${N?f2(c.ic):'-'}</b>${N&&c.counted&&!c.pass?' ✕ 未達':''}${c.counted?'':'(不列入判斷)'}${R===2?`・中位數 ${c.md==null?'-':c.md}・四分位距 ${c.iqr==null?'-':c.iqr}`:''}</span></div>
    <div class="bar5">${N?c.c.map((n,j)=>n?`<span style="width:${n/N*100}%;background:${C[j]};color:${j>=2?'#252625':'#fff'}">${n/N>.08?n:''}</span>`:'').join(''):''}<i class="th" style="left:${(1-d.THR)*100}%"></i></div></div>`).join('');
   h+=`<div class="blg">${LEG.map((t,j)=>`<span><i style="background:${C[j]}"></i>${j+1} ${t}</span>`).join('')}<span>┊ 門檻線，3～4 分要超過這條線</span></div>`;
   if(report)h+=`<p class="note" style="margin-top:14px">報告模式不顯示各職類的個別分數。</p>`;
