@@ -64,6 +64,45 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2
 <style>.login{max-width:420px;margin:12vh auto;padding:0 16px}.login .panel{padding:28px 24px}.login h1{font-size:28px;font-weight:700;margin:14px 0 6px}.login label{display:block;font-weight:700;margin:18px 0 6px}.login input{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}.login button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700}.login .err{color:#D9534F;font-size:14px;min-height:1.6em;margin:8px 0 0}.login svg{width:56px;height:56px}:is(.adm,.login) .rnd{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}:is(.adm,.login) .rnd button{border:0;background:transparent;padding:10px 16px;font-size:16px}:is(.adm,.login) .rnd button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}:is(.adm,.login) .rnd button:disabled{opacity:.4;cursor:default}:is(.adm,.login) .tools{display:flex;flex-wrap:wrap;gap:10px}:is(.adm,.login) .rail button.out{margin-top:auto;border:1px solid #4a4b42;background:transparent;color:#f1efe6;border-radius:12px;padding:10px 14px;font-size:16px;text-align:left}
 @media(max-width:720px){:is(.adm,.login) .rail button.out{margin:0}}
 </style>
+<style>
+.adm .kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.adm .kt>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.adm .kt .l{display:block;font-size:16px;font-weight:700}
+.adm .kt .n{display:block;font-size:28px;font-weight:700;line-height:1.3;margin:2px 0;font-variant-numeric:tabular-nums}.adm .kt .n small{font-size:16px;margin-left:4px}
+.adm .kt .d{display:block;font-size:14px;color:var(--mute)}
+.adm .kt .bad{background:color-mix(in srgb,var(--bad) 8%,var(--card));border-color:color-mix(in srgb,var(--bad) 30%,var(--card))}.adm .kt .bad .n{color:var(--bad)}
+.adm .qcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+.adm .qc{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
+.adm .qc .tg{display:inline-block;font-size:14px;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
+.adm .qc .tg.bad{border-color:transparent;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
+.adm .qc h3{font-size:22px;font-weight:700;margin:8px 0 2px;line-height:1.4}
+.adm .qc .stm2{font-size:14px;color:var(--mute);margin:0}
+.adm .qc .fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.adm .qc .fx span{font-size:14px;border-radius:10px;padding:4px 10px;background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);font-weight:700}
+.adm .qc .fl2{font-size:14px;margin:10px 0 0}
+.adm .qc .qa{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:12px}
+.adm .qc .qa>button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:40px;padding:0 14px;font-size:16px;font-weight:700}
+.adm .qc .qa>button:hover{background:var(--ink);color:var(--bg)}
+.adm .qc .qa>button.on{background:#5BD495;color:#252625;border-color:transparent}.adm .qc .cmts li{white-space:pre-line}
+.adm .allq{margin-top:14px}
+.adm .allq>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 20px;cursor:pointer;list-style:none}
+.adm .allq>summary::-webkit-details-marker{display:none}
+.adm .allq>summary b{display:block;font-size:16px}.adm .allq>summary .note{font-size:14px;color:var(--mute)}
+.adm .allq .sbt{flex:none;border:1px solid var(--line);border-radius:14px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;font-size:16px;font-weight:700}
+.adm .allq>summary:hover .sbt{background:var(--ink);color:var(--bg)}
+.adm .allq[open] .sbt{background:#5BD495;color:#252625;border-color:transparent}
+.adm .allq .c,.adm .allq[open] .o{display:none}.adm .allq[open] .c{display:inline}
+@media(max-width:700px){.adm .kt{grid-template-columns:minmax(0,1fr)}.adm .qcs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.adm .kt .ok{background:color-mix(in srgb,#5BD495 14%,var(--card));border-color:color-mix(in srgb,#5BD495 45%,var(--card))}.adm .kt .ok .n{color:#1f7a52}
+.adm .kt .kw{background:color-mix(in srgb,#FFC435 16%,var(--card));border-color:color-mix(in srgb,#FFC435 55%,var(--card))}.adm .kt .kw .n{color:#8a6100}
+.adm .qc{border-top-width:8px}.adm .qc.qa-知識{border-top-color:var(--y)}.adm .qc.qa-技能{border-top-color:var(--b)}.adm .qc.qa-態度{border-top-color:var(--p)}
+.adm .qc .tg.kw{border-color:transparent;background:color-mix(in srgb,#FFC435 30%,var(--card));color:#252625}
+.adm .qc .am{font-size:14px;color:var(--mute);margin-left:8px}
+.adm .hm .ar .ac{padding:1px 10px;border-radius:999px}.adm .ac-知識{background:var(--y)}.adm .ac-技能{background:var(--b)}.adm .ac-態度{background:var(--p)}
+.adm .hm .it .fl{color:#c98a00}
+</style>
 </head>
 <body>
 
@@ -994,18 +1033,21 @@ boot();
 <div class="mode" role="group" aria-label="顯示模式"><button type="button" class="m-a" aria-pressed="true">管理模式</button><button type="button" class="m-r" aria-pressed="false">報告模式</button></div>
 </div>
 </div>
-<div class="panel anow"><h2>需要處理的題目</h2><ul class="todo" id="todo"></ul></div>
+<div class="kt" id="akt"></div>
+<div class="panel anow"><h2>需要處理的題目</h2><p class="note" id="anowt" style="margin:-6px 0 12px"></p><div class="qcs" id="todo"></div></div>
 <div class="alay" id="scpanel" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="panel"><h2>量尺意見</h2><p class="note" style="margin:-6px 0 0">目前草案第 1–10 題用 10 分制，這裡是專家對量尺的意見。</p><div id="pick"></div></div><div class="panel"><h2>第 11 題開放題意見</h2><p class="note" style="margin:-6px 0 0" id="q11t"></p><div id="q11"></div></div><div class="panel"><h2>還有什麼建議</h2><p class="note" style="margin:-6px 0 0">填答最後一頁，專家從整份問卷來看給的意見。</p><div id="ovw"></div></div></div>
+<details class="allq" id="allq"><summary><span><b>全部題目的分數</b><span class="note">10 題 × 4 項的 I-CVI，和每一題的分數分布、各職類評分</span></span><span class="sbt"><span class="o">點開看</span><span class="c">收起</span></span></summary>
 <div class="alay">
 <div class="panel">
 <h2>各題各項 I-CVI 總覽</h2>
 <p class="note" style="margin:-6px 0 10px">紅底 ✕ 是未達門檻的項目，點題目可以在右邊看細節。</p>
 <div class="hm" id="hm"></div>
-<div class="thr"><span><i style="background:var(--bg);border:1px solid var(--line)"></i>達標</span><span><i style="background:color-mix(in srgb,var(--bad) 16%,var(--card))"></i>✕ 未達門檻</span><span style="color:var(--bad)">⚑</span><span>有職類給 1 或 2 分</span></div>
+<div class="thr"><span><i style="background:var(--bg);border:1px solid var(--line)"></i>達標</span><span><i style="background:color-mix(in srgb,var(--bad) 16%,var(--card))"></i>✕ 未達門檻</span><span style="color:#c98a00">⚑</span><span>有職類給 1 或 2 分</span></div>
 <p class="note" id="apnote"></p>
 </div>
 <div class="panel dt" id="dt"></div>
 </div>
+</details>
 
 <p class="note" style="margin-top:14px" id="anote"></p>
 </section>
@@ -1118,25 +1160,26 @@ function ana(){
   const cells=items.flatMap(q=>d.res[q.no].filter(c=>c.counted));
   const allp=items.filter(q=>d.res[q.no].every(c=>!c.counted||c.pass)).length,td=todoList(d);
   const nfail=items.filter(q=>d.res[q.no].some(c=>c.counted&&!c.pass)).length,nflag=td.length-nfail;
-  document.getElementById('atitle').textContent=!N?`${rn}還沒有專家送出`:`${items.length} 題中 ${allp} 題${AP}都達到共識`+(nfail?`，${nfail} 題未達共識`:'')+(nflag?`，${nflag} 題需留意`:'')+(td.length?'':'，沒有需要處理的題目');
+  document.getElementById('atitle').textContent=!N?`${rn}還沒有專家送出`:nfail?(R===1?`${nfail} 題要依專家意見修改，第二輪再請大家評一次`:`${nfail} 題第二輪仍未達共識`):`${items.length} 題都達到共識`;
+  document.getElementById('akt').innerHTML=N?`<div class="ok"><span class="l">達到共識</span><span class="n">${allp}<small>題</small></span><span class="d">${AP}都有至少 ${d.NEED} 位專家給 3 或 4 分</span></div><div class="${nfail?'bad':''}"><span class="l">未達共識</span><span class="n">${nfail}<small>題</small></span><span class="d">${R===1?'要依意見修改，第二輪請大家再評':'第二輪仍不夠多位專家給 3 或 4 分'}</span></div><div class="${nflag?'kw':''}"><span class="l">需留意</span><span class="n">${nflag}<small>題</small></span><span class="d">都達標，但有職類給 1～2 分</span></div>`:'';
+  document.getElementById('anowt').textContent=`未達共識＝給 3 或 4 分的專家不到 ${d.NEED} 位(共 ${N} 位已送出)。`;
   document.getElementById('asub').textContent=`${closed?'已截止，':'尚未截止，'}依已送出的 ${N} 位專家計算${closed?'':'，數字會隨送出更新'}・達到共識＝至少 ${d.NEED} 位給 3 或 4 分(I-CVI ≥ ${d.THR}，本專案自訂)・門檻套用：${AP}(待教學部決定)`;
   document.getElementById('apnote').textContent=d.apply.length===4?'':'目前設定只看相關性是否達標，其他三項照常計算，但不列入「未達共識」的判斷。';
   let h=`<span class="hh">題目</span>${DN.map(x=>`<span class="hh">${x}</span>`).join('')}`;
-  ['知識','技能','態度'].forEach(g=>{h+=`<div class="ar"><b>${g}</b>${AREA[g]}</div>`;
+  ['知識','技能','態度'].forEach(g=>{h+=`<div class="ar"><b class="ac ac-${g}">${g}</b>${AREA[g]}</div>`;
     items.filter(q=>q.area===g).forEach(q=>{const s=d.res[q.no],fl=d.low[q.no].some(l=>l.length);
       h+=`<button type="button" class="it ${q.no===selQ?'sel':''}" data-q="${q.no}"><span class="qn">${q.no}</span>${esc(q.name)}${fl?'<span class="fl">⚑</span>':''}</button>`+
       s.map(c=>`<button type="button" class="cell ${c.counted&&!c.pass?'fail':''}" data-q="${q.no}" aria-label="I-CVI ${f2(c.ic)}${c.counted&&!c.pass?'，未達門檻':''}">${N?f2(c.ic):'-'}</button>`).join('')})});
   const hm=document.getElementById('hm');hm.innerHTML=h;hm.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana()});
   detail(d);
-  document.getElementById('todo').innerHTML=td.length?td.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],r=[],bad=s.some(c=>c.counted&&!c.pass);
-    s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(DIMS[k][1])});
-    const lw=[...new Set(d.low[no].flat())];
-    let w=r.length?`${r.join('、')}未達共識(給 3 或 4 分的不到 ${d.NEED} 位)。`:'';
-    if(lw.length)w+=(r.length?'另有 ':'四項都達標，但有 ')+lw.length+' 個職類有人給 1～2 分，建議檢視意見。';
-    const cm=d.cm[no]||[];
-    const op=cm.length?`<details class="tcm"><summary></summary><ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul></details>`:'<span class="tw note" style="font-size:14px">這題沒有文字意見。</span>';
-    return `<li><span class="tg ${bad?'bad':''}">${bad?'未達共識':'需留意'}</span><span style="flex:1;min-width:0"><b>第 ${no} 題　${esc(q.name)}</b><span class="tw">${w}</span>${op.replace('<summary></summary>',`<summary><span class="o">看意見(${cm.length} 則)</span><span class="c">收起意見</span></summary>`)}</span><button type="button" data-q="${no}">查看</button></li>`}).join(''):`<li><span class="note">${N?'目前沒有需要處理的題目。':'還沒有專家送出。'}</span></li>`;
-  document.querySelectorAll('#todo button').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana();document.getElementById('dt').scrollIntoView({behavior:'smooth',block:'start'})});
+  document.getElementById('todo').innerHTML=td.length?td.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],bad=s.some(c=>c.counted&&!c.pass);
+    const fx=s.map((c,k)=>c.counted&&!c.pass?`<span>${DIMS[k][1]} ${c.c[2]+c.c[3]}／${N} ✕</span>`:'').join('');
+    const lw=[...new Set(d.low[no].flat())],cm=d.cm[no]||[];
+    const fl=lw.length?`<p class="fl2">${bad?'另有':'四項都達標，但有'} ${lw.length} 個職類有人給 1～2 分，建議檢視意見。</p>`:'';
+    const op=cm.length?`<button type="button" class="vt" data-n="${cm.length}">看意見(${cm.length} 則)</button>`:'';
+    return `<div class="qc qa-${q.area}"><span class="tg ${bad?'bad':'kw'}">${bad?'未達共識':'需留意'}</span><span class="am">${q.area}面向</span><h3>第 ${no} 題　${esc(q.name)}</h3><p class="stm2">${esc(q.text)}</p>${fx?`<div class="fx">${fx}</div>`:''}${fl}<div class="qa">${op}<button type="button" data-q="${no}">看分數</button>${cm.length?'':'<span class="note" style="font-size:14px;align-self:center">這題沒有文字意見</span>'}</div>${cm.length?`<ul class="cmts" hidden>${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:''}</div>`}).join(''):`<p class="note">${N?'目前沒有需要處理的題目。':'還沒有專家送出。'}</p>`;
+  document.querySelectorAll('#todo .vt').forEach(b=>b.onclick=()=>{const u=b.closest('.qc').querySelector('.cmts');u.hidden=!u.hidden;b.classList.toggle('on',!u.hidden);b.textContent=u.hidden?`看意見(${b.dataset.n} 則)`:'收起意見'});
+  document.querySelectorAll('#todo button[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;document.getElementById('allq').open=true;ana();document.getElementById('dt').scrollIntoView({behavior:'smooth',block:'start'})});
   document.getElementById('scpanel').style.display=R===1?'':'none';
   const opn=(arr,none)=>arr.length?`<details class="tcm"><summary><span class="o">看意見(${arr.length} 則)</span><span class="c">收起意見</span></summary><ul class="cmts">${arr.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul></details>`:`<p class="note" style="margin-top:10px">${none}</p>`;
   document.getElementById('pick').innerHTML=opn(d.sc,'還沒有量尺意見。');
@@ -1149,18 +1192,18 @@ function ana(){
 function detail(d){
   const q=d.items.find(x=>x.no===selQ),el=document.getElementById('dt');
   if(!q){el.innerHTML='<p class="note">還沒有題目。</p>';return}
-  const s=d.res[q.no],N=d.N,C=['#D9534F','#EBA19C','#C9C6BC','#6E6C64'];
+  const s=d.res[q.no],N=d.N,C=['#D9534F','#EBA19C','#CDE8C0','#5BD495'];
   let h=`<h2>${q.no} ${esc(q.name)}</h2><p class="stm">${esc(q.text)}</p>`;
   if(q.why)h+=`<p class="note">修改說明：${esc(q.why)}</p>`;
   h+=s.map((c,k)=>`<div class="dist"><div class="top"><b>${DIMS[k][1]}</b><span>${N?(c.c[2]+c.c[3])+'／'+N+' 位給 3 或 4 分・':''}I-CVI <b>${N?f2(c.ic):'-'}</b>${c.counted&&!c.pass?' ✕ 未達':''}${c.counted?'':'(不列入判斷)'}${R===2?`・中位數 ${c.md==null?'-':c.md}・四分位距 ${c.iqr==null?'-':c.iqr}`:''}</span></div>
-   <div class="bar5">${N?c.c.map((n,j)=>n?`<span style="width:${n/N*100}%;background:${C[j]};color:${j===2?'#252625':'#fff'}">${n/N>.08?n:''}</span>`:'').join(''):''}<i class="th" style="left:${(1-d.THR)*100}%"></i></div></div>`).join('');
+   <div class="bar5">${N?c.c.map((n,j)=>n?`<span style="width:${n/N*100}%;background:${C[j]};color:${j>=2?'#252625':'#fff'}">${n/N>.08?n:''}</span>`:'').join(''):''}<i class="th" style="left:${(1-d.THR)*100}%"></i></div></div>`).join('');
   h+=`<div class="blg">${LEG.map((t,j)=>`<span><i style="background:${C[j]}"></i>${j+1} ${t}</span>`).join('')}<span>┊ 門檻線，3～4 分要超過這條線</span></div>`;
   if(report)h+=`<p class="note" style="margin-top:14px">報告模式不顯示各職類的個別分數。</p>`;
   else{const rt=d.rat[q.no]||{},js=d.jobs.filter(j=>d.experts.some(x=>x.job===j));
     h+=`<h2 style="margin-top:18px">各職類評分</h2><table class="jt"><thead><tr><th>職類</th>${DN.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+
     js.map(j=>`<tr><td>${esc(j)}</td>${DIMS.map((x,k)=>{const v=d.experts.map((e,i)=>e.job===j&&rt[i]?rt[i][k]:0).filter(Boolean);return `<td class="${v.some(y=>y<=2)?'lo':''}">${v.join('、')}</td>`}).join('')}</tr>`).join('')+`</tbody></table>`}
   const cm=d.cm[q.no]||[];
-  if(todoList(d).includes(q.no))h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2><p class="note">這題的意見在上方「需要處理的題目」，點「看意見」就能看到。</p>`;
+  if(todoList(d).includes(q.no))h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2><p class="note">這題的意見在上方「需要處理的題目」的卡片，點「看意見」就能看到。</p>`;
   else h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2>`+(cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">這題沒有文字意見。</p>');
   el.innerHTML=h;
 }
