@@ -1194,6 +1194,8 @@ const COL={g:'#5BD495'};
 const BODY='M22 12C9 14 6 28 6 46C6 64 10 76 22 80L12 96L36 83C58 86 86 84 92 62C97 42 95 16 72 10C54 6 38 9 22 12Z';
 const clown=()=>`<g><path d="${BODY}" fill="${COL.g}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="40" r="12" fill="#fff"/><circle cx="64" cy="38" r="12" fill="#fff"/><circle cx="38" cy="41" r="6.5" fill="#221a35"/><circle cx="66" cy="39" r="6.5" fill="#221a35"/><circle cx="50" cy="54" r="7.5" fill="#E63946"/><circle cx="47.5" cy="51.5" r="2.2" fill="#fff" fill-opacity=".7"/><g transform="translate(0 7)"><path d="M40 60Q50 76 62 59Z" fill="#221a35"/></g></g>`;
 document.querySelectorAll('.mini2').forEach(s=>s.innerHTML=clown());
+/* 管理端分頁小圖示用小丑(12月11日宜婷) */
+if(isAdm()){const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${clown()}</svg>`);document.head.appendChild(l)}
 /* 左側選單收合(記在這台電腦) */
 const RC='cvi-railc';try{if(localStorage.getItem(RC)==='1')document.body.classList.add('railc')}catch(e){}
 const rtgLabel=()=>document.querySelectorAll('.rtg').forEach(b=>{const c=document.body.classList.contains('railc');b.setAttribute('aria-label',c?'展開選單':'收合選單');b.title=c?'展開選單':'收合選單';b.closest('.rail').querySelectorAll('a,button.out').forEach(x=>{x.title=c?x.textContent.trim():''})});
