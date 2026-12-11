@@ -962,8 +962,8 @@ boot();
 </div>
 <div class="hsum"><div class="hbar" role="progressbar" aria-label="回收率"><i id="hbar"></i></div><p id="hsub">--</p><p id="htodo"></p></div>
 <div class="panel hjobs"><h2>職類完成狀況</h2><div id="hgrp"></div></div>
-<div class="board">
-<div class="panel">
+<div class="board" id="hboard">
+<div class="panel" id="hprog">
 <h2 id="progh">各職類明細</h2>
 <div class="legend"><span><i style="background:var(--g)"></i>已送出</span><span><i style="border:1px dashed var(--mute)"></i>尚未送出</span></div>
 <div id="prog"></div>
@@ -1099,6 +1099,7 @@ function home(){
   const G3=[['full','已全數交回',js.filter(j=>{const [o,n]=cnt(j);return o===n})],['part','部分交回',js.filter(j=>{const [o,n]=cnt(j);return o>0&&o<n})],['zero','尚未有人交回',js.filter(j=>cnt(j)[0]===0)]];
   document.getElementById('hgrp').innerHTML=G3.map(([c,l,arr])=>`<div class="hg ${c}"><b>${l}<small>${arr.length} 個職類</small></b><div class="js">${arr.length?arr.map(j=>`<span>${esc(j)}${c==='part'?' '+cnt(j).join('／'):''}</span>`).join(''):'<span class="none" style="border:0;background:none;padding:0">無</span>'}</div></div>`).join('');
   document.getElementById('progh').textContent=`各職類明細(${rn})`;
+  document.getElementById('hprog').style.display=report?'none':'';document.getElementById('hboard').style.gridTemplateColumns=report?'minmax(0,1fr)':'';
   document.getElementById('prog').innerHTML=js.map(j=>{const p=ex.filter(x=>x.job===j),ok=p.filter(x=>sent(x[sk])).length;
     return `<div class="prow"><span class="pn">${esc(j)}</span><div class="ppl">${report?`<span class="${ok===p.length?'ok':''}">${ok}／${p.length} 份</span>`:p.map(x=>`<span class="${sent(x[sk])?'ok':''}" title="${esc(x[sk])}">${sent(x[sk])?'✓ ':''}${esc(x.name)}${x[sk].indexOf('修改')>0?'(之後有修改)':''}</span>`).join('')}</div><span class="pct">${ok===p.length?'完成':'尚缺 '+(p.length-ok)}</span></div>`}).join('');
   const fe=a.feed||[];
@@ -1129,10 +1130,10 @@ function ana(){
   const hm=document.getElementById('hm');hm.innerHTML=h;hm.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana()});
   detail(d);
   document.getElementById('todo').innerHTML=td.length?td.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],r=[],bad=s.some(c=>c.counted&&!c.pass);
-    s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(`${DIMS[k][1]}只有 ${c.c[2]+c.c[3]}／${N} 位給 3 或 4 分(需 ${d.NEED} 位)`)});
+    s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(DIMS[k][1])});
     const lw=[...new Set(d.low[no].flat())];
-    let w=r.length?r.join('；')+'，未達共識。':'';
-    if(lw.length)w+=(r.length?'另外':'四項都達標，但')+(report?'有職類':lw.join('、'))+'有人給 1～2 分，建議檢視意見。';
+    let w=r.length?`${r.join('、')}未達共識(給 3 或 4 分的不到 ${d.NEED} 位)。`:'';
+    if(lw.length)w+=(r.length?'另有 ':'四項都達標，但有 ')+lw.length+' 個職類有人給 1～2 分，建議檢視意見。';
     const cm=d.cm[no]||[];
     const op=cm.length?`<details class="tcm"><summary></summary><ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul></details>`:'<span class="tw note" style="font-size:14px">這題沒有文字意見。</span>';
     return `<li><span class="tg ${bad?'bad':''}">${bad?'未達共識':'需留意'}</span><span style="flex:1;min-width:0"><b>第 ${no} 題　${esc(q.name)}</b><span class="tw">${w}</span>${op.replace('<summary></summary>',`<summary><span class="o">看意見(${cm.length} 則)</span><span class="c">收起意見</span></summary>`)}</span><button type="button" data-q="${no}">查看</button></li>`}).join(''):`<li><span class="note">${N?'目前沒有需要處理的題目。':'還沒有專家送出。'}</span></li>`;
@@ -1160,7 +1161,8 @@ function detail(d){
     h+=`<h2 style="margin-top:18px">各職類評分</h2><table class="jt"><thead><tr><th>職類</th>${DN.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+
     js.map(j=>`<tr><td>${esc(j)}</td>${DIMS.map((x,k)=>{const v=d.experts.map((e,i)=>e.job===j&&rt[i]?rt[i][k]:0).filter(Boolean);return `<td class="${v.some(y=>y<=2)?'lo':''}">${v.join('、')}</td>`}).join('')}</tr>`).join('')+`</tbody></table>`}
   const cm=d.cm[q.no]||[];
-  h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2>`+(cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">這題沒有文字意見。</p>');
+  if(todoList(d).includes(q.no))h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2><p class="note">這題的意見在上方「需要處理的題目」，點「看意見」就能看到。</p>`;
+  else h+=`<h2 style="margin-top:18px">專家意見(${cm.length})</h2>`+(cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">這題沒有文字意見。</p>');
   el.innerHTML=h;
 }
 if(isAdm())(async()=>{if(PW){try{const a=await load();if(!a.ok)PW=''}catch(e){}}route()})();
