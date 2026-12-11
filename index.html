@@ -166,7 +166,7 @@ body.railc .adm .rail a,body.railc .adm .rail button.out{justify-content:center;
 .adm .ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0;margin-top:24px;align-items:start}
 .adm .ops .panel{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px}
 .adm .ops .panel>div>.btn{width:100%}
-.adm .ops .panel>.note{margin-bottom:14px}
+.adm .ops .panel>.note{margin-bottom:14px}.adm .q11q{display:block;font-size:15px;line-height:1.5;color:var(--a-ink);margin-top:2px}
 /* 全部題目的分數 */
 .adm .allq{margin-top:24px}
 .adm .allq>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--a-card);border:1px solid var(--a-line);border-radius:16px;padding:18px 24px;cursor:pointer}
@@ -1331,7 +1331,7 @@ function ana(){
   const opn=(key,arr,none)=>{document.getElementById(key+'c').textContent=arr.length?arr.length+' 則':'';document.getElementById(key).innerHTML=arr.length?`${XB('op-'+key,arr.length,'看意見')}<ul class="cmts" id="op-${key}" hidden>${arr.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:`<p class="empty">${none}</p>`};
   opn('pick',d.sc,'還沒有量尺意見。');
   const q11=d.items.find(q=>q.no===11);
-  document.getElementById('q11t').textContent=q11?'題目：'+q11.name:'';
+  document.getElementById('q11t').innerHTML=q11?`第 11 題・開放題<b class="q11q">${esc(q11.name)}</b>`:'';
   opn('q11',d.cm[11]||[],'這題還沒有意見。');
   opn('ovw',(d.ov||[]).map(([e,a,b])=>[e,[a,b].map(x=>String(x||'').trim()).filter(Boolean).join('\n')]).filter(x=>x[1]),'還沒有建議。');
   document.querySelectorAll('#v-analysis .xb').forEach(b=>b.onclick=()=>{const u=document.getElementById(b.getAttribute('aria-controls')),o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'收起':b.dataset.o});
