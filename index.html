@@ -45,6 +45,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2
 </style>
 <style>.adm{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}:is(.adm,.login) .rail{background:var(--rail);color:#f1efe6;padding:22px 16px;display:flex;flex-direction:column;gap:6px}:is(.adm,.login) .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}:is(.adm,.login) .brand svg{width:44px;height:44px;flex:none}:is(.adm,.login) .brand b{display:block;line-height:1.2}:is(.adm,.login) .brand small{opacity:.65;font-size:14px}:is(.adm,.login) .rail a{display:flex;justify-content:space-between;align-items:center;color:#f1efe6;text-decoration:none;padding:11px 14px;border-radius:12px;font-size:16px}:is(.adm,.login) .rail a.on{background:#f1efe6;color:#23241f;font-weight:700}:is(.adm,.login) .rail a.off{opacity:.5;pointer-events:none}:is(.adm,.login) .rail a em{font-style:normal;font-size:14px;opacity:.7}:is(.adm,.login) .main{padding:clamp(20px,3vw,36px) max(3vw,16px)}:is(.adm,.login) .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}:is(.adm,.login) .mhead h1{font-size:28px;font-weight:700}:is(.adm,.login) .mhead p{margin:4px 0 0;color:var(--mute);font-size:14px}:is(.adm,.login) .mode{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}:is(.adm,.login) .mode button{border:0;background:transparent;padding:10px 16px;font-size:16px}:is(.adm,.login) .mode button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}:is(.adm,.login) .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:20px}:is(.adm,.login) .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}:is(.adm,.login) .kpi small{color:var(--mute);font-size:14px}:is(.adm,.login) .kpi b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;white-space:nowrap}:is(.adm,.login) .kpi span{font-size:14px;color:var(--mute)}:is(.adm,.login) .board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}:is(.adm,.login) .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}:is(.adm,.login) .panel h2{font-size:16px;font-weight:700;margin-bottom:12px}:is(.adm,.login) .prow{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}:is(.adm,.login) .prow:last-child{border-bottom:0}:is(.adm,.login) .prow .pn{font-weight:700}:is(.adm,.login) .ppl{display:flex;flex-wrap:wrap;gap:6px}:is(.adm,.login) .ppl span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px dashed var(--mute);white-space:nowrap}:is(.adm,.login) .ppl span.ok{background:var(--g);border:1px solid transparent}:is(.adm,.login) .pct{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}:is(.adm,.login) .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:6px}:is(.adm,.login) .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}:is(.adm,.login) .feed{list-style:none;margin:0;padding:0}:is(.adm,.login) .feed li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}:is(.adm,.login) .feed li:last-child{border-bottom:0}:is(.adm,.login) .feed time{color:var(--mute);font-size:14px;white-space:nowrap}:is(.adm,.login) #nextstep{margin-top:14px;background:var(--y);border-radius:14px;padding:12px 14px;font-size:16px}
 @media(max-width:900px){:is(.adm,.login) .board{grid-template-columns:minmax(0,1fr)}}
+.adm .anow{margin-top:16px}.adm .cell:not(.fail){color:var(--mute)}.adm .todo .tw{display:block;font-size:16px;margin-top:2px;font-weight:400}.adm .mhead #asub{margin-top:6px}
 .adm .stg{margin:0 0 6px;color:var(--mute);font-size:14px}.adm .stg span{display:inline-block;background:var(--g);color:#252625;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:8px}
 .adm .hsum{margin-top:16px}.adm .hbar{height:14px;border-radius:999px;background:var(--line);overflow:hidden}.adm .hbar i{display:block;height:100%;background:#5BD495;border-radius:999px;transition:width .6s}
 .adm #hsub{margin:8px 0 0;font-size:14px;color:var(--mute)}.adm #htodo{margin:6px 0 0;font-size:16px;font-weight:700}.adm #htodo:empty{display:none}
@@ -984,26 +985,24 @@ boot();
 </aside>
 <section class="main">
 <div class="mhead">
-<div><h1 id="atitle">第一輪結果</h1><p id="asub">--</p></div>
+<div><p class="stg"><span id="astage">第一輪</span>共識分析</p><h1 id="atitle">--</h1><p id="asub">--</p></div>
 <div class="tools">
 <div class="rnd" role="group" aria-label="輪次"><button type="button" data-r="1" aria-pressed="true">第一輪</button><button type="button" data-r="2" aria-pressed="false">第二輪</button></div>
 <div class="mode" role="group" aria-label="顯示模式"><button type="button" class="m-a" aria-pressed="true">管理模式</button><button type="button" class="m-r" aria-pressed="false">報告模式</button></div>
 </div>
 </div>
-<div class="ak" id="akpi"></div>
+<div class="panel anow"><h2>需要處理的題目</h2><ul class="todo" id="todo"></ul></div>
 <div class="alay">
 <div class="panel">
-<h2>各題各項 I-CVI</h2>
+<h2>各題各項 I-CVI 總覽</h2>
+<p class="note" style="margin:-6px 0 10px">紅底 ✕ 是未達門檻的項目，點題目可以在右邊看細節。</p>
 <div class="hm" id="hm"></div>
 <div class="thr"><span><i style="background:var(--bg);border:1px solid var(--line)"></i>達標</span><span><i style="background:color-mix(in srgb,var(--bad) 16%,var(--card))"></i>✕ 未達門檻</span><span style="color:var(--bad)">⚑</span><span>有職類給 1 或 2 分</span></div>
 <p class="note" id="apnote"></p>
 </div>
 <div class="panel dt" id="dt"></div>
 </div>
-<div class="board b2">
-<div class="panel"><h2>待檢視清單</h2><ul class="todo" id="todo"></ul></div>
-<div class="panel" id="scpanel"><h2>量尺意見</h2><ul class="cmts" id="pick"></ul></div>
-</div>
+<div class="panel" id="scpanel" style="margin-top:14px"><h2>量尺意見</h2><ul class="cmts" id="pick"></ul></div>
 <p class="note" style="margin-top:14px" id="anote"></p>
 </section>
 </div>
@@ -1111,13 +1110,13 @@ function ana(){
   if(selQ==null||!d.res[selQ])selQ=(todoList(d)[0])||(items[0]&&items[0].no);
   const closed=d.now>(R===1?d.times.r1close:d.times.r2close);
   const AP=d.apply.length===4?'四項':'相關性';
-  document.getElementById('atitle').textContent=`第${R===1?'一':'二'}輪結果`;
-  document.getElementById('asub').textContent=`${closed?'已截止':'尚未截止，以下為目前已送出的 '+N+' 位專家即時計算'}・門檻 I-CVI ≥ ${d.THR}(本專案自訂)・門檻套用：${AP}`;
-  document.getElementById('apnote').textContent=d.apply.length===4?'':'目前設定只看相關性是否達標，其他三項照常計算，但不列入「未達共識」的判斷。';
-  const cells=items.flatMap(q=>d.res[q.no].filter(c=>c.counted)),pc=cells.filter(c=>c.pass).length;
+  const rn=R===1?'第一輪':'第二輪';document.getElementById('astage').textContent=rn;
+  const cells=items.flatMap(q=>d.res[q.no].filter(c=>c.counted));
   const allp=items.filter(q=>d.res[q.no].every(c=>!c.counted||c.pass)).length,td=todoList(d);
-  const js=d.jobs.filter(j=>d.experts.some(x=>x.job===j));
-  document.getElementById('akpi').innerHTML=[['回收',`${N}／${d.experts.length}`,`門檻需至少 ${d.NEED} 位給 3～4 分`],['達標格數',`${pc}／${cells.length}`,`${items.length} 題 × ${d.apply.length} 項`],[`${AP}全達標`,`${allp}／${items.length} 題`,'文字未改或依意見修字'],['待檢視',`${td.length} 題`,'未達標或有職類給低分']].map(([a,b,c])=>`<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
+  const nfail=items.filter(q=>d.res[q.no].some(c=>c.counted&&!c.pass)).length,nflag=td.length-nfail;
+  document.getElementById('atitle').textContent=!N?`${rn}還沒有專家送出`:`${items.length} 題中 ${allp} 題${AP}都達到共識`+(nfail?`，${nfail} 題未達共識`:'')+(nflag?`，${nflag} 題需留意`:'')+(td.length?'':'，沒有需要處理的題目');
+  document.getElementById('asub').textContent=`${closed?'已截止，':'尚未截止，'}依已送出的 ${N} 位專家計算${closed?'':'，數字會隨送出更新'}・達到共識＝至少 ${d.NEED} 位給 3 或 4 分(I-CVI ≥ ${d.THR}，本專案自訂)・門檻套用：${AP}(待教學部決定)`;
+  document.getElementById('apnote').textContent=d.apply.length===4?'':'目前設定只看相關性是否達標，其他三項照常計算，但不列入「未達共識」的判斷。';
   let h=`<span class="hh">題目</span>${DN.map(x=>`<span class="hh">${x}</span>`).join('')}`;
   ['知識','技能','態度'].forEach(g=>{h+=`<div class="ar"><b>${g}</b>${AREA[g]}</div>`;
     items.filter(q=>q.area===g).forEach(q=>{const s=d.res[q.no],fl=d.low[q.no].some(l=>l.length);
@@ -1126,9 +1125,11 @@ function ana(){
   const hm=document.getElementById('hm');hm.innerHTML=h;hm.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana()});
   detail(d);
   document.getElementById('todo').innerHTML=td.length?td.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],r=[],bad=s.some(c=>c.counted&&!c.pass);
-    s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(`${DN[k]} ${f2(c.ic)} 未達`)});
-    const lw=[...new Set(d.low[no].flat())];if(lw.length&&!r.length)r.push(report?'有職類給 1～2 分':`${lw.join('、')}給 1～2 分`);
-    return `<li><span class="tg ${bad?'bad':''}">${bad?'未達標':'需留意'}</span><span><b>${no} ${esc(q.name)}</b><br><span class="note">${r.join('；')}</span></span><button type="button" data-q="${no}">查看</button></li>`}).join(''):'<li><span class="note">沒有需要檢視的題目。</span></li>';
+    s.forEach((c,k)=>{if(c.counted&&!c.pass)r.push(`${DIMS[k][1]}只有 ${c.c[2]+c.c[3]}／${N} 位給 3 或 4 分(需 ${d.NEED} 位)`)});
+    const lw=[...new Set(d.low[no].flat())];
+    let w=r.length?r.join('；')+'，未達共識。':'';
+    if(lw.length)w+=(r.length?'另外':'四項都達標，但')+(report?'有職類':lw.join('、'))+'有人給 1～2 分，建議檢視意見。';
+    return `<li><span class="tg ${bad?'bad':''}">${bad?'未達共識':'需留意'}</span><span><b>第 ${no} 題　${esc(q.name)}</b><span class="tw">${w}</span></span><button type="button" data-q="${no}">查看</button></li>`}).join(''):`<li><span class="note">${N?'目前沒有需要處理的題目。':'還沒有專家送出。'}</span></li>`;
   document.querySelectorAll('#todo button').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;ana();document.getElementById('dt').scrollIntoView({behavior:'smooth',block:'start'})});
   document.getElementById('scpanel').style.display=R===1?'':'none';
   document.getElementById('pick').innerHTML=d.sc.length?d.sc.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join(''):'<li class="note" style="background:none;padding:0">還沒有量尺意見。</li>';
@@ -1140,7 +1141,7 @@ function detail(d){
   const s=d.res[q.no],N=d.N,C=['#D9534F','#EBA19C','#C9C6BC','#6E6C64'];
   let h=`<h2>${q.no} ${esc(q.name)}</h2><p class="stm">${esc(q.text)}</p>`;
   if(q.why)h+=`<p class="note">修改說明：${esc(q.why)}</p>`;
-  h+=s.map((c,k)=>`<div class="dist"><div class="top"><b>${DIMS[k][1]}</b><span>I-CVI <b>${N?f2(c.ic):'-'}</b>${c.counted&&!c.pass?' ✕ 未達':''}${c.counted?'':'(不列入判斷)'}・中位數 ${c.md==null?'-':c.md}・四分位距 ${c.iqr==null?'-':c.iqr}</span></div>
+  h+=s.map((c,k)=>`<div class="dist"><div class="top"><b>${DIMS[k][1]}</b><span>${N?(c.c[2]+c.c[3])+'／'+N+' 位給 3 或 4 分・':''}I-CVI <b>${N?f2(c.ic):'-'}</b>${c.counted&&!c.pass?' ✕ 未達':''}${c.counted?'':'(不列入判斷)'}${R===2?`・中位數 ${c.md==null?'-':c.md}・四分位距 ${c.iqr==null?'-':c.iqr}`:''}</span></div>
    <div class="bar5">${N?c.c.map((n,j)=>n?`<span style="width:${n/N*100}%;background:${C[j]};color:${j===2?'#252625':'#fff'}">${n/N>.08?n:''}</span>`:'').join(''):''}<i class="th" style="left:${(1-d.THR)*100}%"></i></div></div>`).join('');
   h+=`<div class="blg">${LEG.map((t,j)=>`<span><i style="background:${C[j]}"></i>${j+1} ${t}</span>`).join('')}<span>┊ 門檻線，3～4 分要超過這條線</span></div>`;
   if(report)h+=`<p class="note" style="margin-top:14px">報告模式不顯示各職類的個別分數。</p>`;
