@@ -141,6 +141,26 @@ body.railc .adm .rail a,body.railc .adm .rail button.out{justify-content:center;
 .adm .qc .qdg{margin-top:14px}.adm .qc .qdcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.adm .qc .qdc{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:8px;padding:8px 4px;background:var(--neu-bg);text-align:center}.adm .qc .qdc span{font-size:12px;color:var(--a-mute);white-space:nowrap}.adm .qc .qdc b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.adm .qc .qdc.bad{background:var(--bad-bg);box-shadow:inset 0 0 0 1px var(--bad)}.adm .qc .qdc.bad :is(span,b){color:var(--bad)}.adm .qc .qdc.bad span{font-weight:700}.adm .qc .qdgn{font-size:12px;color:var(--a-mute);margin:6px 0 0;text-align:center}.adm .qc .qlw{display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0 0;color:var(--kw);font-weight:700}.adm .chip{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .adm .chip.bad{background:var(--bad-bg);color:var(--bad)}.adm .chip.kw{background:var(--kw-bg);color:var(--kw)}
 .adm .qc .qa{padding-top:16px;display:flex;gap:8px;align-self:end}.adm .qc dl:empty{margin:0}.adm .qc .qa .btn{flex:1}
+.adm .qcs{display:block;margin-top:16px;border:1px solid var(--a-line);border-radius:14px;overflow:hidden}
+.adm .qr{border-top:1px solid var(--a-line);border-left:4px solid var(--bad)}.adm .qr:first-child{border-top:0}.adm .qr.kw{border-left-color:#E0B25A}
+.adm .qh{display:grid;grid-template-columns:6.5em minmax(14em,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:60px;padding:10px 20px;border:0;background:var(--a-card);text-align:left;color:var(--a-ink);cursor:pointer}
+.adm .qh:hover{background:var(--neu-bg)}.adm .qr.open .qh{background:var(--neu-bg)}
+.adm .qh .st{justify-self:start}
+.adm .qtt b{display:block;font-size:15px}.adm .qtt small{font-size:12px;color:var(--a-mute)}
+.adm .qm,.adm .qw{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.adm .ql{font-size:13px;color:var(--a-mute);margin-right:2px}
+.adm .qx{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--a-ink);border:1px solid var(--a-line);border-radius:10px;height:34px;padding:0 12px;background:var(--a-card);white-space:nowrap}
+.adm .qh[aria-expanded=true] .chev{transform:rotate(180deg)}
+.adm .qb{padding:4px 20px 20px calc(20px + 6.5em + 16px);background:var(--a-card)}
+.adm .qb .stm2{font-size:14px;color:var(--a-mute);margin:12px 0 0}
+.adm .qtb{width:100%;max-width:640px;border-collapse:collapse;font-size:14px;margin-top:12px}
+.adm .qtb th{font-size:13px;font-weight:700;color:var(--a-mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--a-line)}
+.adm .qtb td{white-space:nowrap;padding:9px 10px;border-bottom:1px solid var(--a-line);font-variant-numeric:tabular-nums}
+.adm .qtb tr.f td{background:var(--bad-bg)}.adm .qtb .nd{font-size:13px;color:var(--bad);margin-left:6px}
+.adm .qb .qlw{font-size:13px;color:var(--kw);font-weight:700;margin:12px 0 0}
+.adm .qb h4{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:18px 0 0}
+.adm .qb .qbf{margin-top:14px}
+@media(max-width:900px){.adm .qh{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 16px}.adm .qh .st{grid-column:1;grid-row:1}.adm .qh .qtt{grid-column:1;grid-row:2}.adm .qh .qx{grid-column:2;grid-row:1/3}.adm .qh .qm,.adm .qh .qw{grid-column:1/-1}.adm .qh .qw:empty{display:none}.adm .qtb .tot{display:none}.adm .qtb :is(td,th){padding:8px 6px}.adm .qtb .nd{display:block;margin:2px 0 0}.adm .qb{padding:4px 16px 18px}}
 /* 意見彙整 */
 .adm .ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0;margin-top:24px;align-items:start}
 .adm .ops .panel{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px}
@@ -1299,9 +1319,12 @@ function ana(){
   document.getElementById('anowt').textContent=tds.length?'未達共識的題目排在前面，需留意的排在後面。':'';
   const XB=(id,n,lab)=>`<button type="button" class="btn xb" aria-expanded="false" aria-controls="${id}" data-o="${lab}(${n} 則)">${lab}(${n} 則)${CHEV}</button>`;
   document.getElementById('todo').innerHTML=tds.length?tds.map(no=>{const q=d.items.find(x=>x.no===no),s=d.res[no],bad=isBad(no);
-    const fx=s.map((c,k)=>{const f=c.counted&&!c.pass;return `<div class="qdc ${f?'bad':c.counted?'':'na'}"><span>${DIMS[k][1]}</span><b>${f?'✕':c.counted?'✓':'－'} ${c.c[2]+c.c[3]}／${N}</b></div>`}).join('');
-    const lw=[...new Set(d.low[no].flat())],cm=d.cm[no]||[],id='tc'+no;
-    return `<div class="qc ${bad?'':'kw'}"><div class="qt"><span class="st ${bad?'bad':'kw'}">${bad?'✕ 未達共識':'! 需留意'}</span><span class="cat">${q.area}面向</span></div><h3><span class="qno">第 ${no} 題</span>${esc(q.name)}</h3><p class="stm2">${esc(q.text)}</p><div class="qdg"><div class="qdcs">${fx}</div><p class="qdgn">給 3 或 4 分的人數，要至少 ${d.NEED} 位</p>${lw.length?`<p class="qlw"><span class="chip kw">低分警示</span>${lw.length} 個職類有人給 1～2 分</p>`:''}</div><div class="qa">${cm.length?XB(id,cm.length,'看意見'):'<button type="button" class="btn" disabled>沒有文字意見</button>'}<button type="button" class="btn" data-q="${no}">看分數</button></div>${cm.length?`<ul class="cmts" id="${id}" hidden>${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:''}</div>`}).join(''):`<p class="empty">${N?'目前沒有需要處理的題目。':'還沒有專家送出，送出後這裡會列出需要處理的題目。'}</p>`;
+    const miss=s.map((c,k)=>c.counted&&!c.pass?`<span class="chip bad">${DIMS[k][1]}</span>`:'').join('');
+    const lw=[...new Set(d.low[no].flat())],cm=d.cm[no]||[],id='tb'+no;
+    const rows=s.map((c,k)=>{const n=c.c[2]+c.c[3],f=c.counted&&!c.pass;return `<tr class="${f?'f':''}"><td>${DIMS[k][1]}</td><td><b>${n}</b> 位<span class="tot">(共 ${N} 位)</span></td><td>${!c.counted?'<span class="st neu">不列入判斷</span>':f?`<span class="st bad">未達標</span> <span class="nd">還差 ${d.NEED-n} 位</span>`:'<span class="st ok">達標</span>'}</td></tr>`}).join('');
+    return `<div class="qr ${bad?'':'kw'}"><button type="button" class="qh" aria-expanded="false" aria-controls="${id}"><span class="st ${bad?'bad':'kw'}">${bad?'未達共識':'需留意'}</span><span class="qtt"><b>第 ${no} 題　${esc(q.name)}</b><small>${q.area}面向</small></span><span class="qm">${miss?`<span class="ql">未達標</span>${miss}`:'<span class="ql">四項都達標</span>'}</span><span class="qw">${lw.length?`<span class="chip kw">低分警示 ${lw.length} 個職類</span>`:''}</span><span class="qx">${cm.length} 則意見${CHEV}</span></button>
+    <div class="qb" id="${id}" hidden><p class="stm2">${esc(q.text)}</p><div class="jtw"><table class="qtb"><thead><tr><th>項目</th><th>給 3 或 4 分的專家</th><th>結果(要至少 ${d.NEED} 位)</th></tr></thead><tbody>${rows}</tbody></table></div>${lw.length?`<p class="qlw">另有 ${lw.length} 個職類有人給 1 或 2 分：${lw.map(esc).join('、')}</p>`:''}<h4>專家意見<span class="cnt">${cm.length} 則</span></h4>${cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="empty">這題沒有文字意見。</p>'}<div class="qbf"><button type="button" class="btn" data-q="${no}">看這題的分數分布與各職類評分</button></div></div></div>`}).join(''):`<p class="empty">${N?'目前沒有需要處理的題目。':'還沒有專家送出，送出後這裡會列出需要處理的題目。'}</p>`;
+  document.querySelectorAll('#todo .qh').forEach(b=>b.onclick=()=>{const u=document.getElementById(b.getAttribute('aria-controls')),o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.closest('.qr').classList.toggle('open',o)});
   document.querySelectorAll('#todo button[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;document.getElementById('allq').open=true;ana();document.getElementById('dt').scrollIntoView({behavior:'smooth',block:'start'})});
   document.getElementById('scpanel').style.display=R===1?'':'none';
   const opn=(key,arr,none)=>{document.getElementById(key+'c').textContent=arr.length?arr.length+' 則':'';document.getElementById(key).innerHTML=arr.length?`${XB('op-'+key,arr.length,'看意見')}<ul class="cmts" id="op-${key}" hidden>${arr.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:`<p class="empty">${none}</p>`};
