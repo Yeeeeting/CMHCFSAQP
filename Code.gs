@@ -197,10 +197,9 @@ function state_(code) {
     sub1: isSent_(ex.s1)
   };
   if (ph === 'r2' || ph === 'end') {
-    const res = compute_(1), jobsN = jobCounts_(), jobMap = {};
-    experts_().forEach(x => jobMap[x.code] = x.job);
-    // 匿名規則：自己的意見標「您」；該職類有兩位以上專家才標職類，只有一位寫「某職類」
-    const lab = c => c === code ? '您' : ((jobsN[jobMap[c]] || 0) > 1 ? jobMap[c] : '某職類');
+    const res = compute_(1);
+    // 匿名規則(12月11日宜婷決定)：自己的意見標「您」，其他人一律寫「某職類」，不寫出是哪個職類
+    const lab = c => c === code ? '您' : '某職類';
     out.items2 = items_(2);
     out.res1 = { N: res.N, NEED: res.NEED, THR: res.THR, apply: res.apply, jobsResp: res.jobsResp, jobsTotal: res.jobsTotal, items: res.items };
     out.cm1 = {};
