@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>院級共通評核教師問卷｜專家審查</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%3E%3Cpath%20d%3D%22M22%2012C9%2014%206%2028%206%2046C6%2064%2010%2076%2022%2080L12%2096L36%2083C58%2086%2086%2084%2092%2062C97%2042%2095%2016%2072%2010C54%206%2038%209%2022%2012Z%22%20fill%3D%22%235BD495%22%2F%3E%3Cpath%20d%3D%22M24%2018C14%2021%2012%2030%2012%2040%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2240%22%20r%3D%2212%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2238%22%20r%3D%2212%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2241%22%20r%3D%226.5%22%20fill%3D%22%23221a35%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2239%22%20r%3D%226.5%22%20fill%3D%22%23221a35%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%227.5%22%20fill%3D%22%23E63946%22%2F%3E%3Ccircle%20cx%3D%2247.5%22%20cy%3D%2251.5%22%20r%3D%222.2%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.7%22%2F%3E%3Cg%20transform%3D%22translate%280%207%29%22%3E%3Cpath%20d%3D%22M40%2060Q50%2076%2062%2059Z%22%20fill%3D%22%23221a35%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
@@ -148,7 +149,7 @@ body.railc .adm .rail a,body.railc .adm .rail button.out{justify-content:center;
 .adm .qh:hover{background:var(--neu-bg)}.adm .qr.open .qh{background:var(--neu-bg)}
 .adm .qh .st{justify-self:start}
 .adm .qtt small{display:block;font-size:12px;color:var(--a-mute)}.adm .qtt b{display:block;font-size:15px;line-height:1.5}
-.adm .qm,.adm .qw{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.adm .qm,.adm .qw{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.adm .qm{flex-wrap:nowrap;align-items:flex-start}.adm .qm .ql{flex:none;line-height:24px}.adm .qcl{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .adm .ql{font-size:13px;color:var(--a-mute);margin-right:2px}
 .adm .qx{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--a-ink);border:1px solid var(--a-line);border-radius:10px;height:34px;padding:0 12px;background:var(--a-card);white-space:nowrap}
 .adm .qh[aria-expanded=true] .chev{transform:rotate(180deg)}
@@ -1194,8 +1195,6 @@ const COL={g:'#5BD495'};
 const BODY='M22 12C9 14 6 28 6 46C6 64 10 76 22 80L12 96L36 83C58 86 86 84 92 62C97 42 95 16 72 10C54 6 38 9 22 12Z';
 const clown=()=>`<g><path d="${BODY}" fill="${COL.g}"/><path d="M24 18C14 21 12 30 12 40" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="40" r="12" fill="#fff"/><circle cx="64" cy="38" r="12" fill="#fff"/><circle cx="38" cy="41" r="6.5" fill="#221a35"/><circle cx="66" cy="39" r="6.5" fill="#221a35"/><circle cx="50" cy="54" r="7.5" fill="#E63946"/><circle cx="47.5" cy="51.5" r="2.2" fill="#fff" fill-opacity=".7"/><g transform="translate(0 7)"><path d="M40 60Q50 76 62 59Z" fill="#221a35"/></g></g>`;
 document.querySelectorAll('.mini2').forEach(s=>s.innerHTML=clown());
-/* 管理端分頁小圖示用小丑(12月11日宜婷) */
-if(isAdm()){const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${clown()}</svg>`);document.head.appendChild(l)}
 /* 左側選單收合(記在這台電腦) */
 const RC='cvi-railc';try{if(localStorage.getItem(RC)==='1')document.body.classList.add('railc')}catch(e){}
 const rtgLabel=()=>document.querySelectorAll('.rtg').forEach(b=>{const c=document.body.classList.contains('railc');b.setAttribute('aria-label',c?'展開選單':'收合選單');b.title=c?'展開選單':'收合選單';b.closest('.rail').querySelectorAll('a,button.out').forEach(x=>{x.title=c?x.textContent.trim():''})});
@@ -1325,7 +1324,7 @@ function ana(){
     const miss=s.map((c,k)=>c.counted&&!c.pass?`<span class="chip bad">${DIMS[k][1]}</span>`:'').join('');
     const lw=[...new Set(d.low[no].flat())],cm=d.cm[no]||[],id='tb'+no;
     const rows=s.map((c,k)=>{const n=c.c[2]+c.c[3],f=c.counted&&!c.pass;return `<tr class="${f?'f':''}"><td>${DIMS[k][1]}</td><td><b>${n}</b> 位<span class="tot">(共 ${N} 位)</span></td><td>${!c.counted?'<span class="st neu">不列入判斷</span>':f?`<span class="st bad">未達標</span> <span class="nd">還差 ${d.NEED-n} 位</span>`:'<span class="st ok">達標</span>'}</td></tr>`}).join('');
-    return `<div class="qr ${bad?'':'kw'}"><button type="button" class="qh" aria-expanded="false" aria-controls="${id}"><span class="st ${bad?'bad':'kw'}">${bad?'未達共識':'需留意'}</span><span class="qtt"><small>第 ${no} 題・${esc(q.name)}・${q.area}面向</small><b>${esc(q.text)}</b></span><span class="qm">${miss?`<span class="ql">未達標</span>${miss}`:'<span class="ql">四項都達標</span>'}</span><span class="qw">${lw.length?`<span class="chip kw">低分警示 ${lw.length} 個職類</span>`:''}</span><span class="qx">${cm.length} 則意見${CHEV}</span></button>
+    return `<div class="qr ${bad?'':'kw'}"><button type="button" class="qh" aria-expanded="false" aria-controls="${id}"><span class="st ${bad?'bad':'kw'}">${bad?'未達共識':'需留意'}</span><span class="qtt"><small>第 ${no} 題・${esc(q.name)}・${q.area}面向</small><b>${esc(q.text)}</b></span><span class="qm">${miss?`<span class="ql">未達標</span><span class="qcl">${miss}</span>`:'<span class="ql">四項都達標</span>'}</span><span class="qw">${lw.length?`<span class="chip kw">低分警示 ${lw.length} 個職類</span>`:''}</span><span class="qx">${cm.length} 則意見${CHEV}</span></button>
     <div class="qb" id="${id}" hidden><div class="jtw"><table class="qtb"><thead><tr><th>項目</th><th>給 3 或 4 分的專家</th><th>結果(要至少 ${d.NEED} 位)</th></tr></thead><tbody>${rows}</tbody></table></div>${lw.length?`<p class="qlw">另有 ${lw.length} 個職類有人給 1 或 2 分：${lw.map(esc).join('、')}</p>`:''}<h4>專家意見<span class="cnt">${cm.length} 則</span></h4>${cm.length?`<ul class="cmts">${cm.map(([e,t])=>`<li><small>${esc(who(e))}</small>${esc(t)}</li>`).join('')}</ul>`:'<p class="empty">這題沒有文字意見。</p>'}<div class="qbf"><button type="button" class="btn" data-q="${no}">看這題的分數分布與各職類評分</button></div></div></div>`}).join(''):`<p class="empty">${N?'目前沒有需要處理的題目。':'還沒有專家送出，送出後這裡會列出需要處理的題目。'}</p>`;
   document.querySelectorAll('#todo .qh').forEach(b=>b.onclick=()=>{const u=document.getElementById(b.getAttribute('aria-controls')),o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.closest('.qr').classList.toggle('open',o)});
   document.querySelectorAll('#todo button[data-q]').forEach(b=>b.onclick=()=>{selQ=+b.dataset.q;document.getElementById('allq').open=true;ana();document.getElementById('dt').scrollIntoView({behavior:'smooth',block:'start'})});
