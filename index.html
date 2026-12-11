@@ -955,7 +955,10 @@ boot();
 <section class="main">
 <div class="mhead">
 <div><p class="stg"><span id="hstage">--</span>院級共通評核教師問卷・專家審查</p><h1 id="htitle">--</h1></div>
+<div class="tools">
+<div class="rnd" role="group" aria-label="輪次"><button type="button" data-r="1" aria-pressed="true">第一輪</button><button type="button" data-r="2" aria-pressed="false">第二輪</button></div>
 <div class="mode" role="group" aria-label="顯示模式"><button type="button" class="m-a" aria-pressed="true">管理模式</button><button type="button" class="m-r" aria-pressed="false">報告模式</button></div>
+</div>
 </div>
 <div class="hsum"><div class="hbar" role="progressbar" aria-label="回收率"><i id="hbar"></i></div><p id="hsub">--</p><p id="htodo"></p></div>
 <div class="panel hjobs"><h2>職類完成狀況</h2><div id="hgrp"></div></div>
@@ -1075,7 +1078,7 @@ function paint(){
 }
 
 function home(){
-  const a=D[1],ph=a.phase,cr=(ph==='r2'||ph==='end')?2:1,T=a.times,now=a.now,rn=cr===1?'第一輪':'第二輪';
+  const a=D[1],ph=a.phase,cr=R,T=a.times,now=a.now,rn=cr===1?'第一輪':'第二輪';
   document.getElementById('hstage').textContent={before:'第一輪尚未開放',r1:'第一輪進行中',mid:a.r2ok?'等待第二輪開放':'第一輪已截止・整理中',r2:'第二輪進行中',end:'兩輪都已截止'}[ph];
   const due=cr===1?T.r1close:T.r2close,open=cr===1?T.r1open:T.r2open;
   const ex=a.experts,js=a.jobs.filter(j=>ex.some(x=>x.job===j)),sk=cr===1?'s1':'s2';
